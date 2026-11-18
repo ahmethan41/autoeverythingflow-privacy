@@ -86,6 +86,20 @@ input[readonly] { color: var(--muted); }
 .checkout-layout { max-width: 670px; margin: 48px auto 64px; padding: 0 24px; }
 .checkout-panel h1 { font-size: clamp(2rem, 6vw, 2.8rem); }
 .checkout-panel .small-note { margin: 20px 0; }
+.trust { margin: 22px 0 8px; padding-top: 18px; border-top: 1px solid var(--border); }
+.trust-title { display: flex; align-items: center; gap: 7px; margin: 0 0 12px; color: var(--text); font-size: 13px; font-weight: 600; }
+.trust-title svg { color: #4ade80; flex: none; }
+.pay-methods { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 12px; }
+.pm { display: inline-flex; align-items: center; justify-content: center; min-width: 54px; height: 32px; padding: 0 10px; border-radius: 6px; background: #fff; color: #111; font: 800 12px/1 system-ui, sans-serif; letter-spacing: 0.02em; }
+.pm-visa { color: #1a1f71; font-style: italic; font-size: 14px; letter-spacing: 0.04em; }
+.pm-mc { padding: 0 8px; }
+.pm-amex { background: #2e77bc; color: #fff; font-size: 11px; }
+.pm-paypal b { color: #003087; font-style: italic; }
+.pm-paypal i { color: #009cde; font-weight: 800; }
+.pm-apple { background: #000; color: #fff; font-weight: 600; }
+.pm-google { color: #3c4043; font-weight: 600; }
+.trust-note { margin: 0; color: var(--muted); font-size: 12.5px; }
+.trust-note a { color: var(--muted); }
 .text-link { display: inline-block; font-size: 14px; padding-block: 5px; }
 .checkout-footnote { text-align: center; color: var(--muted); font-size: 13px; margin-top: 20px; }
 .site-footer { color: var(--muted); font-size: 12px; border-top: 1px solid #ffffff0c; }

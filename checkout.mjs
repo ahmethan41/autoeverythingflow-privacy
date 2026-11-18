@@ -80,7 +80,7 @@ async function startCheckout() {
         completed = true;
         clearTimeout(watchTimer);
         subscribeLink.hidden = true;
-        show('Payment submitted', 'Activation is verified server-side. This page does not confirm Pro access. Return to the extension to check your account, and do not submit another payment while verification is pending.');
+        show('Payment submitted', 'Return to the extension: Pro turns on automatically for the account you are signed in with, usually within a minute. This page does not confirm Pro access; activation is verified server-side, so do not submit another payment while it is pending.');
         break;
       case 'checkout.loaded':
         if (paymentStarted) break;
