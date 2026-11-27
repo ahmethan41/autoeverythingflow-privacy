@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://kjgskmhpqqrsejxhbofn.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="dark">
+  <title>Connect an AI app | Auto Everything Flow</title>
+  <link rel="canonical" href="https://www.autoeverythingflow.com/oauth-consent.html">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/checkout.css">
+  <script type="module" src="/oauth-consent.mjs"></script>
+</head>
+<body data-page="oauth-consent">
+  <header class="site-header">
+    <a class="brand" href="https://www.autoeverythingflow.com/" aria-label="Auto Everything Flow home">
+      <img src="/logo.png" width="36" height="36" alt="">
+      <span>Auto Everything <strong>Flow</strong></span>
+    </a>
+    <a class="header-link" href="/help.html">Need help?</a>
+  </header>
+  <main class="checkout-layout">
+    <section class="panel checkout-panel" aria-labelledby="consent-title">
+      <p class="eyebrow">AI connection</p>
+      <h1 id="consent-title">Connect your AI app</h1>
+      <p class="intro">Let Claude, ChatGPT or Gemini use Auto Everything Flow in your Chrome.</p>
+
+      <form id="email-form" method="post" action="/oauth-consent.html">
+        <fieldset>
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+          <p class="input-note">Use the email you are signed in with in the extension. We will email you a code.</p>
+          <button class="button" type="submit">Send sign-in code</button>
+        </fieldset>
+      </form>
+
+      <form id="code-form" method="post" action="/oauth-consent.html" hidden>
+        <fieldset>
+          <label for="code">Verification code</label>
+          <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" maxlength="10" required>
+          <button class="button" type="submit">Verify</button>
+        </fieldset>
+      </form>
+
+      <form id="consent-form" method="post" action="/oauth-consent.html" hidden>
+        <fieldset>
+          <p><strong id="app-name">An AI app</strong> <span class="small-note">(<span id="app-host"></span>)</span> wants to connect to<br><span id="account-email" class="account-email"></span></p>
+          <p>It will be able to:</p>
+          <ul class="features">
+            <li>See your plan, whether the extension is ready, and your saved characters</li>
+            <li>Start image and video generations in your open Google Flow project (Pro)</li>
+            <li>Download the results into your Downloads folder (Pro)</li>
+            <li>Check and stop the jobs it started</li>
+          </ul>
+          <p class="small-note">It cannot see your password, payment details or anything outside Google Flow. You can switch it off or disconnect at any time in the extension: Settings &gt; AI connection.</p>
+          <p id="unsupported" class="notice" hidden>Only Claude, ChatGPT and Gemini can connect to Auto Everything Flow.</p>
+          <button id="approve" class="button" type="button">Approve</button>
+          <button id="deny" class="text-button" type="button">Deny</button>
+        </fieldset>
+      </form>
+
+      <p id="consent-status" class="status-box" role="status" aria-live="polite" aria-atomic="true">Loading...</p>
+      <noscript><p class="notice">JavaScript is required to connect an AI app.</p></noscript>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <span>Auto Everything Flow</span>
+    <nav aria-label="Legal and support">
+      <a href="/terms-of-service.html">Terms</a>
+      <a href="/privacy-policy.html">Privacy</a>
+      <a href="/help.html">Support</a>
+    </nav>
+  </footer>
+</body>
+</html>
