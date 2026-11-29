@@ -99,11 +99,15 @@ export async function startConsent(env = globalThis) {
     return;
   }
 
+  // Call browser APIs as plain functions: invoking window.setTimeout or fetch as a
+  // method of another object throws "Illegal invocation" in real browsers.
+  const { fetch: request, setTimeout: startTimer, clearTimeout: stopTimer } = env;
+
   async function call(method, path, body) {
     const controller = new env.AbortController();
-    const timer = env.setTimeout(() => controller.abort(), 20000);
+    const timer = startTimer(() => controller.abort(), 20000);
     try {
-      const response = await env.fetch(`${PRODUCTION_SUPABASE_URL}${path}`, {
+      const response = await request(`${PRODUCTION_SUPABASE_URL}${path}`, {
         method,
         headers: { apikey: config.SUPABASE_PUBLIC_KEY, ...(body ? { 'Content-Type': 'application/json' } : {}),
           ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}) },
@@ -112,7 +116,7 @@ export async function startConsent(env = globalThis) {
       });
       const data = response.headers.get('content-type')?.includes('application/json') ? await response.json() : null;
       return { response, data };
-    } finally { env.clearTimeout(timer); }
+    } finally { stopTimer(timer); }
   }
 
   async function run(action, failure) {
