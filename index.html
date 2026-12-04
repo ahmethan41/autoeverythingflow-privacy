@@ -1,687 +1,452 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js" data-page="home">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" sizes="128x128" href="favicon.png">
-  <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="favicon.png">
-  <link rel="apple-touch-icon" href="favicon.png">
-  <title>Auto Everything Flow &mdash; Chrome Extension for Google Flow AI</title>
-  <meta name="description" content="Free Chrome Extension to automate image generation, video conversion, and bulk downloading on Google Flow AI. Batch prompts, smart scanning, 30 languages.">
-  <meta property="og:title" content="Auto Everything Flow — Chrome Extension for Google Flow AI">
-  <meta property="og:description" content="Automate image generation, video conversion, and bulk downloading on Google Flow AI. Save hours with batch prompts and smart scanning.">
-  <meta property="og:url" content="https://www.autoeverythingflow.com/">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="https://www.autoeverythingflow.com/og-image.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Auto Everything Flow — Chrome Extension for Google Flow AI">
-  <meta name="twitter:description" content="Free Chrome Extension for batch image generation, video conversion, and downloads on Google Flow AI.">
-  <meta name="twitter:image" content="https://www.autoeverythingflow.com/og-image.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auto Everything Flow — Just tell your AI. It runs Google Flow for you.</title>
+  <meta name="description" content="Free Chrome extension for Google Flow. Connect Claude once and make images, videos and downloads from one sentence — or paste prompts in batches yourself. No code, no terminal.">
+  <meta name="theme-color" content="#0a0a10">
   <link rel="canonical" href="https://www.autoeverythingflow.com/">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      background: #0a0a10;
-      color: #e2e8f0;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(40px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeInLeft {
-      from { opacity: 0; transform: translateX(-40px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-    @keyframes fadeInRight {
-      from { opacity: 0; transform: translateX(40px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-12px); }
-    }
-    @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(124,58,237,0.4); }
-      50% { box-shadow: 0 0 0 20px rgba(124,58,237,0); }
-    }
-    @keyframes gradientShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-    .reveal {
-      opacity: 0;
-      transform: translateY(40px);
-      transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .reveal-left {
-      opacity: 0;
-      transform: translateX(-50px);
-      transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
-    }
-    .reveal-left.visible {
-      opacity: 1;
-      transform: translateX(0);
-    }
-    .reveal-right {
-      opacity: 0;
-      transform: translateX(50px);
-      transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
-    }
-    .reveal-right.visible {
-      opacity: 1;
-      transform: translateX(0);
-    }
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 60px 24px;
-      background: radial-gradient(ellipse at 50% 0%, rgba(124,58,237,0.18) 0%, transparent 60%),
-                  radial-gradient(ellipse at 20% 80%, rgba(59,130,246,0.06) 0%, transparent 50%),
-                  radial-gradient(ellipse at 80% 80%, rgba(236,72,153,0.06) 0%, transparent 50%);
-      position: relative;
-      overflow: hidden;
-    }
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -300px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 800px;
-      height: 800px;
-      background: radial-gradient(circle, rgba(124,58,237,0.06) 0%, transparent 70%);
-      border-radius: 50%;
-      pointer-events: none;
-      animation: pulse 4s ease-in-out infinite;
-    }
-    .hero-icon {
-      width: 90px;
-      height: 90px;
-      background: transparent;
-      border-radius: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 44px;
-      margin-bottom: 32px;
-      animation: float 3s ease-in-out infinite, fadeInUp 1s ease-out;
-    }
-    .hero h1 {
-      font-size: clamp(2.2rem, 5vw, 3.5rem);
-      font-weight: 900;
-      letter-spacing: -1.5px;
-      margin-bottom: 16px;
-      background: linear-gradient(135deg, #fff 0%, #c4b5fd 50%, #a78bfa 100%);
-      background-size: 200% 200%;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      animation: gradientShift 4s ease infinite, fadeInUp 1s ease-out 0.1s both;
-    }
-    .hero .version-badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      background: linear-gradient(135deg, #7c3aed, #a78bfa);
-      color: #fff;
-      margin-bottom: 20px;
-      letter-spacing: 0.5px;
-      animation: fadeInUp 1s ease-out 0.2s both;
-    }
-    .hero .subtitle {
-      font-size: clamp(1rem, 2.5vw, 1.2rem);
-      color: #b0b8c8;
-      max-width: 620px;
-      margin-bottom: 36px;
-      animation: fadeInUp 1s ease-out 0.3s both;
-    }
-    .hero-badges {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-bottom: 36px;
-      animation: fadeInUp 1s ease-out 0.4s both;
-    }
-    .hero-badge {
-      padding: 6px 16px;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 600;
-      background: rgba(124,58,237,0.12);
-      color: #a78bfa;
-      border: 1px solid rgba(124,58,237,0.2);
-      backdrop-filter: blur(4px);
-      transition: all 0.3s;
-    }
-    .hero-badge:hover {
-      background: rgba(124,58,237,0.2);
-      border-color: rgba(124,58,237,0.4);
-      transform: translateY(-2px);
-    }
-    .cta-group {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      justify-content: center;
-      animation: fadeInUp 1s ease-out 0.5s both;
-    }
-    .btn {
-      padding: 14px 32px;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, #7c3aed, #a78bfa);
-      color: #fff;
-      box-shadow: 0 4px 24px rgba(124,58,237,0.4);
-    }
-    .btn-primary:hover {
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 12px 40px rgba(124,58,237,0.5);
-    }
-    .btn-outline {
-      background: transparent;
-      color: #a78bfa;
-      border: 2px solid rgba(124,58,237,0.3);
-    }
-    .btn-outline:hover {
-      background: rgba(124,58,237,0.08);
-      border-color: #a78bfa;
-      transform: translateY(-2px);
-    }
-    section {
-      padding: 100px 24px;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-    .section-title {
-      text-align: center;
-      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
-      font-weight: 800;
-      margin-bottom: 12px;
-      letter-spacing: -0.5px;
-    }
-    .section-sub {
-      text-align: center;
-      color: #b0b8c8;
-      font-size: 16px;
-      margin-bottom: 56px;
-      max-width: 600px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 24px;
-    }
-    .step {
-      text-align: center;
-      padding: 28px 20px;
-      border-radius: 16px;
-      background: rgba(124,58,237,0.04);
-      border: 1px solid rgba(124,58,237,0.08);
-      transition: all 0.4s;
-    }
-    .step:hover {
-      background: rgba(124,58,237,0.08);
-      border-color: rgba(124,58,237,0.2);
-      transform: translateY(-4px);
-    }
-    .step-num {
-      width: 52px;
-      height: 52px;
-      background: linear-gradient(135deg, #7c3aed, #a78bfa);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      font-weight: 800;
-      color: #fff;
-      margin: 0 auto 18px;
-      box-shadow: 0 4px 20px rgba(124,58,237,0.35);
-    }
-    .step h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
-    .step p { color: #b0b8c8; font-size: 13px; }
-    .showcase-section {
-      padding: 100px 24px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    .showcase-row {
-      display: flex;
-      align-items: center;
-      gap: 60px;
-      margin-bottom: 100px;
-    }
-    .showcase-row:last-child { margin-bottom: 0; }
-    .showcase-row.reverse { flex-direction: row-reverse; }
-    .showcase-text { flex: 1; min-width: 280px; }
-    .showcase-text .label {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      color: #a78bfa;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-    .showcase-text h3 {
-      font-size: clamp(1.3rem, 3vw, 1.8rem);
-      font-weight: 800;
-      margin-bottom: 16px;
-      letter-spacing: -0.5px;
-    }
-    .showcase-text p {
-      color: #b0b8c8;
-      font-size: 15px;
-      line-height: 1.7;
-    }
-    .showcase-mockup { flex: 1; min-width: 300px; display: flex; justify-content: center; }
-    .showcase-mockup img {
-      width: 280px;
-      border-radius: 24px;
-      box-shadow: 0 20px 60px rgba(124,58,237,0.15), 0 4px 12px rgba(0,0,0,0.2);
-      transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s ease;
-    }
-    .showcase-mockup img:hover {
-      transform: translateY(-8px) scale(1.02);
-      box-shadow: 0 30px 80px rgba(124,58,237,0.25), 0 8px 20px rgba(0,0,0,0.3);
-    }
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-    }
-    .feature-card {
-      background: linear-gradient(135deg, rgba(26,26,36,0.9), rgba(26,26,36,0.7));
-      border: 1px solid #2d2d3a;
-      border-radius: 16px;
-      padding: 28px;
-      transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
-      backdrop-filter: blur(4px);
-    }
-    .feature-card:hover {
-      border-color: rgba(124,58,237,0.4);
-      transform: translateY(-6px);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.3), 0 0 30px rgba(124,58,237,0.08);
-    }
-    .feature-icon {
-      width: 52px;
-      height: 52px;
-      background: rgba(124,58,237,0.1);
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      margin-bottom: 18px;
-      transition: all 0.3s;
-    }
-    .feature-card:hover .feature-icon {
-      background: rgba(124,58,237,0.18);
-      transform: scale(1.1);
-    }
-    .feature-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
-    .feature-card p { color: #b0b8c8; font-size: 14px; line-height: 1.6; }
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-      max-width: 700px;
-      margin: 0 auto;
-    }
-    .price-card {
-      background: #1a1a24;
-      border: 1px solid #2d2d3a;
-      border-radius: 20px;
-      padding: 36px;
-      text-align: center;
-      position: relative;
-      transition: all 0.4s;
-    }
-    .price-card:hover { transform: translateY(-4px); }
-    .price-card.pro {
-      border-color: #7c3aed;
-      box-shadow: 0 0 50px rgba(124,58,237,0.12);
-      background: linear-gradient(180deg, rgba(124,58,237,0.06) 0%, #1a1a24 50%);
-    }
-    .price-card.pro::before {
-      content: 'POPULAR';
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: linear-gradient(135deg, #7c3aed, #a78bfa);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 4px 18px;
-      border-radius: 20px;
-      letter-spacing: 1.5px;
-    }
-    .price-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
-    .price-amount { font-size: 42px; font-weight: 900; margin: 16px 0 4px; }
-    .price-amount span { font-size: 16px; font-weight: 500; color: #b0b8c8; }
-    .price-period { color: #b0b8c8; font-size: 13px; margin-bottom: 28px; }
-    .pricing-note { max-width: 780px; margin: 24px auto 0; color: #b0b8c8; font-size: 14px; line-height: 1.7; text-align: center; }
-    .pricing-note a { color: #c4b5fd; text-underline-offset: 3px; }
-    .price-features {
-      list-style: none;
-      text-align: left;
-      margin-bottom: 28px;
-    }
-    .price-features li {
-      padding: 9px 0;
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      border-bottom: 1px solid rgba(255,255,255,0.04);
-    }
-    .price-features li::before {
-      content: '\2713';
-      color: #10b981;
-      font-weight: 700;
-    }
-    .price-btn {
-      display: block;
-      width: 100%;
-      padding: 14px;
-      border-radius: 12px;
-      text-align: center;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 14px;
-      transition: all 0.3s;
-    }
-    .price-btn.free {
-      background: rgba(255,255,255,0.06);
-      color: #e2e8f0;
-      border: 1px solid #2d2d3a;
-    }
-    .price-btn.pro {
-      background: linear-gradient(135deg, #7c3aed, #a78bfa);
-      color: #fff;
-      box-shadow: 0 4px 20px rgba(124,58,237,0.35);
-    }
-    .price-btn:hover { transform: translateY(-2px); }
-    footer {
-      text-align: center;
-      padding: 48px 24px;
-      border-top: 1px solid #1e1e2e;
-      color: #64748b;
-      font-size: 13px;
-    }
-    footer a { color: #a78bfa; text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
-    @media (max-width: 768px) {
-      .hero { padding: 40px 16px; }
-      section, .showcase-section { padding: 60px 16px; }
-      .features-grid { grid-template-columns: 1fr; }
-      .pricing-grid { grid-template-columns: 1fr; }
-      .reveal-left, .reveal-right { transform: translateY(30px); }
-      .showcase-row, .showcase-row.reverse {
-        flex-direction: column;
-        gap: 40px;
-      }
-    }
-  </style>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Auto Everything Flow">
+  <meta property="og:url" content="https://www.autoeverythingflow.com/">
+  <meta property="og:title" content="Just tell your AI. It runs Google Flow for you.">
+  <meta property="og:description" content="Images, videos and downloads in Google Flow from one sentence. No code. No terminal. Paste one link.">
+  <meta property="og:image" content="https://www.autoeverythingflow.com/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Just tell your AI. It runs Google Flow for you.">
+  <meta name="twitter:description" content="Images, videos and downloads in Google Flow from one sentence. No code. No terminal. Paste one link.">
+  <meta name="twitter:image" content="https://www.autoeverythingflow.com/og-image.jpg">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Auto Everything Flow",
+    "applicationCategory": "BrowserApplication",
+    "operatingSystem": "Chrome",
+    "softwareVersion": "9.1",
+    "url": "https://www.autoeverythingflow.com/",
+    "downloadUrl": "https://chromewebstore.google.com/detail/auto-everything-flow-auto/pklocmmjbncflpkopogbfoimombnkbae",
+    "description": "Chrome extension for Google Flow: let your AI app run image, video and download jobs, or paste prompts in batches yourself.",
+    "offers": [
+      { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Pro", "price": "5.99", "priceCurrency": "USD" }
+    ]
+  }
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- HERO -->
-  <div class="hero">
-    <img src="logo.png" alt="Auto Everything Flow" class="hero-icon" width="90" height="90" fetchpriority="high" style="object-fit:contain;">
-    <h1>Auto Everything Flow</h1>
-    <span class="version-badge">v8.6 &mdash; PRO</span>
-    <p class="subtitle">Automate image generation, image-to-video conversion, and bulk downloading on Google Flow AI. Save hours with batch prompts, smart scanning, and one-click downloads.</p>
-    <div class="hero-badges">
-      <span class="hero-badge">Chrome Extension</span>
-      <span class="hero-badge">Google Flow AI</span>
-      <span class="hero-badge">30 Languages</span>
-      <span class="hero-badge">Batch Automation</span>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/logo.png" alt="" width="30" height="30">Auto Everything Flow</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="/ai-connection.html">AI connection</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="/help.html">Help</a>
+        <a class="btn btn-sm btn-primary desktop-only" data-store="nav" href="https://chromewebstore.google.com/detail/auto-everything-flow-auto/pklocmmjbncflpkopogbfoimombnkbae">Add to Chrome</a>
+      </nav>
     </div>
-    <div class="cta-group">
-      <a href="https://chromewebstore.google.com/detail/auto-everything-flow-auto/pklocmmjbncflpkopogbfoimombnkbae" class="btn btn-primary" target="_blank" rel="noopener">Add to Chrome — Free</a>
-      <a href="#features" class="btn btn-outline">See Features</a>
-    </div>
-  </div>
+  </header>
 
-  <!-- HOW IT WORKS -->
-  <section>
-    <h2 class="section-title reveal">How It Works</h2>
-    <p class="section-sub reveal">Three simple steps to automate your entire workflow on Google Flow AI.</p>
-    <div class="steps">
-      <div class="step reveal">
-        <div class="step-num">1</div>
-        <h3>Enter Your Prompts</h3>
-        <p>Paste a list of text prompts into the extension sidebar. One prompt per line, unlimited with Pro.</p>
-      </div>
-      <div class="step reveal" style="transition-delay:0.1s">
-        <div class="step-num">2</div>
-        <h3>Auto Generate</h3>
-        <p>Click start and the extension automatically submits each prompt to Flow AI with smart wait times.</p>
-      </div>
-      <div class="step reveal" style="transition-delay:0.2s">
-        <div class="step-num">3</div>
-        <h3>Scan &amp; Download</h3>
-        <p>The smart scanner finds all generated images. Download them all at once into organized folders.</p>
-      </div>
-    </div>
-  </section>
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero-home glow">
+      <div class="wrap hero-grid">
+        <div>
+          <a class="badge-new" href="/whats-new.html"><b>NEW</b>Version 9.1: the AI connection</a>
+          <h1>Just tell your AI. <span class="accent">It runs Google Flow for you.</span></h1>
+          <p class="lead">Write one sentence to Claude. Auto Everything Flow makes the images in your Google Flow project, turns them into videos and downloads everything — while you do something else.</p>
+          <div class="hero-cta">
+            <a class="btn btn-lg btn-primary desktop-only" data-store="hero" href="https://chromewebstore.google.com/detail/auto-everything-flow-auto/pklocmmjbncflpkopogbfoimombnkbae">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              Add to Chrome — it's free
+            </a>
+            <button class="btn btn-lg btn-primary touch-only" type="button" data-share>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+              <span data-share-label>Send to my computer</span>
+            </button>
+            <a class="btn btn-lg" href="/ai-connection.html">How the AI connection works</a>
+          </div>
+          <div class="hero-micro">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>3 free AI jobs</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No card</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No coding</span>
+          </div>
+          <p class="hero-alt">Prefer doing it yourself? <a href="#features">Batch prompts and bulk downloads</a> are still one click away. Already installed? <a href="https://flow.google.com/" target="_blank" rel="noopener">Open Google Flow</a></p>
+        </div>
 
-  <!-- SEE IT IN ACTION -->
-  <div class="showcase-section">
-    <h2 class="section-title reveal">See It in Action</h2>
-    <p class="section-sub reveal">Generation, downloads, video workflows and a creator Community, alongside your Flow workspace.</p>
+        <div class="demo" role="img" aria-label="Example: a one-sentence request in an AI chat, and the Google Flow project filling with images and videos.">
+          <div class="demo-pane">
+            <p class="demo-title"><i></i>Your AI chat</p>
+            <div class="bubble me">Make 8 images of a cozy cabin in the snow at night, turn the best 2 into videos, then download everything.</div>
+            <div class="demo-steps">
+              <span>8 prompts written and sent to Flow</span>
+              <span>2 images turned into videos</span>
+              <span>All results saved to a folder</span>
+            </div>
+          </div>
+          <div class="demo-pane">
+            <p class="demo-title"><i></i>Your Google Flow project</p>
+            <div class="demo-grid">
+              <div class="tile video"></div><div class="tile"></div><div class="tile"></div><div class="tile video"></div>
+              <div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div>
+            </div>
+            <div class="demo-progress"><i></i></div>
+            <div class="demo-caption"><span>Running in your Chrome</span><span>Illustration</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <!-- OVERVIEW -->
-    <div class="showcase-row">
-      <div class="showcase-text reveal-left">
-        <div class="label">All-in-One Sidebar</div>
-        <h3>Your Flow Tools in One Sidebar</h3>
-        <p>Move between Generator, Downloader, Video, Community and Settings without leaving your Flow workspace. Save character references locally for reuse, check your usage, and get help from other signed-in creators.</p>
-      </div>
-      <div class="showcase-mockup reveal-right">
-        <img src="img-main.png" alt="Auto Everything Flow main menu showing Generator, Downloader, Video and Settings sections" loading="lazy">
-      </div>
-    </div>
-
-    <!-- GENERATOR -->
-    <div class="showcase-row reverse">
-      <div class="showcase-text reveal-right">
-        <div class="label">Prompt Generator</div>
-        <h3>Batch Generate Hundreds of Images</h3>
-        <p>Paste all your prompts at once, set a wait time, and hit start. The extension feeds each prompt to Flow AI one by one, automatically. Attach a character image for consistent results across all generations. Supports 30 languages.</p>
-      </div>
-      <div class="showcase-mockup reveal-left">
-        <img src="img-generator.png" alt="Auto Everything Flow prompt generator with character image, prompt list and start button" loading="lazy">
-      </div>
-    </div>
-
-    <!-- DOWNLOADER -->
-    <div class="showcase-row">
-      <div class="showcase-text reveal-left">
-        <div class="label">Smart Downloader</div>
-        <h3>Scan, Match &amp; Download Instantly</h3>
-        <p>Enter your target prompt numbers and start scanning. The bot automatically scrolls through all your images, reads prompt numbers, and collects matching ones. Choose between Image and Video mode, adjust speed, and organize downloads into folders.</p>
-      </div>
-      <div class="showcase-mockup reveal-right">
-        <img src="img-downloader.png" alt="Auto Everything Flow downloader with scan mode, speed settings and folder options" loading="lazy">
+    <!-- Trust strip -->
+    <div class="trust-strip">
+      <div class="wrap">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6L3.3 9.2l6.1-.6z"/></svg>Featured on the Chrome Web Store</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Follows recommended practices</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>Runs in your own Chrome and Flow account</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure checkout by Paddle</span>
       </div>
     </div>
 
-    <!-- VIDEO -->
-    <div class="showcase-row reverse">
-      <div class="showcase-text reveal-right">
-        <div class="label">Image to Video</div>
-        <h3>Convert Your Images to Videos</h3>
-        <p>Scan your generated images, write a video prompt for each one, and let the bot handle the rest. It selects each image from the gallery, enters your prompt, and starts video generation &mdash; all automatically, one by one.</p>
+    <!-- How it works -->
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">How it works</p>
+          <h2>Three steps. No code, no terminal.</h2>
+          <p>Other AI tools for Flow ask you to install programs or edit config files. Here you paste one link.</p>
+        </div>
+        <div class="step-row">
+          <div class="card reveal">
+            <h3>Install and sign in</h3>
+            <p>Add the extension to Chrome, open Google Flow and sign in with Google in the side panel. One click, no card.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Connect Claude</h3>
+            <p>Copy the connection link from the panel's AI connection menu and add it in Claude as a custom connector. It takes a couple of minutes, once.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Just say it</h3>
+            <p>Tell Claude what you want. The extension does the clicking in your Flow project and reports back. You can watch or stop every job.</p>
+          </div>
+        </div>
+        <p class="center fine" style="margin-top:18px">No paid Claude plan needed: Claude's free plan allows one custom connector. <a href="/ai-connection.html">See the full guide</a></p>
       </div>
-      <div class="showcase-mockup reveal-left">
-        <img src="img-video.png" alt="Auto Everything Flow video converter scanning 71 images with video prompts" loading="lazy">
+    </section>
+
+    <!-- What you can say -->
+    <section class="section section-alt" id="examples">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">What you can say</p>
+          <h2>One sentence in. Finished work out.</h2>
+          <p>Pick an example to see what your AI asks the extension to do.</p>
+        </div>
+        <div class="say reveal" data-tabs>
+          <div class="say-list" role="tablist" aria-label="Examples">
+            <button role="tab" id="t-batch" aria-controls="p-batch" aria-selected="true">🖼️ A batch of images</button>
+            <button role="tab" id="t-char" aria-controls="p-char" aria-selected="false" tabindex="-1">🧑 The same character</button>
+            <button role="tab" id="t-video" aria-controls="p-video" aria-selected="false" tabindex="-1">🎬 Images into videos</button>
+            <button role="tab" id="t-frames" aria-controls="p-frames" aria-selected="false" tabindex="-1">🎞️ Start and end frames</button>
+            <button role="tab" id="t-dl" aria-controls="p-dl" aria-selected="false" tabindex="-1">📥 Check, retry, download</button>
+          </div>
+          <div class="card say-panel">
+            <div role="tabpanel" id="p-batch" aria-labelledby="t-batch">
+              <div class="bubble me">Write 20 scenes for a children's story about a fox who learns to swim, one image each, 16:9.</div>
+              <ol>
+                <li>Your AI writes 20 prompts.</li>
+                <li>The extension switches Flow to Image mode and sets 16:9.</li>
+                <li>It sends the prompts one after another in your open project.</li>
+                <li>Your AI checks which finished and reports back.</li>
+              </ol>
+            </div>
+            <div role="tabpanel" id="p-char" aria-labelledby="t-char" hidden>
+              <div class="bubble me">Use my saved character Mia in 10 scenes of her day in Paris.</div>
+              <ol>
+                <li>Your AI reads the characters saved in the extension.</li>
+                <li>It writes 10 scenes with Mia.</li>
+                <li>The extension attaches Mia's reference image before each prompt.</li>
+              </ol>
+            </div>
+            <div role="tabpanel" id="p-video" aria-labelledby="t-video" hidden>
+              <div class="bubble me">Turn images 1 to 4 into 8-second videos with slow camera moves.</div>
+              <ol>
+                <li>The extension lists the images in your Flow gallery.</li>
+                <li>Your AI writes a motion prompt for each one.</li>
+                <li>The extension switches Flow to Video mode and starts each video.</li>
+              </ol>
+            </div>
+            <div role="tabpanel" id="p-frames" aria-labelledby="t-frames" hidden>
+              <div class="bubble me">Make a video that starts on image 2 and ends on image 5.</div>
+              <ol>
+                <li>The extension switches Flow to Video mode with Frames.</li>
+                <li>It sets image 2 as the first frame and image 5 as the last.</li>
+                <li>Your AI writes what happens in between and starts it.</li>
+              </ol>
+            </div>
+            <div role="tabpanel" id="p-dl" aria-labelledby="t-dl" hidden>
+              <div class="bubble me">Check which prompts failed, try them again, then download everything into a folder called Fox story.</div>
+              <ol>
+                <li>Your AI reads Flow's own list of finished and failed items.</li>
+                <li>It rewrites and resends the failed prompts.</li>
+                <li>The extension downloads the results into Downloads/Fox story.</li>
+              </ol>
+            </div>
+            <p class="fine">Examples. Results depend on Google Flow and use your own Flow credits.</p>
+          </div>
+        </div>
       </div>
+    </section>
+
+    <!-- Why easier -->
+    <section class="section" id="why">
+      <div class="wrap-narrow">
+        <div class="section-head reveal">
+          <p class="eyebrow">Why it's easier</p>
+          <h2>The simple way to put AI on Google Flow</h2>
+        </div>
+        <div class="table-scroll reveal">
+          <table class="compare">
+            <thead>
+              <tr><th scope="col"></th><th scope="col">By hand</th><th scope="col">Code-based tools</th><th scope="col" class="us">Auto Everything Flow</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Setup</th><td>—</td><td>Install programs, use a terminal, edit config files</td><td class="us">Add to Chrome, paste one link</td></tr>
+              <tr><th scope="row">One sentence, many results</th><td>No</td><td>Yes</td><td class="us">Yes</td></tr>
+              <tr><th scope="row">Works with the panel closed</th><td>—</td><td>Varies</td><td class="us">Yes</td></tr>
+              <tr><th scope="row">Do it yourself panel</th><td>—</td><td>No</td><td class="us">Yes, batch prompts and bulk downloads</td></tr>
+              <tr><th scope="row">Languages</th><td>—</td><td>Mostly English</td><td class="us">30 languages</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI capabilities -->
+    <section class="section section-alt" id="ai">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Connect once</p>
+          <h2>After that, you don't even need to open the panel</h2>
+          <p>Tell your AI what you want, and your project is done while you watch a film. It can:</p>
+        </div>
+        <div class="caps reveal">
+          <div class="cap"><span class="ico" aria-hidden="true">🖼️</span><div><h3>Generate images</h3><p>One or hundreds, in your open Flow project.</p></div></div>
+          <div class="cap"><span class="ico" aria-hidden="true">🎬</span><div><h3>Make videos</h3><p>From text, from images, from two images combined, or with start and end frames.</p></div></div>
+          <div class="cap"><span class="ico" aria-hidden="true">⚙️</span><div><h3>Pick the settings</h3><p>Model, aspect ratio, length, quality and outputs, from what Flow offers right now.</p></div></div>
+          <div class="cap"><span class="ico" aria-hidden="true">✅</span><div><h3>Check and retry</h3><p>See what finished or failed and try again.</p></div></div>
+          <div class="cap"><span class="ico" aria-hidden="true">📥</span><div><h3>Download results</h3><p>Into a folder of your choice.</p></div></div>
+          <div class="cap"><span class="ico" aria-hidden="true">📁</span><div><h3>Open or create projects</h3><p>Move between your Flow projects by name.</p></div></div>
+          <div class="cap"><span class="ico" aria-hidden="true">🌙</span><div><h3>Work in the background</h3><p>With the panel closed and Chrome behind other apps.</p></div></div>
+        </div>
+        <p class="center fine" style="margin-top:18px">Keep your computer awake and Chrome open. Jobs over 50 prompts ask you once before they start. Uses your own Google Flow credits.</p>
+      </div>
+    </section>
+
+    <!-- Classic features -->
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Prefer doing it yourself?</p>
+          <h2>The side panel does the busywork</h2>
+          <p>Everything the AI uses is also one click away in the panel.</p>
+        </div>
+
+        <div class="feature reveal">
+          <div>
+            <h3 style="font-size:1.4rem">Paste every prompt. It handles the queue.</h3>
+            <p>Paste all your prompts at once, one per line, set the wait between them and press Start. The extension sends them to Flow one after another.</p>
+          </div>
+          <figure class="feature-media" style="margin:0"><img src="/assets/img/batch-prompts.webp" alt="The Generator panel next to a Google Flow project, with a list of prompts and the wait setting" width="960" height="600" loading="lazy" decoding="async"></figure>
+        </div>
+
+        <div class="feature reveal">
+          <div>
+            <h3 style="font-size:1.4rem">Name a character once. Reuse it in every prompt.</h3>
+            <p>Give the character's name from your Flow project and the extension attaches its reference image before each prompt, so the same person appears across scenes. Final results depend on Google Flow.</p>
+          </div>
+          <figure class="feature-media" style="margin:0"><img src="/assets/img/character.webp" alt="Flow's add menu finding a saved character reference by name" width="960" height="600" loading="lazy" decoding="async"></figure>
+        </div>
+
+        <div class="feature reveal">
+          <div>
+            <h3 style="font-size:1.4rem">Bulk downloads, ready to sort.</h3>
+            <p>Scan the project and download every image or video at once into a folder. Number your prompts and the files sort in order.</p>
+          </div>
+          <figure class="feature-media" style="margin:0"><img src="/assets/img/bulk-download.webp" alt="The Downloader panel and a downloads folder with numbered files" width="960" height="600" loading="lazy" decoding="async"></figure>
+        </div>
+
+        <div class="feature reveal">
+          <div>
+            <h3 style="font-size:1.4rem">Your images. The next scene.</h3>
+            <p>Scan your gallery, write a motion prompt for each image and the extension starts the videos one by one.</p>
+          </div>
+          <figure class="feature-media" style="margin:0"><img src="/assets/img/image-to-video.webp" alt="The Video panel turning gallery images into videos" width="960" height="600" loading="lazy" decoding="async"></figure>
+        </div>
+
+        <div class="mini-grid">
+          <div class="cap reveal"><span class="ico" aria-hidden="true">🌍</span><div><h3>30 languages</h3><p>English, Türkçe, Español, Português, हिन्दी, 日本語 and 24 more.</p></div></div>
+          <div class="cap reveal"><span class="ico" aria-hidden="true">🎨</span><div><h3>Light and dark</h3><p>Pick the theme that suits you.</p></div></div>
+          <div class="cap reveal"><span class="ico" aria-hidden="true">💬</span><div><h3>Creator chat</h3><p>Signed-in users can talk about Flow workflows in the panel.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who for -->
+    <section class="section section-alt" id="who">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Made for</p>
+          <h2>People who make a lot in Google Flow</h2>
+        </div>
+        <div class="caps reveal">
+          <div class="cap"><span class="ico" aria-hidden="true">📺</span><div><h3>YouTube and Shorts creators</h3><p>Dozens of scenes and clips for every video.</p></div></div>
+          <div class="cap"><span class="ico" aria-hidden="true">🛍️</span><div><h3>Online shops</h3><p>Product photos in many styles and sizes.</p></div></div>
+          <div class="cap"><span class="ico" aria-hidden="true">📚</span><div><h3>Story and book makers</h3><p>The same characters across a whole story.</p></div></div>
+          <div class="cap"><span class="ico" aria-hidden="true">🏢</span><div><h3>Agencies</h3><p>Many variations for clients, without the clicking.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Pricing</p>
+          <h2>Start free. Go Pro when you need more.</h2>
+        </div>
+        <div class="plans">
+          <div class="card plan reveal">
+            <h3>Free</h3>
+            <p class="amount">$0 <span>forever</span></p>
+            <ul>
+              <li>10 prompt generations per 24 hours</li>
+              <li>10 downloads per 24 hours</li>
+              <li><span><strong>3 free AI jobs</strong> (within the daily limits)</span></li>
+              <li>Batch prompts and smart scanning</li>
+              <li>Folder organization</li>
+            </ul>
+            <a class="btn desktop-only" data-store="pricing" href="https://chromewebstore.google.com/detail/auto-everything-flow-auto/pklocmmjbncflpkopogbfoimombnkbae">Add to Chrome — free</a>
+            <button class="btn touch-only" type="button" data-share><span data-share-label>Send to my computer</span></button>
+          </div>
+          <div class="card plan pro reveal">
+            <span class="pill tag">AI included</span>
+            <h3>Pro</h3>
+            <p class="amount">$5.99 <span>/ month</span></p>
+            <ul>
+              <li><span><strong>AI connection:</strong> your AI runs Flow jobs for you</span></li>
+              <li>No extension generation limit</li>
+              <li>No extension download limit</li>
+              <li>Auto character selection</li>
+              <li>Priority support</li>
+            </ul>
+            <a class="btn btn-primary" href="https://www.autoeverythingflow.com/subscribe.html">Upgrade to Pro</a>
+          </div>
+        </div>
+        <div class="pricing-notes reveal">
+          <p class="fine">Billed monthly through Paddle; tax is included or added based on your location and shown in checkout. This subscription covers the extension, not Google Flow access or Google credits. Google's limits still apply. Sign in with the email you use in the extension; Pro activates after payment is verified. Cancel future renewals any time in the Paddle portal linked in your subscription email.</p>
+          <p class="fine"><a href="/terms-of-service.html#refund-policy">Refund policy</a> · <a href="/help.html#billing">Billing help and earlier Lemon purchases</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Questions</p>
+          <h2>Good to know</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Is it safe? What can the AI see?</summary>
+            <div class="answer"><p>The AI app can only send jobs to the extension and read their status and a short result summary (for example counts or prompt names). It cannot see your password, payment details, the images themselves or any page outside Google Flow. Jobs are deleted after 7 days, and you can switch the connection off or remove an app at any time. Details are in the <a href="/privacy-policy.html">privacy policy</a>.</p></div>
+          </details>
+          <details>
+            <summary>Does it use my Google Flow credits?</summary>
+            <div class="answer"><p>Yes. Everything runs in your own Google Flow account, so Flow's own credits and limits apply. Auto Everything Flow does not include Flow access or credits.</p></div>
+          </details>
+          <details>
+            <summary>Do I need a paid Claude plan?</summary>
+            <div class="answer"><p>No. Claude's free plan allows one custom connector, which is all you need.</p></div>
+          </details>
+          <details>
+            <summary>Does it work with ChatGPT or Gemini?</summary>
+            <div class="answer"><p>Today we recommend Claude. ChatGPT can run jobs only in Business, Enterprise and Edu workspaces, where an admin adds it; personal ChatGPT accounts can't. We haven't tested Gemini yet, so we don't promise it.</p></div>
+          </details>
+          <details>
+            <summary>What exactly is free?</summary>
+            <div class="answer"><p>Every 24 hours: 10 prompt generations and 10 downloads. On top of that, signed-in accounts get 3 AI jobs to try the AI connection. AI jobs (including gallery scans and downloads) also count toward the daily limits. No card needed.</p></div>
+          </details>
+          <details>
+            <summary>Do I need to keep the panel open or stay at my computer?</summary>
+            <div class="answer"><p>No to the panel: jobs run with it closed. Yes to the computer: keep it awake with Chrome open, because the work happens in your own browser.</p></div>
+          </details>
+          <details>
+            <summary>Can I stop a job?</summary>
+            <div class="answer"><p>Yes. Press Stop in the panel or ask your AI to cancel. Jobs with more than 50 prompts ask you once in the panel before they start. Prompts already sent to Flow are not undone.</p></div>
+          </details>
+          <details>
+            <summary>What if Google changes Flow?</summary>
+            <div class="answer"><p>Flow changes often. We watch it closely and usually ship a fix within days. Updates install automatically from the Chrome Web Store.</p></div>
+          </details>
+          <details>
+            <summary>How do I cancel or get a refund?</summary>
+            <div class="answer"><p>Cancel future renewals in the Paddle portal linked in your subscription email. For refunds, see our <a href="/terms-of-service.html#refund-policy">refund policy</a> or <a href="/help.html#billing">billing help</a>.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final call -->
+    <section class="section">
+      <div class="wrap">
+        <div class="cta-final reveal">
+          <h2>Try it free — 3 AI jobs on us</h2>
+          <p>Install, sign in with Google and connect Claude. No card, no code.</p>
+          <div class="hero-cta">
+            <a class="btn btn-lg btn-primary desktop-only" data-store="final" href="https://chromewebstore.google.com/detail/auto-everything-flow-auto/pklocmmjbncflpkopogbfoimombnkbae">Add to Chrome — it's free</a>
+            <button class="btn btn-lg btn-primary touch-only" type="button" data-share><span data-share-label>Send to my computer</span></button>
+            <a class="btn btn-lg" href="/ai-connection.html">Read the setup guide</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="row" style="justify-content:space-between">
+        <a class="brand" href="/"><img src="/logo.png" alt="" width="30" height="30">Auto Everything Flow <span class="faint" style="font-weight:500">v9.1</span></a>
+        <nav class="foot-links" aria-label="Footer">
+          <a href="/ai-connection.html">AI connection</a>
+          <a href="/whats-new.html">What's new</a>
+          <a href="/help.html">Help</a>
+          <a href="/subscribe.html">Pro</a>
+          <a href="/privacy-policy.html">Privacy</a>
+          <a href="/terms-of-service.html">Terms</a>
+          <a href="/terms-of-service.html#refund-policy">Refunds</a>
+          <a href="mailto:autoeverythingflow@gmail.com">Contact</a>
+        </nav>
+      </div>
+      <p class="legal">Auto Everything Flow is independent software. It is not affiliated with, endorsed by or sponsored by Google or Anthropic. Google Flow is a trademark of Google LLC. Claude is a trademark of Anthropic, PBC.</p>
+      <p>&copy; <span data-year>2026</span> Auto Everything Flow</p>
     </div>
-  </div>
-
-  <!-- OLD MOCKUPS REMOVED -->
-
-  <!-- FEATURES -->
-  <section id="features">
-    <h2 class="section-title reveal">Powerful Features</h2>
-    <p class="section-sub reveal">Everything you need to supercharge your AI image workflow.</p>
-    <div class="features-grid">
-      <div class="feature-card reveal">
-        <div class="feature-icon">&#x1F680;</div>
-        <h3>Batch Prompt Generation</h3>
-        <p>Submit hundreds of prompts automatically. Set custom wait times between generations for optimal results.</p>
-      </div>
-      <div class="feature-card reveal" style="transition-delay:0.05s">
-        <div class="feature-icon">&#x1F50D;</div>
-        <h3>Smart Image Scanner</h3>
-        <p>Intelligent scanning detects generated images across your Flow AI workspace. Supports both image and video modes.</p>
-      </div>
-      <div class="feature-card reveal" style="transition-delay:0.1s">
-        <div class="feature-icon">&#x1F4E5;</div>
-        <h3>One-Click Bulk Download</h3>
-        <p>Download all found images at once into custom-named folders. Organized automatically and ready to use.</p>
-      </div>
-      <div class="feature-card reveal" style="transition-delay:0.15s">
-        <div class="feature-icon">&#x1F3AD;</div>
-        <h3>Character Persistence</h3>
-        <p>Reuse the same character reference in your prompts. Save references and favorites locally for easier selection. Final generated results depend on Google Flow.</p>
-      </div>
-      <div class="feature-card reveal" style="transition-delay:0.2s">
-        <div class="feature-icon">&#x1F30D;</div>
-        <h3>30 Language Support</h3>
-        <p>Full support for 30 languages including English, Turkish, Spanish, French, German, Japanese, Korean, and more.</p>
-      </div>
-      <div class="feature-card reveal" style="transition-delay:0.25s">
-        <div class="feature-icon">&#x1F3A8;</div>
-        <h3>Light &amp; Dark Themes</h3>
-        <p>Choose between light and dark modes for comfortable use at any time of day.</p>
-      </div>
-      <div class="feature-card reveal">
-        <div class="feature-icon">&#x1F4AC;</div>
-        <h3>Flow Creator Community</h3>
-        <p>Signed-in Free and Pro users can chat about Flow workflows. Choose to translate a message into your selected interface language when you need it.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRICING -->
-  <section id="pricing">
-    <h2 class="section-title reveal">Simple Pricing</h2>
-    <p class="section-sub reveal">Start free, upgrade when you need more power.</p>
-    <div class="pricing-grid">
-      <div class="price-card reveal">
-        <h3>Free</h3>
-        <div class="price-amount">$0</div>
-        <div class="price-period">forever</div>
-        <ul class="price-features">
-          <li>10 prompt generations per 24-hour window</li>
-          <li>10 downloads per 24-hour window</li>
-          <li>Batch prompt input</li>
-          <li>Smart image scanning</li>
-          <li>Folder organization</li>
-        </ul>
-        <a href="https://chromewebstore.google.com/detail/auto-everything-flow-auto/pklocmmjbncflpkopogbfoimombnkbae" class="price-btn free" target="_blank" rel="noopener">Install Free</a>
-      </div>
-      <div class="price-card pro reveal" style="transition-delay:0.1s">
-        <h3>Pro</h3>
-        <div class="price-amount">$5.99 <span>/ mo</span></div>
-        <div class="price-period">billed monthly; applicable tax shown at checkout</div>
-        <ul class="price-features">
-          <li>No extension prompt-generation quota</li>
-          <li>No extension download quota</li>
-          <li>Batch prompt input</li>
-          <li>Smart image scanning</li>
-          <li>Folder organization</li>
-          <li>Auto character selection</li>
-          <li>Priority support</li>
-        </ul>
-        <a href="https://www.autoeverythingflow.com/subscribe.html" class="price-btn pro">Upgrade to Pro</a>
-      </div>
-    </div>
-    <p class="pricing-note">New Pro subscriptions are sold through Paddle and renew monthly until canceled. Sign in with the email you use in the extension; Pro activates after payment is verified. Manage renewals through the Paddle portal linked in your subscription email.</p>
-    <p class="pricing-note">This subscription covers the extension, not Google Flow access or Google credits. Google's limits still apply. Tax is included or added based on your location; review the final total in checkout. Have a discount code? Apply it there before paying.</p>
-    <p class="pricing-note"><a href="terms-of-service.html#refund-policy">Refund policy</a> &middot; <a href="help.html#billing">Billing help and earlier Lemon purchases</a></p>
-  </section>
-
-  <!-- HELP & CONTACT -->
-  <section id="contact">
-    <h2 class="section-title reveal">Help &amp; Contact</h2>
-    <p class="section-sub reveal">Need help or have a question? Reach out to us.</p>
-    <div class="features-grid">
-      <div class="feature reveal">
-        <div class="feature-icon">&#x1F4E7;</div>
-        <h3>Email Us</h3>
-        <p>For support, feedback, or business inquiries.</p>
-        <a href="mailto:autoeverythingflow@gmail.com" style="color:#a78bfa;text-decoration:none;font-size:14px;display:inline-block;margin-top:8px;">autoeverythingflow@gmail.com</a>
-      </div>
-      <div class="feature reveal">
-        <div class="feature-icon">&#x1F4BB;</div>
-        <h3>GitHub</h3>
-        <p>Report bugs, request features, or contribute.</p>
-        <a href="https://github.com/ahmethan41/autoeverythingflow-privacy" target="_blank" rel="noopener" style="color:#a78bfa;text-decoration:none;font-size:14px;display:inline-block;margin-top:8px;">View on GitHub &rarr;</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <p>Auto Everything Flow v8.6 &mdash; Built for creators who use Google Flow AI</p>
-    <p style="margin-top:8px;">
-      <a href="privacy-policy.html">Privacy Policy</a> &nbsp;|&nbsp;
-      <a href="terms-of-service.html">Terms of Service</a> &nbsp;|&nbsp;
-      <a href="terms-of-service.html#refund-policy">Refund Policy</a> &nbsp;|&nbsp;
-      <a href="help.html">Contact</a> &nbsp;|&nbsp;
-      <a href="https://github.com/ahmethan41/autoeverythingflow-privacy" target="_blank" rel="noopener">GitHub</a>
-    </p>
-    <p style="margin-top:12px;">Independent software, not affiliated with or endorsed by Google.</p>
-    <p style="margin-top:12px;">&copy; 2026 Auto Everything Flow. All rights reserved.</p>
   </footer>
 
-  <!-- SCROLL REVEAL SCRIPT -->
-  <script>
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
-      observer.observe(el);
-    });
-  </script>
-
+  <script src="/assets/site.js" defer></script>
 </body>
 </html>

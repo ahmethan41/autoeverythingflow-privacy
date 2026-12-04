@@ -52,6 +52,63 @@
     } catch (_) { /* keep the plain link */ }
   });
 
+  // Phones cannot run Chrome extensions: "Send this to my computer" shares or copies the link.
+  document.querySelectorAll('[data-share]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var url = 'https://www.autoeverythingflow.com/';
+      var done = function (text) {
+        var label = button.querySelector('[data-share-label]') || button;
+        var old = label.textContent;
+        label.textContent = text;
+        setTimeout(function () { label.textContent = old; }, 2200);
+      };
+      if (navigator.share) {
+        navigator.share({ title: 'Auto Everything Flow', text: 'Open this on your computer:', url: url }).catch(function () {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(function () { done('Link copied'); }, function () { done(url); });
+      } else {
+        done(url);
+      }
+    });
+  });
+
+  // Copy buttons (for example the connection address on the AI connection page)
+  document.querySelectorAll('[data-copy]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var value = button.getAttribute('data-copy');
+      var label = button.querySelector('[data-copy-label]') || button;
+      var old = label.textContent;
+      var show = function (text) { label.textContent = text; setTimeout(function () { label.textContent = old; }, 1800); };
+      if (navigator.clipboard) navigator.clipboard.writeText(value).then(function () { show('Copied'); }, function () { show('Copy failed'); });
+      else show('Copy failed');
+    });
+  });
+
+  // "What can I say?" examples: one panel visible at a time.
+  document.querySelectorAll('[data-tabs]').forEach(function (group) {
+    var tabs = group.querySelectorAll('[role="tab"]');
+    var select = function (tab) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !on;
+      });
+    };
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { select(tab); });
+      tab.addEventListener('keydown', function (event) {
+        var next = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1 : (event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 0);
+        if (!next) return;
+        event.preventDefault();
+        var target = tabs[(i + next + tabs.length) % tabs.length];
+        target.focus();
+        select(target);
+      });
+    });
+  });
+
   // Footer year
   var year = document.querySelector('[data-year]');
   if (year) year.textContent = String(new Date().getFullYear());

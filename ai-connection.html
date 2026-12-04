@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-page="ai-connection">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connect Claude to Google Flow — no code | Auto Everything Flow</title>
+  <meta name="description" content="Step-by-step guide: connect Claude to Google Flow with the Auto Everything Flow extension. Paste one link, approve with an email code, then just tell Claude what to make.">
+  <meta name="theme-color" content="#0a0a10">
+  <link rel="canonical" href="https://www.autoeverythingflow.com/ai-connection.html">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.autoeverythingflow.com/ai-connection.html">
+  <meta property="og:title" content="Connect Claude to Google Flow — no code">
+  <meta property="og:description" content="Paste one link, approve with an email code, then just tell Claude what to make in Google Flow.">
+  <meta property="og:image" content="https://www.autoeverythingflow.com/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>
+    .guide-hero { padding-block: clamp(40px, 7vw, 80px) 24px; }
+    .guide-hero .lead { max-width: 640px; margin: 0 auto; color: var(--muted); font-size: 1.1rem; }
+    .guide .card + .card { margin-top: 16px; }
+    .guide h2 { font-size: 1.35rem; }
+    .guide .step-tag { display: inline-block; margin-bottom: 8px; color: var(--brand-3); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px 22px; }
+    .tools div { padding: 8px 0; border-bottom: 1px solid var(--line); }
+    .tools code { color: var(--brand-3); font-size: .86rem; }
+    .tools span { display: block; color: var(--muted); font-size: .88rem; }
+  </style>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/logo.png" alt="" width="30" height="30">Auto Everything Flow</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="/ai-connection.html" aria-current="page">AI connection</a>
+        <a href="/#features">Features</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/help.html">Help</a>
+        <a class="btn btn-sm btn-primary desktop-only" data-store="nav" href="https://chromewebstore.google.com/detail/auto-everything-flow-auto/pklocmmjbncflpkopogbfoimombnkbae">Add to Chrome</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="guide-hero glow center">
+      <div class="wrap-narrow">
+        <p class="eyebrow">AI connection · Version 9.1</p>
+        <h1 style="font-size:clamp(2rem,4.4vw,3rem)">Connect Claude to Google Flow — no code</h1>
+        <p class="lead">Paste one link, approve with an email code, and from then on just tell Claude what to make. The extension does the clicking in your own Chrome.</p>
+        <nav class="toc" aria-label="On this page">
+          <a href="#setup">Setup</a>
+          <a href="#say">What to say</a>
+          <a href="#limits">Limits</a>
+          <a href="#trouble">Troubleshooting</a>
+          <a href="#other-apps">ChatGPT and Gemini</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#tools">Tools</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section guide" id="setup" style="padding-top:28px" aria-label="Setup">
+      <div class="wrap-narrow">
+        <div class="note" style="margin-bottom:18px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+          <span><strong>You need:</strong> Chrome on a computer, a Google Flow account, the Auto Everything Flow extension (free) and a Claude account. Claude's free plan works: it allows one custom connector.</span>
+        </div>
+
+        <article class="card">
+          <span class="step-tag">Step 1</span>
+          <h2>Install the extension and sign in</h2>
+          <p class="muted">Add Auto Everything Flow to Chrome, open <a href="https://flow.google.com/" target="_blank" rel="noopener">Google Flow</a>, click the extension icon to open the side panel and sign in with Google (Settings › Account). Pro accounts can run as many jobs as they like; free accounts get 3 AI jobs to try it.</p>
+          <div class="step-actions">
+            <a class="btn btn-primary desktop-only" data-store="guide" href="https://chromewebstore.google.com/detail/auto-everything-flow-auto/pklocmmjbncflpkopogbfoimombnkbae">Add to Chrome — free</a>
+            <a class="btn" href="/welcome.html">Show the 3-step install guide</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="step-tag">Step 2</span>
+          <h2>Switch on the AI connection</h2>
+          <p class="muted">In the side panel, open the <strong>AI connection</strong> menu and turn on <strong>Allow AI to run jobs</strong>. The menu also shows the connection address and the same steps as this page.</p>
+        </article>
+
+        <article class="card">
+          <span class="step-tag">Step 3</span>
+          <h2>Add it to Claude</h2>
+          <p class="muted">Copy the connection address:</p>
+          <div class="address">
+            <code>https://kjgskmhpqqrsejxhbofn.supabase.co/functions/v1/mcp</code>
+            <button class="btn btn-sm" type="button" data-copy="https://kjgskmhpqqrsejxhbofn.supabase.co/functions/v1/mcp"><span data-copy-label>Copy</span></button>
+          </div>
+          <ol class="muted" style="margin:16px 0 0;padding-inline-start:20px;display:grid;gap:6px">
+            <li>In Claude, go to <strong>Customize › Connectors</strong>.</li>
+            <li>Click <strong>+ Add</strong>, then <strong>Add custom connector</strong>.</li>
+            <li>Type a name (for example <em>Auto Everything</em>), paste the address and click through to <strong>Add</strong>.</li>
+          </ol>
+          <div class="step-actions">
+            <a class="btn" href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">Open Claude connectors</a>
+          </div>
+          <p class="fine" style="margin-top:12px">On Claude Team and Enterprise plans, an owner adds connectors in Organization settings › Connectors.</p>
+        </article>
+
+        <article class="card">
+          <span class="step-tag">Step 4</span>
+          <h2>Connect and approve</h2>
+          <p class="muted">Click <strong>Connect</strong> next to the new connector. Our page opens: enter the email you are signed in with in the extension, type the code we email you, then click <strong>Approve</strong>. Use the same account as the extension, otherwise jobs can't reach your Chrome.</p>
+        </article>
+
+        <article class="card">
+          <span class="step-tag">Step 5</span>
+          <h2>Just tell Claude what you want</h2>
+          <p class="muted">In a chat, check that the connector is on under <strong>+ › Connectors</strong>, then ask. Claude checks that everything is ready, sends the job and tells you when it's done. You can watch and stop every job in the side panel.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-alt prose" id="say">
+      <div class="wrap-narrow">
+        <h2>What to say</h2>
+        <p>Talk normally. A few ideas:</p>
+        <div class="grid-2">
+          <div class="bubble me" style="max-width:none">Write 20 scenes for a story about a fox who learns to swim, one image each, 16:9.</div>
+          <div class="bubble me" style="max-width:none">Use my saved character Mia in 10 scenes of her day in Paris.</div>
+          <div class="bubble me" style="max-width:none">Turn images 1 to 4 into 8-second videos with slow camera moves.</div>
+          <div class="bubble me" style="max-width:none">Make a video that starts on image 2 and ends on image 5.</div>
+          <div class="bubble me" style="max-width:none">Which prompts failed? Retry them, then download everything into a folder called Fox story.</div>
+          <div class="bubble me" style="max-width:none">Open my project called Winter ad and show me which Flow models I can use.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section prose" id="limits">
+      <div class="wrap-narrow">
+        <h2>Limits and good to know</h2>
+        <ul>
+          <li><strong>Free accounts:</strong> 3 AI jobs to try it. AI jobs (including gallery scans and downloads) also count toward the free daily limits of 10 generations and 10 downloads.</li>
+          <li><strong>Pro:</strong> no extension limits on generations, downloads or AI jobs. Google Flow's own credits and limits still apply.</li>
+          <li><strong>Job size:</strong> up to 100 prompts per job. Jobs over 50 prompts ask you once in the panel before they start.</li>
+          <li><strong>One job at a time</strong> per account, and a few requests per minute, to keep Flow and your account safe.</li>
+          <li><strong>Keep the computer awake and Chrome open.</strong> The side panel can stay closed.</li>
+          <li><strong>Credits:</strong> jobs run in your own Flow account and use your Flow credits.</li>
+          <li><strong>Settings Flow decides:</strong> the models, aspect ratios and lengths on offer come from Flow and can change; Claude reads them live.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-alt prose" id="trouble">
+      <div class="wrap-narrow">
+        <h2>Troubleshooting</h2>
+        <dl class="kv">
+          <dt>"The extension is not connected"</dt>
+          <dd>Open Chrome, open the side panel once, and check that the AI connection is switched on. Make sure you are signed in with the same account you approved in Claude.</dd>
+          <dt>"Flow needs a refresh"</dt>
+          <dd>After the extension updates, the Flow tab must be reloaded. Ask Claude to refresh Flow, or press F5 in the Flow tab.</dd>
+          <dt>"The free AI trial is used up"</dt>
+          <dd>Your 3 free AI jobs are done. <a href="/subscribe.html">Pro</a> keeps your AI connection running.</dd>
+          <dt>The connector stopped working</dt>
+          <dd>In Claude, disconnect and connect the connector again (Step 4). If you removed Claude from the extension's app list, connect again too.</dd>
+          <dt>Claude can't find the tools</dt>
+          <dd>Start a new chat and check that the connector is on under + › Connectors.</dd>
+          <dt>A job failed</dt>
+          <dd>Claude gets the reason and usually knows what to do. If not, check the side panel and <a href="/help.html">contact us</a>.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section prose" id="other-apps">
+      <div class="wrap-narrow">
+        <h2>ChatGPT and Gemini</h2>
+        <p><strong>ChatGPT</strong> can run jobs only in Business, Enterprise and Edu workspaces, where an admin adds the connection as a custom MCP server with OAuth. Personal ChatGPT accounts can't run jobs; use Claude instead (its free plan works).</p>
+        <p><strong>Gemini</strong> has not been tested with Auto Everything Flow yet, so we don't promise it.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt prose" id="privacy">
+      <div class="wrap-narrow">
+        <h2>What the AI can and can't see</h2>
+        <ul>
+          <li>It can send jobs (prompts, settings, a download folder name) and read their status and a short result summary, such as counts, prompts found in a scan or your Flow project names.</li>
+          <li>It can't see your password, payment details, the images and videos themselves, or any page outside Google Flow.</li>
+          <li>Jobs are deleted after 7 days. You can switch the connection off or remove an app at any time in the extension.</li>
+          <li>What you write to Claude is also handled by Anthropic under its own privacy policy.</li>
+        </ul>
+        <p>Full details: <a href="/privacy-policy.html">privacy policy</a> and <a href="/terms-of-service.html">terms</a>.</p>
+      </div>
+    </section>
+
+    <section class="section prose" id="tools">
+      <div class="wrap-narrow">
+        <h2>Tools the AI can use</h2>
+        <p>For the technically curious. Tools that change something in Flow work for Pro accounts and for free trial jobs.</p>
+        <div class="tools">
+          <div><code>get_status</code><span>Is everything ready? Plan, extension, open project.</span></div>
+          <div><code>list_characters</code><span>Characters saved in the extension.</span></div>
+          <div><code>get_flow_settings</code><span>Models, aspect ratios, lengths and credit cost Flow offers.</span></div>
+          <div><code>generate_images</code><span>Send image prompts to the open project.</span></div>
+          <div><code>generate_videos</code><span>Send text-to-video prompts.</span></div>
+          <div><code>scan_gallery</code><span>Number the images in the gallery.</span></div>
+          <div><code>images_to_video</code><span>Animate images, alone or combined.</span></div>
+          <div><code>frames_to_video</code><span>Videos from start and end frames.</span></div>
+          <div><code>get_results</code><span>What finished, failed or is still rendering.</span></div>
+          <div><code>download_results</code><span>Download images or videos into a folder.</span></div>
+          <div><code>list_projects</code><span>Your Flow projects.</span></div>
+          <div><code>open_project</code><span>Open a project by name or id.</span></div>
+          <div><code>create_project</code><span>Create and open a new project.</span></div>
+          <div><code>open_flow</code><span>Open or focus Google Flow.</span></div>
+          <div><code>refresh_flow</code><span>Reload the Flow tab after an update.</span></div>
+          <div><code>get_job</code><span>Follow a job's progress.</span></div>
+          <div><code>cancel_job</code><span>Stop a job.</span></div>
+        </div>
+        <p class="fine" style="margin-top:18px">Support: <a href="mailto:autoeverythingflow@gmail.com">autoeverythingflow@gmail.com</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="row" style="justify-content:space-between">
+        <a class="brand" href="/"><img src="/logo.png" alt="" width="30" height="30">Auto Everything Flow <span class="faint" style="font-weight:500">v9.1</span></a>
+        <nav class="foot-links" aria-label="Footer">
+          <a href="/">Home</a>
+          <a href="/whats-new.html">What's new</a>
+          <a href="/help.html">Help</a>
+          <a href="/subscribe.html">Pro</a>
+          <a href="/privacy-policy.html">Privacy</a>
+          <a href="/terms-of-service.html">Terms</a>
+        </nav>
+      </div>
+      <p class="legal">Auto Everything Flow is independent software. It is not affiliated with, endorsed by or sponsored by Google or Anthropic. Google Flow is a trademark of Google LLC. Claude is a trademark of Anthropic, PBC.</p>
+      <p>&copy; <span data-year>2026</span> Auto Everything Flow</p>
+    </div>
+  </footer>
+
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>
