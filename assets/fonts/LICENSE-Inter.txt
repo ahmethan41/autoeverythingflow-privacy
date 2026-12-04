@@ -1,0 +1,5 @@
+The font files in this folder are subsets of Inter (version 4.001).
+Inter is Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter).
+Inter is licensed under the SIL Open Font License, Version 1.1:
+https://openfontlicense.org/open-font-license-official-text/
+These files were subset (Latin and Latin Extended, weights 400-800) for web use.

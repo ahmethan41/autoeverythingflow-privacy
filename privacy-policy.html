@@ -99,7 +99,7 @@
         <article class="card">
             <section id="en" class="language active">
                 <h1>Privacy Policy</h1>
-                <p class="date">Last updated: November 19, 2026</p>
+                <p class="date">Last updated: December 4, 2026</p>
 
                 <h2>1. Purpose and scope</h2>
                 <p>This policy covers the extension and our website, including verified sign-in and subscription checkout.</p>
@@ -123,7 +123,17 @@
                 <h2>6. Optional translation</h2>
                 <p>If you ask to translate a Community message, the client sends the message ID and target language to Supabase. After authorization, the server sends only that message body and target language to Google Cloud Translation. Results may be cached for up to 24 hours; the original remains available and Google attribution is shown.</p>
 
-                <h2>7. Service providers</h2>
+                <h2>7. Optional AI connection (Pro or free trial)</h2>
+                <p>If you switch on the extension's "AI connection" menu, an AI app that you connect yourself (for example Claude) can send jobs to the extension, such as generating images or videos in your Google Flow project, scanning your Flow gallery, opening or creating Flow projects, or downloading results. The AI connection is included in Pro; signed-in free accounts get a few free AI jobs to try it. You connect an app on our consent page by signing in with a code sent to your extension account's email and clicking Approve.</p>
+                <ul>
+                    <li><strong>Connection:</strong> the connected app's name and its OAuth authorization, managed by Supabase Auth.</li>
+                    <li><strong>Extension status:</strong> a random panel instance ID, the extension version, how many Flow tabs are open, the open Flow project's ID and name, whether Flow is in image or video mode and whether Flow's own agent is on, whether the extension is busy or the Flow page needs a refresh, whether the AI connection is on, and when it was last seen.</li>
+                    <li><strong>Jobs:</strong> the requested action and its settings (for example prompts, character names, counts, model, aspect ratio, download folder or project name), progress, a result summary (for example counts, the download folder name, failed file names, prompts found in a gallery scan, or the names of your Flow projects) and an error code.</li>
+                    <li><strong>Free trial:</strong> how many free AI jobs your account has used. This counter is kept with your account.</li>
+                </ul>
+                <p>This data is used only to pass jobs to your extension and report their status back to the app you connected. The connected app cannot see your password, payment details or pages outside Google Flow. What you write to the AI app, and the results it receives from us, are also handled by that app's provider (Anthropic, OpenAI or Google) under its own privacy policy. Jobs are deleted after 7 days and extension status records after at most 30 days of inactivity. You can switch the AI connection off or remove a connected app at any time in the extension.</p>
+
+                <h2>8. Service providers</h2>
                 <ul>
                     <li><strong>Supabase:</strong> authentication, profiles, quota, Pro status, and Community data when enabled.</li>
                     <li><strong>Email delivery:</strong> the mail service configured with Supabase delivers sign-in codes to the address you provide.</li>
@@ -134,7 +144,7 @@
                 </ul>
                 <p>Only data necessary for the selected function is shared. It is not transferred for advertising, data brokerage, credit assessment, or an unrelated purpose.</p>
 
-                <h2>8. Retention and deletion</h2>
+                <h2>9. Retention and deletion</h2>
                 <ul>
                     <li>Public Community messages are normally retained for no more than 90 days.</li>
                     <li>Reported content may remain as non-public evidence until review closes, then be deleted or tombstoned by the next cleanup job.</li>
@@ -144,7 +154,7 @@
                 </ul>
                 <p>“Delete my Community data” removes the Community profile, messages, translations, report/block relationships, and presence. It does not automatically delete the sign-in account, cancel a paid subscription with Paddle or Lemon Squeezy, or delete billing, safety and quota records. A content-free deletion receipt may remain for up to 24 hours. Complete server-account deletion can be requested by email. Billing/access records are retained while needed to administer subscriptions, investigate payment issues, and meet applicable recordkeeping obligations; the Community message retention periods do not apply to those records.</p>
 
-                <h2>9. Chrome permissions</h2>
+                <h2>10. Chrome permissions</h2>
                 <ul>
                     <li><strong>activeTab, tabs, scripting:</strong> locate the Flow tab and run the automation selected by the user.</li>
                     <li><strong>storage:</strong> retain preferences, job data, and session state.</li>
@@ -155,18 +165,18 @@
                 </ul>
                 <p>The manifest requests host access for <code>labs.google</code>, <code>*.labs.google.com</code>, <code>flow.google.com</code> and <code>*.supabase.co</code>. The Supabase permission is a wildcard; the released client uses our fixed production project for account and service requests. Flow automation is scoped to supported Flow pages. The extension does <strong>not</strong> request the debugger permission.</p>
 
-                <h2>10. Security and Limited Use</h2>
+                <h2>11. Security and Limited Use</h2>
                 <p>Server traffic uses HTTPS/WSS; server secrets are not shipped in the extension; authorization and row-level controls restrict database access. We limit data access, volume, and retention to what each feature requires.</p>
                 <p><strong>Auto Everything Flow's use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements, and the Chrome Web Store User Data Policy Limited Use requirements.</strong></p>
 
-                <h2>11. Children, changes, and contact</h2>
+                <h2>12. Children, changes, and contact</h2>
                 <p>The service is not directed to children, and we do not knowingly collect personal data from children. Material changes will update the effective date and, when required, trigger an in-extension notice or renewed consent.</p>
                 <p>Privacy, access, or deletion requests: <strong>autoeverythingflow@gmail.com</strong></p>
             </section>
 
             <section id="tr" class="language">
                 <h1>Gizlilik Politikası</h1>
-                <p class="date">Son güncelleme: 19 Kasım 2026</p>
+                <p class="date">Son güncelleme: 4 Aralık 2026</p>
 
                 <h2>1. Amaç ve kapsam</h2>
                 <p>Bu politika eklentiyi ve doğrulanmış giriş ile abonelik ödeme akışı dahil web sitemizi kapsar.</p>
@@ -190,7 +200,17 @@
                 <h2>6. İsteğe bağlı çeviri</h2>
                 <p>Bir Topluluk mesajını çevirmeyi istediğinizde istemci mesaj kimliği ve hedef dili Supabase'e gönderir. Yetkilendirme sonrasında sunucu yalnızca o mesaj gövdesini ve hedef dili Google Cloud Translation'a iletir. Sonuç en fazla 24 saat önbelleğe alınabilir; orijinal metin erişilebilir kalır ve Google atfı gösterilir.</p>
 
-                <h2>7. Hizmet sağlayıcılar</h2>
+                <h2>7. İsteğe bağlı yapay zekâ bağlantısı (Pro veya ücretsiz deneme)</h2>
+                <p>Eklentinin “Yapay zekâ bağlantısı” menüsünü açarsanız, kendi bağladığınız bir yapay zekâ uygulaması (örneğin Claude) eklentiye iş gönderebilir; örneğin Google Flow projenizde görsel veya video üretmek, Flow galerinizi taramak, Flow projesi açmak veya oluşturmak ya da sonuçları indirmek. Yapay zekâ bağlantısı Pro’ya dahildir; giriş yapmış ücretsiz hesaplar denemek için birkaç ücretsiz yapay zekâ işi alır. Bir uygulamayı, onay sayfamızda eklenti hesabınızın e-postasına gelen kodla giriş yapıp Approve’a basarak bağlarsınız.</p>
+                <ul>
+                    <li><strong>Bağlantı:</strong> bağlanan uygulamanın adı ve Supabase Auth tarafından yönetilen OAuth yetkisi.</li>
+                    <li><strong>Eklenti durumu:</strong> rastgele bir panel örneği kimliği, eklenti sürümü, kaç Flow sekmesinin açık olduğu, açık Flow projesinin kimliği ve adı, Flow’un görsel mi video modunda mı olduğu ve Flow’un kendi ajanının açık olup olmadığı, eklentinin meşgul olup olmadığı veya Flow sayfasının yenilenmesi gerekip gerekmediği, yapay zekâ bağlantısının açık olup olmadığı ve son görülme zamanı.</li>
+                    <li><strong>İşler:</strong> istenen işlem ve ayarları (ör. prompt’lar, karakter adları, adetler, model, en-boy oranı, indirme klasörü veya proje adı), ilerleme, sonuç özeti (ör. sayılar, indirme klasörünün adı, başarısız dosya adları, galeri taramasında bulunan prompt’lar veya Flow projelerinizin adları) ve hata kodu.</li>
+                    <li><strong>Ücretsiz deneme:</strong> hesabınızın kaç ücretsiz yapay zekâ işi kullandığı. Bu sayaç hesabınızla birlikte tutulur.</li>
+                </ul>
+                <p>Bu veriler yalnızca işleri eklentinize iletmek ve durumlarını bağladığınız uygulamaya bildirmek için kullanılır. Bağlanan uygulama şifrenizi, ödeme bilgilerinizi veya Google Flow dışındaki sayfaları göremez. Yapay zekâ uygulamasına yazdıklarınız ve uygulamanın bizden aldığı sonuçlar, o uygulamanın sağlayıcısı (Anthropic, OpenAI veya Google) tarafından kendi gizlilik politikasına göre de işlenir. İşler 7 gün sonra, eklenti durum kayıtları en fazla 30 günlük hareketsizlikten sonra silinir. Yapay zekâ bağlantısını istediğiniz an kapatabilir veya bağlı bir uygulamayı eklentiden kaldırabilirsiniz.</p>
+
+                <h2>8. Hizmet sağlayıcılar</h2>
                 <ul>
                     <li><strong>Supabase:</strong> kimlik doğrulama, profil, kota, Pro ve etkinse Topluluk verileri.</li>
                     <li><strong>E-posta teslimatı:</strong> Supabase ile yapılandırılmış e-posta hizmeti, giriş kodlarını verdiğiniz adrese ulaştırır.</li>
@@ -201,7 +221,7 @@
                 </ul>
                 <p>Yalnızca seçilen işlev için gerekli veri paylaşılır; reklam, veri komisyonculuğu, kredi değerlendirmesi veya ilgisiz amaçlar için aktarılmaz.</p>
 
-                <h2>8. Saklama ve silme</h2>
+                <h2>9. Saklama ve silme</h2>
                 <ul>
                     <li>Herkese açık Topluluk mesajları normalde en fazla 90 gün tutulur.</li>
                     <li>Raporlanan içerik, inceleme bitene kadar herkese kapalı kanıt olarak kalabilir; ardından sonraki temizleme işinde silinir veya tombstone'a çevrilir.</li>
@@ -211,7 +231,7 @@
                 </ul>
                 <p>“Topluluk verilerimi sil” Topluluk profilini, mesajları, çevirileri, rapor/engel ilişkilerini ve presence kayıtlarını kaldırır. Giriş hesabını silmez, Paddle veya Lemon Squeezy ücretli aboneliğini iptal etmez; faturalandırma, güvenlik ve kota kayıtlarını otomatik silmez. İçeriksiz silme makbuzu en fazla 24 saat kalabilir. Tam sunucu hesabı silme talebi e-postayla iletilebilir. Faturalandırma/erişim kayıtları aboneliği yönetmek, ödeme sorunlarını incelemek ve geçerli kayıt tutma yükümlülüklerini karşılamak için gerektiği sürece tutulur; Topluluk mesaj saklama süreleri bu kayıtlara uygulanmaz.</p>
 
-                <h2>9. Chrome izinleri</h2>
+                <h2>10. Chrome izinleri</h2>
                 <ul>
                     <li><strong>activeTab, tabs, scripting:</strong> Flow sekmesini bulmak ve seçilen otomasyonu çalıştırmak.</li>
                     <li><strong>storage:</strong> tercihleri, iş verisini ve oturum durumunu saklamak.</li>
@@ -222,11 +242,11 @@
                 </ul>
                 <p>Manifest, <code>labs.google</code>, <code>*.labs.google.com</code>, <code>flow.google.com</code> ve <code>*.supabase.co</code> için host erişimi ister. Supabase izni joker karakterlidir; yayımlanan istemci hesap ve hizmet isteklerinde sabit üretim projemizi kullanır. Flow otomasyonu desteklenen Flow sayfalarıyla sınırlıdır. Eklenti <strong>debugger izni istemez.</strong></p>
 
-                <h2>10. Güvenlik ve Limited Use</h2>
+                <h2>11. Güvenlik ve Limited Use</h2>
                 <p>Sunucu trafiği HTTPS/WSS kullanır; sunucu sırları eklentiye konulmaz; yetkilendirme ve satır düzeyi kurallar veritabanı erişimini sınırlar. Veri erişimi, miktarı ve saklaması her özelliğin gerektirdiğiyle sınırlandırılır.</p>
                 <p><strong>Auto Everything Flow'un Google API'lerinden aldığı bilgileri kullanması ve başka uygulamalara aktarması, sınırlı kullanım şartları dahil Google API Services User Data Policy ve Chrome Web Store User Data Policy Limited Use gerekliliklerine uygun olacaktır.</strong></p>
 
-                <h2>11. Çocuklar, değişiklikler ve iletişim</h2>
+                <h2>12. Çocuklar, değişiklikler ve iletişim</h2>
                 <p>Hizmet çocuklara yönelik değildir ve bilerek çocuklardan kişisel veri toplamayız. Önemli değişikliklerde yürürlük tarihi güncellenir; gerektiğinde eklenti içi bildirim veya yeniden onay sunulur.</p>
                 <p>Gizlilik, erişim veya silme talepleri: <strong>autoeverythingflow@gmail.com</strong></p>
             </section>

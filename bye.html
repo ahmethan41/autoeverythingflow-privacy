@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-page="bye">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thank you — Auto Everything Flow</title>
+  <meta name="description" content="Thanks for telling us why you removed Auto Everything Flow.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a0a10">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>
+    .hero { padding-block: clamp(48px, 8vw, 96px) 24px; }
+    .reply { max-width: 560px; margin: 0 auto 26px; color: var(--muted); font-size: 1.08rem; }
+    .actions { justify-content: center; }
+  </style>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/logo.png" alt="" width="30" height="30">Auto Everything Flow</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero glow center">
+      <div class="wrap-narrow">
+        <p class="pill pill-ok">Got it — thank you</p>
+        <h1 style="font-size:clamp(1.8rem,4vw,2.4rem);margin-top:18px">Your answer helps us improve</h1>
+        <p class="reply" id="reply">We count only which button was clicked — nothing about you.</p>
+        <div class="row actions" id="actions">
+          <a class="btn" href="mailto:autoeverythingflow@gmail.com?subject=Feedback%20after%20uninstalling">Tell us more</a>
+          <a class="btn btn-primary" data-store="reinstall" href="https://chromewebstore.google.com/detail/auto-everything-flow-auto/pklocmmjbncflpkopogbfoimombnkbae">Reinstall</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/help.html">Help</a>
+        <a href="/privacy-policy.html">Privacy</a>
+      </nav>
+      <p>&copy; <span data-year>2026</span> Auto Everything Flow</p>
+    </div>
+  </footer>
+
+  <script>
+    // The reason is the last part of the address (/bye/<reason>); the page only changes its own text.
+    (function () {
+      var replies = {
+        'not-working': 'Google changes Flow often, and we usually ship a fix within days. If you tell us what happened, we will reply and let you know when it works again.',
+        'too-hard': 'We are making setup simpler. The welcome guide now shows the whole setup in 3 short steps.',
+        'free-limit': 'Thanks — we are looking at the free limits. Pro has no daily limits from us (Google Flow’s own limits still apply).',
+        'price': 'Thanks — price feedback really matters to us. We read every message about it.',
+        'ai-connection': 'Sorry about that. Tell us which AI app you used and what you saw — we answer quickly and fix what we can.',
+        'no-flow': 'Thanks for trying it. If you come back to Google Flow, we’ll be here.',
+        'other-tool': 'Thanks — if you tell us what the other tool did better, we’ll work on it.',
+        'just-testing': 'Thanks for trying Auto Everything Flow!'
+      };
+      var reason = location.pathname.split('/').filter(Boolean).pop() || '';
+      if (Object.prototype.hasOwnProperty.call(replies, reason)) {
+        document.getElementById('reply').textContent = replies[reason];
+      }
+      if (reason === 'too-hard') {
+        var guide = document.createElement('a');
+        guide.className = 'btn';
+        guide.href = '/welcome.html';
+        guide.textContent = 'See the 3-step guide';
+        document.getElementById('actions').prepend(guide);
+      }
+    })();
+  </script>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>
