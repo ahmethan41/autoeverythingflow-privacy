@@ -54,6 +54,11 @@ async function startSubscribe() {
 
   function show(message) { status.textContent = message; }
 
+  // Tell funnel-metrics.mjs that a step happened; only the fixed step name is passed.
+  function funnelStep(name) {
+    try { window.dispatchEvent(new CustomEvent('aef-funnel', { detail: name })); } catch { /* never affects sign-in or payment */ }
+  }
+
   function render() {
     for (const [name, form] of Object.entries(forms)) {
       form.hidden = name !== stage;
@@ -190,6 +195,7 @@ async function startSubscribe() {
       delete data.access_token;
       delete data.refresh_token;
       accountEmail.textContent = email;
+      funnelStep('sign_in_done');
       setStage('purchase');
       try { await prepareCheckout(isCurrent); }
       catch {
@@ -325,6 +331,8 @@ async function startSubscribe() {
   enabled = true;
   paddle = createPaddleOverlay({ token: config.PADDLE_CLIENT_TOKEN, onState(state) {
     checkoutRetry = state.canRetry;
+    const step = { open: 'checkout_open', processing: 'payment_started', completed: 'purchase_done' }[state.phase];
+    if (step) funnelStep(step);
     show(state.message);
     if (['processing', 'completed'].includes(state.phase)) enabled = false;
     render();

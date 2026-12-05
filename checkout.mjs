@@ -18,6 +18,11 @@ export function validatedCheckoutURL(data) {
   return data.checkoutUrl === expected ? expected : null;
 }
 
+// Tell funnel-metrics.mjs that a step happened; only the fixed step name is passed.
+function funnelStep(name) {
+  try { window.dispatchEvent(new CustomEvent('aef-funnel', { detail: name })); } catch { /* never affects payment */ }
+}
+
 async function startCheckout() {
   const title = document.getElementById('checkout-status-title');
   const status = document.getElementById('checkout-status');
@@ -94,17 +99,20 @@ async function startCheckout() {
     switch (event?.name) {
       case 'checkout.completed':
         completed = true;
+        funnelStep('purchase_done');
         clearTimeout(watchTimer);
         subscribeLink.hidden = true;
         show('Payment submitted', 'Return to the extension: Pro turns on automatically for the account you are signed in with, usually within a minute. This page does not confirm Pro access; activation is verified server-side, so do not submit another payment while it is pending.');
         break;
       case 'checkout.loaded':
         if (paymentStarted) break;
+        funnelStep('checkout_open');
         clearTimeout(watchTimer);
         show('Your checkout is open', 'Review the amount and billing details in Paddle. You will only pay when you confirm payment there.');
         break;
       case 'checkout.payment.initiated':
         paymentStarted = true;
+        funnelStep('payment_started');
         clearTimeout(watchTimer);
         subscribeLink.hidden = true;
         show('Payment is being processed', 'Please wait for Paddle to finish. Do not reload the checkout or submit another payment while the outcome is unknown.');

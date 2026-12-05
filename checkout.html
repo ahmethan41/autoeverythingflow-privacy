@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.paddle.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.paddle.com; font-src 'self'; connect-src https://api.paddle.com https://checkout-service.paddle.com https://buy.paddle.com https://create-checkout.paddle.com; frame-src https://buy.paddle.com https://checkout.paddle.com; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.paddle.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.paddle.com; font-src 'self'; connect-src https://www.google-analytics.com https://api.paddle.com https://checkout-service.paddle.com https://buy.paddle.com https://create-checkout.paddle.com; frame-src https://buy.paddle.com https://checkout.paddle.com; base-uri 'none'; object-src 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex, nofollow">
   <meta name="color-scheme" content="dark">
@@ -14,6 +14,7 @@
   <!-- Hosting must also send CSP frame-ancestors 'none', X-Content-Type-Options: nosniff,
        and Cache-Control: no-store. frame-ancestors cannot be enforced by a meta tag.
        Inline styles are permitted only here for Paddle's injected overlay styles. -->
+  <script type="module" src="/funnel-metrics.mjs"></script>
   <script type="module" src="/checkout.mjs"></script>
 </head>
 <body data-billing-page="checkout">
