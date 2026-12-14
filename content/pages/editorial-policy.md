@@ -1,0 +1,36 @@
+---
+title: Editorial policy
+description: How we write, test, check and update the Google Flow guides on autoeverythingflow.com, how we use AI tools, and how to report a mistake.
+updated: 2026-12-14
+---
+Our guides should help you get better results in Google Flow, whether or not you ever use our extension. This page explains how we make them.
+
+## Who writes the guides
+
+Guides are written by the team behind Auto Everything Flow. We use Google Flow every day to build and test our Chrome extension, and our guides come from that hands-on work.
+
+## How we test
+
+- Every step is followed in a real Google Flow account before a guide is published.
+- Screenshots are taken from Google Flow itself. Images and videos shown as examples were made in Google Flow and are labeled with the model that made them.
+- Prompts we share have been tried in Flow. Results from AI models vary from run to run, so yours will not look exactly the same.
+
+## How we use AI tools
+
+We use AI writing tools to help research, outline and draft. A person on our team then checks every step, setting, menu name and number against Google Flow before anything is published. We do not publish pages that were generated automatically without that review.
+
+## Keeping guides up to date
+
+Google Flow changes often. Each guide shows the date it was last checked in Google Flow. We review all guides at least every three months, and update a guide as soon as we notice that Flow has changed.
+
+## Our extension and independence
+
+We make the Auto Everything Flow Chrome extension, and our guides mention it where it genuinely saves time. We always explain how to do the task by hand first. We do not accept payment for reviews or placements, and we are not affiliated with, endorsed by or sponsored by Google, Anthropic or OpenAI.
+
+## Ads
+
+Some pages on this site may show ads from Google AdSense. Ads never decide what we write. See our [privacy policy](/privacy-policy.html#ads) for how ads and cookies work on this site.
+
+## Corrections
+
+Found a mistake or something out of date? Write to us through our [contact page](/contact.html) with the page address. We correct confirmed mistakes and update the "last checked" date.

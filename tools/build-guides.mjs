@@ -1,0 +1,377 @@
+#!/usr/bin/env node
+// Builds the Guides section and the simple text pages (About, Contact, Editorial policy)
+// from Markdown files, in the site's own design. No dependencies, no build step on the host:
+// run it locally, review the HTML, commit the output.
+//
+//   node tools/build-guides.mjs          -> writes guides/*.html, about.html, contact.html,
+//                                           editorial-policy.html and sitemap.xml
+//   node tools/build-guides.mjs --check  -> fails if any generated file is out of date
+//
+// Content:
+//   content/guides/<slug>.md   one guide each   (front matter: title, description, category,
+//                                                published, updated, verified, related)
+//   content/pages/<slug>.md    one page each    (front matter: title, description, updated)
+//
+// Markdown supported: ## / ### headings, paragraphs, - and 1. lists, **bold**, *italic*,
+// `code`, [text](url), ![alt](src "caption"), > notes, ``` code ``` and ```prompt ``` blocks
+// (a prompt block gets a Copy button), | tables |.
+
+import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SITE = 'https://www.autoeverythingflow.com';
+const STORE = 'https://chromewebstore.google.com/detail/auto-everything-flow-auto/pklocmmjbncflpkopogbfoimombnkbae';
+const CHECK = process.argv.includes('--check');
+
+// Pages that exist outside this generator, kept in the sitemap as they are.
+const STATIC_URLS = [
+  { loc: '/', lastmod: '2026-12-14', changefreq: 'weekly', priority: '1.0' },
+  { loc: '/ai-connection.html', lastmod: '2026-12-04', changefreq: 'monthly', priority: '0.9' },
+  { loc: '/whats-new.html', lastmod: '2026-12-04', changefreq: 'monthly', priority: '0.6' },
+  { loc: '/help.html', lastmod: '2026-12-04', changefreq: 'monthly', priority: '0.7' },
+  { loc: '/privacy-policy.html', lastmod: '2026-12-05', changefreq: 'yearly', priority: '0.5' },
+  { loc: '/terms-of-service.html', lastmod: '2026-12-04', changefreq: 'yearly', priority: '0.5' },
+];
+
+// ---------- helpers ----------
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const slugify = s => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const isoDate = d => { if (!/^\d{4}-\d{2}-\d{2}$/.test(d || '')) throw Error(`bad date: ${d}`); return d; };
+const niceDate = d => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+function frontMatter(text, file) {
+  const m = text.replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  if (!m) throw Error(`${file}: missing front matter`);
+  const meta = {};
+  for (const line of m[1].split('\n')) {
+    const kv = line.match(/^([a-z]+):\s*(.*)$/);
+    if (kv) meta[kv[1]] = kv[2].trim();
+  }
+  return { meta, body: m[2] };
+}
+
+function inline(text) {
+  let s = esc(text);
+  s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>');
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, href) => {
+    const url = href.replace(/&amp;/g, '&');
+    if (/^https?:\/\//.test(url)) {
+      const store = url.startsWith('https://chromewebstore.google.com/') ? ' data-store="inline"' : '';
+      return `<a href="${esc(url)}"${store} rel="noopener">${label}</a>`;
+    }
+    return `<a href="${esc(url)}">${label}</a>`;
+  });
+  return s;
+}
+
+// Returns { html, toc } — toc lists the ## headings.
+function markdown(src) {
+  const lines = src.replace(/\r\n/g, '\n').split('\n');
+  const out = [];
+  const toc = [];
+  let i = 0;
+  const para = [];
+  const flush = () => { if (para.length) { out.push(`<p>${inline(para.join(' '))}</p>`); para.length = 0; } };
+  while (i < lines.length) {
+    const line = lines[i];
+    if (/^```/.test(line)) {
+      flush();
+      const kind = line.slice(3).trim();
+      const buf = [];
+      i++;
+      while (i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i++]);
+      i++;
+      const code = buf.join('\n');
+      if (kind === 'prompt') {
+        out.push(`<div class="prompt-card"><pre>${esc(code)}</pre><button class="btn btn-sm" type="button" data-copy="${esc(code)}"><span data-copy-label>Copy prompt</span></button></div>`);
+      } else {
+        out.push(`<pre class="code"><code>${esc(code)}</code></pre>`);
+      }
+      continue;
+    }
+    if (/^#{2,3} /.test(line)) {
+      flush();
+      const level = line.startsWith('### ') ? 3 : 2;
+      const text = line.replace(/^#{2,3} /, '');
+      const id = slugify(text);
+      if (level === 2) toc.push({ id, text });
+      out.push(`<h${level} id="${id}">${inline(text)}</h${level}>`);
+      i++;
+      continue;
+    }
+    const img = line.match(/^!\[([^\]]*)\]\((\S+)(?:\s+"([^"]*)")?\)\s*$/);
+    if (img) {
+      flush();
+      const [, alt, src, caption] = img;
+      out.push(`<figure class="guide-figure"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">${caption ? `<figcaption>${inline(caption)}</figcaption>` : ''}</figure>`);
+      i++;
+      continue;
+    }
+    if (/^> /.test(line)) {
+      flush();
+      const buf = [];
+      while (i < lines.length && /^> ?/.test(lines[i])) buf.push(lines[i++].replace(/^> ?/, ''));
+      out.push(`<div class="note"><div>${inline(buf.join(' '))}</div></div>`);
+      continue;
+    }
+    if (/^\|/.test(line)) {
+      flush();
+      const rows = [];
+      while (i < lines.length && /^\|/.test(lines[i])) rows.push(lines[i++]);
+      const cells = r => r.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+      const head = cells(rows[0]);
+      const body = rows.slice(2).map(cells);
+      out.push(`<div class="table-scroll"><table class="compare"><thead><tr>${head.map(h => `<th>${inline(h)}</th>`).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+      continue;
+    }
+    const li = line.match(/^(\s*)(-|\d+\.) (.*)$/);
+    if (li) {
+      flush();
+      const ordered = /\d/.test(li[2]);
+      const items = [];
+      while (i < lines.length) {
+        const m = lines[i].match(/^(\s*)(-|\d+\.) (.*)$/);
+        if (m && /\d/.test(m[2]) === ordered) { items.push(m[3]); i++; continue; }
+        if (lines[i].match(/^\s{2,}\S/) && items.length) { items[items.length - 1] += ' ' + lines[i].trim(); i++; continue; }
+        break;
+      }
+      const tag = ordered ? 'ol' : 'ul';
+      out.push(`<${tag}>${items.map(t => `<li>${inline(t)}</li>`).join('')}</${tag}>`);
+      continue;
+    }
+    if (!line.trim()) { flush(); i++; continue; }
+    para.push(line.trim());
+    i++;
+  }
+  flush();
+  return { html: out.join('\n'), toc };
+}
+
+const words = md => md.replace(/```[\s\S]*?```/g, ' ').split(/\s+/).filter(Boolean).length;
+
+// ---------- page shell ----------
+const HEAD_TRACKING = `  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Google Analytics 4: only on content pages, never on checkout, sign-in, welcome or goodbye pages. Consent Mode v2: EEA/UK/CH start denied until the consent message answers. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500, region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});
+    gtag('consent', 'default', {ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted'});
+    gtag('js', new Date());
+    gtag('config', 'G-0YGGZ2QMNN');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0YGGZ2QMNN"></script>
+  <!-- Google AdSense: only on content pages, never on checkout, sign-in, welcome or goodbye pages. -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7955377099995676" crossorigin="anonymous"></script>`;
+
+function shell({ page, path, title, description, jsonld, body, showGuides, ogType = 'article' }) {
+  const url = SITE + path;
+  return `<!DOCTYPE html>
+<html lang="en" class="no-js" data-page="${page}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}">
+  <meta name="theme-color" content="#0a0a10">
+  <link rel="canonical" href="${url}">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <meta property="og:type" content="${ogType}">
+  <meta property="og:site_name" content="Auto Everything Flow">
+  <meta property="og:url" content="${url}">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:image" content="${SITE}/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+${jsonld.map(j => `  <script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}
+${HEAD_TRACKING}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/logo.png" alt="" width="30" height="30">Auto Everything Flow</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+${showGuides ? '        <a href="/guides/">Guides</a>\n' : ''}        <a href="/ai-connection.html">AI connection</a>
+        <a href="/#features">Features</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/help.html">Help</a>
+        <a class="btn btn-sm btn-primary desktop-only" data-store="nav" href="${STORE}">Add to Chrome</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+${body}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="row" style="justify-content:space-between">
+        <a class="brand" href="/"><img src="/logo.png" alt="" width="30" height="30">Auto Everything Flow</a>
+        <nav class="foot-links" aria-label="Footer">
+${showGuides ? '          <a href="/guides/">Guides</a>\n' : ''}          <a href="/ai-connection.html">AI connection</a>
+          <a href="/whats-new.html">What's new</a>
+          <a href="/help.html">Help</a>
+          <a href="/subscribe.html">Pro</a>
+          <a href="/about.html">About</a>
+          <a href="/editorial-policy.html">Editorial policy</a>
+          <a href="/privacy-policy.html">Privacy</a>
+          <a href="/terms-of-service.html">Terms</a>
+          <a href="/contact.html">Contact</a>
+        </nav>
+      </div>
+      <p class="legal">Auto Everything Flow is independent software. It is not affiliated with, endorsed by or sponsored by Google or Anthropic. It is not affiliated with OpenAI either. Google Flow, Veo, Nano Banana and Gemini are trademarks of Google LLC. Claude is a trademark of Anthropic, PBC. ChatGPT is a trademark of OpenAI.</p>
+      <p>&copy; <span data-year>2026</span> Auto Everything Flow</p>
+    </div>
+  </footer>
+
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>
+`;
+}
+
+const breadcrumb = items => ({
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + path })),
+});
+
+const EXTENSION_BOX = `        <aside class="guide-cta" aria-label="About the extension">
+          <div>
+            <p class="eyebrow" style="margin:0 0 6px">Doing this a lot?</p>
+            <h2>Let a Chrome extension do the clicking</h2>
+            <p>We make Auto Everything Flow, a free extension that sends many prompts to Google Flow for you, downloads every result at once and can take jobs from your AI app. Free plan: 10 generations and 10 downloads a day.</p>
+          </div>
+          <a class="btn btn-primary" data-store="guide-cta" href="${STORE}">Add to Chrome — free</a>
+        </aside>`;
+
+// ---------- build ----------
+function readDir(dir) {
+  const full = join(ROOT, dir);
+  if (!existsSync(full)) return [];
+  return readdirSync(full).filter(f => f.endsWith('.md')).sort().map(f => {
+    const slug = f.replace(/\.md$/, '');
+    if (!/^[a-z0-9-]+$/.test(slug)) throw Error(`bad file name: ${f}`);
+    const { meta, body } = frontMatter(readFileSync(join(full, f), 'utf8'), f);
+    for (const key of ['title', 'description']) if (!meta[key]) throw Error(`${f}: missing ${key}`);
+    if (meta.description.length > 170) throw Error(`${f}: description over 170 characters`);
+    return { slug, meta, body };
+  });
+}
+
+const outputs = new Map();
+const guides = readDir('content/guides').filter(g => g.meta.draft !== 'true');
+const pages = readDir('content/pages');
+const showGuides = guides.length > 0;
+
+for (const g of guides) {
+  const { meta } = g;
+  for (const key of ['category', 'published', 'updated', 'verified']) if (!meta[key]) throw Error(`${g.slug}: missing ${key}`);
+  [meta.published, meta.updated, meta.verified].forEach(isoDate);
+  const { html, toc } = markdown(g.body);
+  const minutes = Math.max(2, Math.round(words(g.body) / 220));
+  const path = `/guides/${g.slug}.html`;
+  const related = (meta.related || '').split(',').map(s => s.trim()).filter(Boolean)
+    .map(s => guides.find(x => x.slug === s)).filter(Boolean);
+  g.path = path; g.minutes = minutes;
+  const body = `    <article class="section guide">
+      <div class="wrap-narrow">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span>${esc(meta.category)}</span></nav>
+        <h1>${esc(meta.title)}</h1>
+        <p class="lead muted">${esc(meta.description)}</p>
+        <p class="guide-meta">By the Auto Everything Flow team · Updated ${niceDate(meta.updated)} · Last verified in Google Flow on ${niceDate(meta.verified)} · ${minutes} min read</p>
+${toc.length > 2 ? `        <nav class="guide-toc" aria-label="On this page"><p>On this page</p><ol>${toc.map(t => `<li><a href="#${t.id}">${esc(t.text)}</a></li>`).join('')}</ol></nav>\n` : ''}        <div class="prose guide-body">
+${html}
+        </div>
+${EXTENSION_BOX}
+${related.length ? `        <section class="guide-related" aria-label="Related guides"><h2>Related guides</h2><ul>${related.map(r => `<li><a href="${r.path || `/guides/${r.slug}.html`}">${esc(r.meta.title)}</a></li>`).join('')}</ul></section>\n` : ''}        <p class="fine guide-disclaimer">This is an independent guide. It is not made or endorsed by Google. Menu names and credit costs in Google Flow change from time to time; this guide was last checked on ${niceDate(meta.verified)}. Spotted something out of date? <a href="/contact.html">Tell us</a>.</p>
+      </div>
+    </article>`;
+  const jsonld = [
+    { '@context': 'https://schema.org', '@type': 'Article', headline: meta.title, description: meta.description,
+      datePublished: meta.published, dateModified: meta.updated, mainEntityOfPage: SITE + path,
+      author: { '@type': 'Organization', name: 'Auto Everything Flow', url: SITE + '/about.html' },
+      publisher: { '@type': 'Organization', name: 'Auto Everything Flow', logo: { '@type': 'ImageObject', url: SITE + '/logo.png' } },
+      image: SITE + '/og-image.jpg' },
+    breadcrumb([['Home', '/'], ['Guides', '/guides/'], [meta.title, path]]),
+  ];
+  outputs.set(`guides/${g.slug}.html`, shell({ page: `guide-${g.slug}`, path, title: `${meta.title} | Auto Everything Flow`, description: meta.description, jsonld, body, showGuides }));
+}
+
+if (showGuides) {
+  const cats = [...new Set(guides.map(g => g.meta.category))];
+  const body = `    <section class="section">
+      <div class="wrap-narrow">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>Guides</span></nav>
+        <h1>Google Flow guides</h1>
+        <p class="lead muted">Practical, tested walkthroughs for Google Flow, Veo and Nano Banana: prompts, characters, credits, batches and downloads. Written by the team behind Auto Everything Flow and checked in a real Flow account.</p>
+${cats.map(c => `        <h2 class="guide-cat">${esc(c)}</h2>
+        <div class="guide-list">
+${guides.filter(g => g.meta.category === c).sort((a, b) => b.meta.updated.localeCompare(a.meta.updated)).map(g => `          <a class="card guide-item" href="${g.path}"><h3>${esc(g.meta.title)}</h3><p>${esc(g.meta.description)}</p><span class="faint">${g.minutes} min read · Updated ${niceDate(g.meta.updated)}</span></a>`).join('\n')}
+        </div>`).join('\n')}
+        <p class="fine guide-disclaimer">How we write these guides: see our <a href="/editorial-policy.html">editorial policy</a>.</p>
+      </div>
+    </section>`;
+  const jsonld = [breadcrumb([['Home', '/'], ['Guides', '/guides/']])];
+  outputs.set('guides/index.html', shell({ page: 'guides', path: '/guides/', title: 'Google Flow Guides: Veo, Nano Banana, Prompts and Workflows | Auto Everything Flow', description: 'Practical, tested Google Flow guides: Veo and Nano Banana prompts, consistent characters, credits, batch prompts and downloads.', jsonld, body, showGuides, ogType: 'website' }));
+}
+
+for (const p of pages) {
+  const { meta } = p;
+  isoDate(meta.updated);
+  const { html } = markdown(p.body);
+  const path = `/${p.slug}.html`;
+  p.path = path;
+  const body = `    <section class="section">
+      <div class="wrap-narrow">
+        <h1>${esc(meta.title)}</h1>
+        <p class="guide-meta">Last updated ${niceDate(meta.updated)}</p>
+        <div class="prose guide-body">
+${html}
+        </div>
+      </div>
+    </section>`;
+  const jsonld = [breadcrumb([['Home', '/'], [meta.title, path]])];
+  outputs.set(`${p.slug}.html`, shell({ page: p.slug, path, title: `${meta.title} | Auto Everything Flow`, description: meta.description, jsonld, body, showGuides, ogType: 'website' }));
+}
+
+// sitemap
+const urls = [...STATIC_URLS,
+  ...pages.map(p => ({ loc: p.path, lastmod: p.meta.updated, changefreq: 'yearly', priority: '0.4' })),
+  ...(showGuides ? [{ loc: '/guides/', lastmod: guides.map(g => g.meta.updated).sort().pop(), changefreq: 'weekly', priority: '0.8' }] : []),
+  ...guides.map(g => ({ loc: g.path, lastmod: g.meta.updated, changefreq: 'monthly', priority: '0.7' })),
+];
+outputs.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(u => `  <url>
+    <loc>${SITE}${u.loc}</loc>
+    <lastmod>${u.lastmod}</lastmod>
+    <changefreq>${u.changefreq}</changefreq>
+    <priority>${u.priority}</priority>
+  </url>`).join('\n')}
+</urlset>
+`);
+
+let stale = 0;
+for (const [rel, content] of outputs) {
+  const file = join(ROOT, rel);
+  // Git on Windows may check files out with CRLF line endings; compare the text, not the line endings.
+  const now = existsSync(file) ? readFileSync(file, 'utf8').replace(/\r\n/g, '\n') : null;
+  if (now === content) continue;
+  if (CHECK) { console.error(`out of date: ${rel}`); stale++; continue; }
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, content);
+  console.log(`wrote ${rel}`);
+}
+if (CHECK && stale) process.exit(1);
+console.log(`${guides.length} guides, ${pages.length} pages, ${urls.length} sitemap URLs`);
