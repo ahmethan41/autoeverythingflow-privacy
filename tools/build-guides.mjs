@@ -14,7 +14,8 @@
 //
 // Markdown supported: ## / ### headings, paragraphs, - and 1. lists, **bold**, *italic*,
 // `code`, [text](url), ![alt](src "caption"), > notes, ``` code ``` and ```prompt ``` blocks
-// (a prompt block gets a Copy button), | tables |.
+// (a prompt block gets a Copy button), | tables |, and one ":::cta" ... ":::" block per guide
+// (a short, topic-matched box with the "Add to Chrome" button).
 
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -76,8 +77,21 @@ function markdown(src) {
   let i = 0;
   const para = [];
   const flush = () => { if (para.length) { out.push(`<p>${inline(para.join(' '))}</p>`); para.length = 0; } };
+  let ctas = 0;
   while (i < lines.length) {
     const line = lines[i];
+    if (line.trim() === ':::cta') {
+      flush();
+      if (++ctas > 1) throw Error('only one :::cta box per guide');
+      const buf = [];
+      i++;
+      while (i < lines.length && lines[i].trim() !== ':::') buf.push(lines[i++]);
+      if (i >= lines.length) throw Error(':::cta box is not closed with :::');
+      i++;
+      const paras = buf.join('\n').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+      out.push(inlineBox(paras.map(p => `<p>${inline(p.replace(/\n/g, ' '))}</p>`).join('')));
+      continue;
+    }
     if (/^```/.test(line)) {
       flush();
       const kind = line.slice(3).trim();
@@ -246,14 +260,25 @@ const breadcrumb = items => ({
   itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + path })),
 });
 
+// Store button for computers; phones cannot install Chrome extensions, so they get "Send to my computer".
+const storeButtons = (placement, label = 'Add to Chrome — free') => `<a class="btn btn-primary desktop-only" data-store="${placement}" href="${STORE}">${label}</a><button class="btn touch-only" type="button" data-share><span data-share-label>Send to my computer</span></button>`;
+
 const EXTENSION_BOX = `        <aside class="guide-cta" aria-label="About the extension">
           <div>
             <p class="eyebrow" style="margin:0 0 6px">Doing this a lot?</p>
             <h2>Let a Chrome extension do the clicking</h2>
-            <p>We make Auto Everything Flow, a free extension that sends many prompts to Google Flow for you, downloads every result at once and can take jobs from your AI app. Free plan: 10 generations and 10 downloads a day.</p>
+            <p>We make Auto Everything Flow, a Chrome extension that sends a whole list of prompts to Google Flow for you, downloads every result at once and can reuse a saved character in every prompt. With the AI connection, your AI app can run these jobs for you.</p>
+            <ul class="guide-cta-plans">
+              <li><strong>Free:</strong> 10 generations and 10 downloads every 24 hours, plus 3 AI jobs to try.</li>
+              <li><strong>Pro, $5.99/month:</strong> no extension limits, the AI connection and auto character selection.</li>
+            </ul>
+            <p class="fine">Both plans use your own Google Flow account and credits; the extension does not add Flow credits.</p>
           </div>
-          <a class="btn btn-primary" data-store="guide-cta" href="${STORE}">Add to Chrome — free</a>
+          <div class="guide-cta-actions">${storeButtons('guide-cta')}<a class="guide-cta-link" data-pro="guide-cta" href="/#pricing">Compare Free and Pro</a></div>
         </aside>`;
+
+// One short, topic-matched box inside a guide: a ":::cta" block in the Markdown.
+const inlineBox = text => `<aside class="guide-cta guide-cta-inline" aria-label="About the extension"><div>${text}</div><div class="guide-cta-actions">${storeButtons('guide-inline', 'Try it free')}</div></aside>`;
 
 // ---------- build ----------
 function readDir(dir) {

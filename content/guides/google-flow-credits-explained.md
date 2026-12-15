@@ -103,6 +103,10 @@ Credits are taken when a generation starts. Google says that if it **fails or hi
 8. **Write better prompts.** A specific prompt fails less. Our [Veo prompt guide](/guides/how-to-write-veo-prompts-that-work.html) shows the structure.
 9. **Multiply before a batch.** Credits per send × number of prompts × outputs. Our [batch guide](/guides/run-many-prompts-in-google-flow.html) has a worked table.
 
+:::cta
+**Tip 1 at scale:** Auto Everything Flow sends a whole list of image prompts to Flow for you, so you can test every shot as a still (0 credits in our account) and animate only the winners. It does not add credits or change what Flow charges; it saves the clicking.
+:::
+
 ## Common questions
 
 ### How many videos can I make with 1,000 credits?

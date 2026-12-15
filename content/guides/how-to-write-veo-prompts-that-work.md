@@ -162,6 +162,10 @@ Orbit shot around a sneaker floating in mid-air, laces gently moving, bold paste
 Handheld close-up of a street musician playing violin under a bridge, rain falling behind him, warm streetlight, emotional and intimate. Sound: the violin melody and soft rain.
 ```
 
+:::cta
+**Want to run all 12 at once?** Paste them into Auto Everything Flow, one per line, and press Start. The extension sends them to Flow one after another with a short wait between each, and can download every result when they are done. Each prompt still uses your own Flow credits.
+:::
+
 ## A short checklist before you press send
 
 - Is there **one** camera move and **one** main action?

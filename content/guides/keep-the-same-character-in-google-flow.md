@@ -83,6 +83,10 @@ Here are the two images Flow made from those prompts, on Nano Banana 2 Lite with
 
 Two images are not a scientific test, and results vary from prompt to prompt. But this is the difference a saved character makes compared with describing the person again every time.
 
+:::cta
+**Need the same character in 20 scenes?** Instead of adding them with @ before every prompt, paste all the scenes into Auto Everything Flow and give the character's name once. The extension attaches the character's reference image before each prompt and sends them to Flow one after another.
+:::
+
 ## Using characters in videos
 
 Characters work in video prompts too. A few things we noticed and that Google's help pages say:

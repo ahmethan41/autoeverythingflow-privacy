@@ -1,5 +1,6 @@
 // Auto Everything Flow — shared site script (9.1 redesign).
-// Small on purpose: mobile menu, gentle reveal on scroll, store-link source tags.
+// Small on purpose: mobile menu, gentle reveal on scroll, store-link source tags,
+// click counts for store and Pro links (through the page's own Google Analytics, if loaded).
 // No cookies, no storage, no network requests of its own.
 (function () {
   'use strict';
@@ -50,6 +51,19 @@
       url.searchParams.set('utm_campaign', page + (link.getAttribute('data-store') ? '-' + link.getAttribute('data-store') : ''));
       link.href = url.toString();
     } catch (_) { /* keep the plain link */ }
+  });
+
+  // Count clicks on "Add to Chrome" and Pro links in Google Analytics, on pages that load it.
+  // Checkout, sign-in, welcome and goodbye pages do not load Analytics, so nothing is sent there.
+  function track(name, placement) {
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('event', name, { placement: placement || 'unknown', page_type: page });
+  }
+  document.querySelectorAll('a[data-store]').forEach(function (link) {
+    link.addEventListener('click', function () { track('store_click', link.getAttribute('data-store')); });
+  });
+  document.querySelectorAll('a[data-pro]').forEach(function (link) {
+    link.addEventListener('click', function () { track('pro_click', link.getAttribute('data-pro')); });
   });
 
   // Phones cannot run Chrome extensions: "Send this to my computer" shares or copies the link.
