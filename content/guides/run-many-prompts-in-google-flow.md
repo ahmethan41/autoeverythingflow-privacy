@@ -3,7 +3,7 @@ title: How to Run Many Prompts in Google Flow (Batch Prompts)
 description: Google Flow takes one prompt at a time. Learn how to plan a batch, pick the right settings and credits, and send dozens of Veo or Nano Banana prompts.
 category: Downloads and workflows
 published: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-15
 verified: 2026-12-14
 related: download-all-images-and-videos-from-google-flow, connect-chatgpt-claude-gemini-to-google-flow
 ---
@@ -72,7 +72,7 @@ By default, Flow clears the prompt box after each send, so you can paste the nex
 - **Use x2 to x4 for important shots.** Several versions of the same prompt give you choices without rewriting anything.
 - **Reuse a good prompt.** The **⋮** menu on a card has **Reuse prompt**, which puts that card's prompt back in the box so you can tweak it.
 - **Watch for failed cards.** If a result fails, copy that prompt again later instead of re-running the whole list.
-- **Keep characters consistent.** Save your main character under **Characters** in the left sidebar and add it to each prompt, so the same person appears in every scene.
+- **Keep characters consistent.** Save your main character under **Characters** in the bar at the top of the project and add it to each prompt with **@**, so the same person appears in every scene. Step-by-step: [keep the same character in every scene](/guides/keep-the-same-character-in-google-flow.html).
 
 ## Send a whole list automatically
 

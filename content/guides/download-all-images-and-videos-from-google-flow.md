@@ -1,17 +1,36 @@
 ---
 title: How to Download All Images and Videos from Google Flow
-description: Google Flow has no "download all" button. Here is how to save every image and video from a Flow project, which sizes to pick, and how to do it in bulk.
+description: Save every image and video from a Google Flow project: the Download project ZIP, single downloads from 1K to 4K, which size to pick, and how to keep files in order.
 category: Downloads and workflows
 published: 2026-12-14
-updated: 2026-12-14
-verified: 2026-12-14
+updated: 2026-12-15
+verified: 2026-12-15
 related: run-many-prompts-in-google-flow, connect-chatgpt-claude-gemini-to-google-flow
 ---
-You made 40 images and a dozen videos in a Google Flow project, and now you want them all on your computer. Flow lets you download each result, but it has no "select all" or "download all" button. This guide shows the fastest way to do it by hand, which size to choose, and how to download a whole project at once.
+You made 40 images and a dozen videos in a Google Flow project, and now you want them all on your computer. Flow gives you two built-in ways: download one result at a time (and choose its size), or download the whole project as a ZIP file. This guide shows both, which size to choose, and how to keep a big download in order.
 
-> **Quick answer:** open the **⋮** menu on a card, choose **Download**, then pick a size. Repeat for each card. To save a whole project in one go, you need a bulk downloader such as a Chrome extension.
+> **Quick answer:** for everything at once, open the **⋮** menu at the **top right** of the project and choose **Download project**. Flow saves the results as one ZIP file. For a single result, or a bigger upscaled size, open the **⋮** menu on that card, choose **Download** and pick a size.
 
-## Where the Download button is
+## Download the whole project as a ZIP
+
+1. Open the project on flow.google.com.
+2. Click **⋮** (More options) at the **top right** of the page, next to the settings gear. Not the **⋮** next to the project name, which only has Rename, View trash and Delete.
+3. Choose **Download project**.
+4. Flow asks for confirmation and tells you how many items will be downloaded. Click **Download**.
+
+![Google Flow's Download project dialog: 2 items will be downloaded in a ZIP file. Large projects can take a while.](/assets/img/guides/flow-download-project-dialog.webp "The confirmation dialog. Flow counts the items and warns that large projects can take a while.")
+
+What we found when we tested it on a small project with two generated images and one saved character:
+
+- **One ZIP file**, named after the project (ours was `Dec 15 - 01_44.zip`).
+- **The generated results only.** Both images were inside; the character's portrait and body images were not.
+- **Original size.** The images came as JPG files at the size the model made them (1376 × 768 for our 16:9 Nano Banana 2 Lite images), not upscaled.
+- **File names from the card titles,** plus a short code, for example `Riding_bicycle_through_city_street_67ce07fb.jpg`.
+- **No folders, prompts or settings** inside the ZIP.
+
+Our test project had no videos, so we cannot yet confirm how videos are packed. If you need the prompts and settings too, Google's help explains a full account export through Google Takeout, which includes prompts, projects and characters as JSON files.
+
+## Download one result (and choose the size)
 
 Every image and video in a Flow project is a card in the grid. Hover over a card and three small buttons appear in its top-right corner: a heart (Favorite), an arrow (Reuse prompt) and **⋮** (More). The Download option is in the **⋮** menu.
 
@@ -22,7 +41,7 @@ Every image and video in a Flow project is a card in the grid. Hover over a card
 
 ![The Download menu on an image card in Google Flow, with 1K, 2K and 4K sizes](/assets/img/guides/flow-download-menu.webp "The Download menu on an image card. 4K needs a higher Google AI plan.")
 
-The project menu next to the project name (**⋮** at the top left) only has Rename, View trash and Delete. There is no project-wide download there.
+Use this when you only need a few results, or when you want an upscaled size: the project ZIP gave us original sizes only.
 
 ## Which size should you choose?
 
@@ -46,11 +65,11 @@ The sizes depend on whether the card is an image or a video, and on your Google 
 
 ![The Download menu on a video card in Google Flow, with GIF, 720p, 1080p and 4K options](/assets/img/guides/flow-video-download-menu.webp "Video cards offer an animated GIF, the original 720p and upscaled sizes. The same menu also has Add to scene and Publish to YouTube.")
 
-## Downloading many files by hand: a faster routine
+## Downloading only some results: a faster routine
 
-If you only need a handful of results, the card menu is fine. For a few dozen, these habits save a lot of time:
+**Download project** takes everything. If you only want some of the results, or want them in an upscaled size, you use the card menu. For a few dozen cards, these habits save a lot of time:
 
-1. **Filter first.** Use **Images** or **Videos** in the left sidebar so you are not hunting through mixed results. (The Videos entry appears once a project has videos.)
+1. **Filter first.** Use the **Images** or **Videos** button in the bar at the top of the project (or press Shift + I / Shift + V) so you are not hunting through mixed results. (Each button appears once the project has that kind of result.)
 2. **Pick the keepers.** Click the heart on the results you like, then download only those.
 3. **Work in one direction.** Go through the grid row by row so you do not miss or repeat a card.
 4. **Rename as you go.** Downloaded files get generic names. Rename them right after each download, or number your prompts (see below) so the order is clear.
@@ -58,22 +77,26 @@ If you only need a handful of results, the card menu is fine. For a few dozen, t
 
 ## Keep your files in order
 
-Downloaded files often get names that don't tell you which shot they are, and after a few dozen downloads the folder is hard to sort. Two simple tricks help:
+In the project ZIP, Flow names each file after the card's title, which Flow writes itself (our "@Mira sitting in a cozy café" prompt became `Mira_holding_coffee_in_café_…jpg`). The files then sort alphabetically, not in the order you made them. Two simple habits help:
 
-- **Number your prompts.** Start each prompt with a number, such as `01 - lighthouse at sunset`. Files then sort in the same order as your story or shot list.
-- **One project per job.** A separate Flow project for each video or client keeps downloads from getting mixed up.
+- **One project per job.** A separate Flow project for each video or client means each ZIP holds exactly one job.
+- **Rename the keepers right away.** After unzipping, give the files you will actually use names like `01-opening.jpg`, `02-cafe.jpg`, so your shot order is clear.
 
-## Download a whole project at once
+## When a downloader extension still helps
 
-Clicking through dozens of menus gets slow. Flow has no built-in bulk download, so people use a browser extension for this.
+For most people, **Download project** is now the simplest way to save everything. A downloader extension is useful if you want the files to follow your prompt order instead of Flow's titles.
 
-Our free extension, [Auto Everything Flow](https://chromewebstore.google.com/detail/auto-everything-flow-auto/pklocmmjbncflpkopogbfoimombnkbae), adds a **Downloader** to a side panel next to Flow. It scans the open project and saves every image or video into one folder on your computer. If you numbered your prompts, the files sort in the same order.
+Our free extension, [Auto Everything Flow](https://chromewebstore.google.com/detail/auto-everything-flow-auto/pklocmmjbncflpkopogbfoimombnkbae), adds a **Downloader** to a side panel next to Flow. It scans the open project and saves every image or video into one folder on your computer. If you start each prompt with a number, such as `01 - lighthouse at sunset`, the files sort in the same order as your shot list.
 
 ![The Auto Everything Flow Downloader panel and a downloads folder with numbered files](/assets/img/bulk-download.webp "The Downloader in the Auto Everything Flow side panel.")
 
 The free plan downloads up to 10 files every 24 hours; Pro has no extension limit. Everything runs in your own Chrome and your own Flow account.
 
 ## Common questions
+
+### Does Google Flow have a "download all" button?
+
+Yes. It's called **Download project**, in the **⋮** menu at the top right of a project. It saves the project's results as one ZIP file. In our test it included the generated images at their original size, but not the character images.
 
 ### Why can't I choose 4K?
 

@@ -270,7 +270,15 @@ function readDir(dir) {
 }
 
 const outputs = new Map();
-const guides = readDir('content/guides').filter(g => g.meta.draft !== 'true');
+const allGuides = readDir('content/guides');
+const guides = allGuides.filter(g => g.meta.draft !== 'true');
+// A link to a guide that is still a draft becomes plain text until that guide is published.
+const draftSlugs = allGuides.filter(g => g.meta.draft === 'true').map(g => g.slug);
+for (const g of guides) {
+  for (const s of draftSlugs) {
+    g.body = g.body.replace(new RegExp(`\\[([^\\]]+)\\]\\(/guides/${s}\\.html\\)`, 'g'), '$1');
+  }
+}
 const pages = readDir('content/pages');
 const showGuides = guides.length > 0;
 
