@@ -2,10 +2,9 @@
 title: Google Flow Not Working? Fixes for the Most Common Errors
 description: Unusual activity, generating too quickly, stuck Pending cards, audio failures, missing credits. What each Google Flow error means and how to fix it.
 category: Getting started
-published: 2026-12-15
-updated: 2026-12-15
+published: 2026-12-16
+updated: 2026-12-16
 verified: 2026-12-15
-draft: true
 related: google-flow-credits-explained, google-flow-tutorial-for-beginners, run-many-prompts-in-google-flow
 ---
 Google Flow is usually smooth, but when something goes wrong the messages can be vague. This guide lists the errors people run into most, what Google's own help pages say they mean, and the fixes worth trying, in order from quickest to slowest.

@@ -56,7 +56,7 @@
   </url>
   <url>
     <loc>https://www.autoeverythingflow.com/guides/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -79,8 +79,20 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.autoeverythingflow.com/guides/google-flow-not-working-fixes.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.autoeverythingflow.com/guides/google-flow-tutorial-for-beginners.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.autoeverythingflow.com/guides/how-to-write-veo-prompts-that-work.html</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

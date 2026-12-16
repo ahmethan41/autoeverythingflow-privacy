@@ -2,10 +2,9 @@
 title: How to Write Veo Prompts That Actually Work (With Copy-Paste Examples)
 description: A simple formula for Veo and Omni Flash prompts in Google Flow: camera, subject, action, setting, style and sound. Weak vs strong examples and 12 ready prompts.
 category: Prompt writing
-published: 2026-12-15
-updated: 2026-12-15
+published: 2026-12-16
+updated: 2026-12-16
 verified: 2026-12-15
-draft: true
 related: keep-the-same-character-in-google-flow, google-flow-credits-explained, run-many-prompts-in-google-flow
 ---
 A vague prompt gives you a vague video, and in Google Flow every retry costs credits. The good news: strong video prompts follow a simple pattern. This guide gives you a five-part formula based on Google's own Veo prompt guidance, shows weak and strong versions side by side, and ends with 12 prompts you can copy straight into Flow.
