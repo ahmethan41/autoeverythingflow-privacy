@@ -6,6 +6,7 @@ published: 2026-12-14
 updated: 2026-12-15
 verified: 2026-12-14
 related: download-all-images-and-videos-from-google-flow, connect-chatgpt-claude-gemini-to-google-flow
+image: /assets/img/guides/covers/run-many-prompts-in-google-flow.webp
 ---
 Making a whole story, a product catalog or a month of Shorts in Google Flow means many prompts. Flow's prompt box takes one prompt at a time, so a big batch quickly turns into a lot of typing and clicking. This guide shows how to plan a batch so it goes smoothly, which settings to check first, and how to send a long list of prompts automatically.
 

@@ -6,6 +6,7 @@ published: 2026-12-15
 updated: 2026-12-15
 verified: 2026-12-15
 related: google-flow-tutorial-for-beginners, run-many-prompts-in-google-flow, google-flow-not-working-fixes
+image: /assets/img/guides/covers/google-flow-credits-explained.webp
 ---
 Every video you make in Google Flow uses credits, and it is easy to run out halfway through a project. This guide explains how Flow credits work, what each model really costs, where to see your balance, and practical ways to get more out of the credits you have. All numbers come from Google's Flow help pages and from the settings panel in our own Flow account, checked on the date at the bottom of this page.
 

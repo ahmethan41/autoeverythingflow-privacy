@@ -6,6 +6,7 @@ published: 2026-12-15
 updated: 2026-12-15
 verified: 2026-12-15
 related: google-flow-tutorial-for-beginners, how-to-write-veo-prompts-that-work, run-many-prompts-in-google-flow
+image: /assets/img/guides/covers/keep-the-same-character-in-google-flow.webp
 ---
 The most common complaint about AI video is that the main character looks like a different person in every shot. Google Flow has a built-in answer: **Characters**. You create a person once, with a face, an outfit and even a voice, and then call them into any prompt. We built a test character called Mira for this guide and put her into two very different scenes. Here is exactly how it works.
 

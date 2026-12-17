@@ -6,6 +6,7 @@ published: 2026-12-17
 updated: 2026-12-17
 verified: 2026-12-16
 related: keep-the-same-character-in-google-flow, how-to-write-veo-prompts-that-work, google-flow-credits-explained
+image: /assets/img/guides/covers/consistent-product-photos-nano-banana-google-flow.webp
 ---
 Product photos only work if the product looks the same in every picture. If the label, the lid or the shape changes from one image to the next, the set looks fake. Google Flow can keep a product consistent if you give it a **reference image** instead of only a description. We tested this with a made-up candle brand, NOVA, using Nano Banana 3 at 0 credits. Here is the workflow and what we saw.
 

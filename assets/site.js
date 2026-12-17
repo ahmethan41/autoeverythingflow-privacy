@@ -65,6 +65,41 @@
   document.querySelectorAll('a[data-pro]').forEach(function (link) {
     link.addEventListener('click', function () { track('pro_click', link.getAttribute('data-pro')); });
   });
+  // News ticker, lead stories and cards: which placement people actually click.
+  document.querySelectorAll('a[data-news]').forEach(function (link) {
+    link.addEventListener('click', function () { track('news_click', link.getAttribute('data-news')); });
+  });
+
+  // News ticker: a pause button for everyone. With "reduce motion" it does not scroll;
+  // it shows one headline at a time and switches every few seconds instead.
+  document.querySelectorAll('.news-ticker').forEach(function (ticker) {
+    var button = ticker.querySelector('[data-ticker-pause]');
+    var items = ticker.querySelectorAll('.news-ticker-list:not([aria-hidden]) li:not([aria-hidden])');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var paused = false, holding = false, index = 0;
+    var show = function (i) { items.forEach(function (li, n) { li.classList.toggle('is-current', n === i); }); };
+    if (reduce && items.length) {
+      ticker.classList.add('is-rotating');
+      show(0);
+      if (items.length > 1) {
+        setInterval(function () {
+          if (paused || holding) return;
+          index = (index + 1) % items.length;
+          show(index);
+        }, 5000);
+      }
+      ['mouseenter', 'focusin'].forEach(function (e) { ticker.addEventListener(e, function () { holding = true; }); });
+      ['mouseleave', 'focusout'].forEach(function (e) { ticker.addEventListener(e, function () { holding = false; }); });
+    }
+    if (button) {
+      button.addEventListener('click', function () {
+        paused = !paused;
+        ticker.classList.toggle('is-paused', paused);
+        button.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        button.setAttribute('aria-label', paused ? 'Play the headlines' : 'Pause the headlines');
+      });
+    }
+  });
 
   // Phones cannot run Chrome extensions: "Send this to my computer" shares or copies the link.
   document.querySelectorAll('[data-share]').forEach(function (button) {

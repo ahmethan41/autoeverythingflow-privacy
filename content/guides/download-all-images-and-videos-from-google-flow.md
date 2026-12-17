@@ -6,6 +6,7 @@ published: 2026-12-14
 updated: 2026-12-15
 verified: 2026-12-15
 related: run-many-prompts-in-google-flow, connect-chatgpt-claude-gemini-to-google-flow
+image: /assets/img/guides/covers/download-all-images-and-videos-from-google-flow.webp
 ---
 You made 40 images and a dozen videos in a Google Flow project, and now you want them all on your computer. Flow gives you two built-in ways: download one result at a time (and choose its size), or download the whole project as a ZIP file. This guide shows both, which size to choose, and how to keep a big download in order.
 

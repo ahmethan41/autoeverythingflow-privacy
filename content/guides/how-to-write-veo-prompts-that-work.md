@@ -6,6 +6,7 @@ published: 2026-12-16
 updated: 2026-12-16
 verified: 2026-12-15
 related: keep-the-same-character-in-google-flow, google-flow-credits-explained, run-many-prompts-in-google-flow
+image: /assets/img/guides/covers/how-to-write-veo-prompts-that-work.webp
 ---
 A vague prompt gives you a vague video, and in Google Flow every retry costs credits. The good news: strong video prompts follow a simple pattern. This guide gives you a five-part formula based on Google's own Veo prompt guidance, shows weak and strong versions side by side, and ends with 12 prompts you can copy straight into Flow.
 

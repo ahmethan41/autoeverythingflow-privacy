@@ -4,6 +4,9 @@ description: Google added Nano Banana 3 to Flow on December 8. We tried it again
 published: 2026-12-17
 updated: 2026-12-17
 tested: 2026-12-17
+tag: Models
+image: /assets/img/news/nano-banana-3-cover.webp
+image_alt: The same bookstore prompt made by Nano Banana 2 Lite, Nano Banana 2.1 and Nano Banana 3 in Google Flow, side by side
 related: google-flow-new-image-editor-tested, consistent-product-photos-nano-banana-google-flow, google-flow-credits-explained
 ---
 Google brought **Nano Banana 3**, its newest image model, to Google Flow on December 8, 2026, together with a new image editor and new Flow Tools. On December 22, the older **Nano Banana Pro** leaves Flow. We opened Flow, checked what the new model offers in a real account, and gave the same prompt to all three image models.

@@ -74,7 +74,7 @@ function frontMatter(text, file) {
   if (!m) throw Error(`${file}: missing front matter`);
   const meta = {};
   for (const line of m[1].split('\n')) {
-    const kv = line.match(/^([a-z]+):\s*(.*)$/);
+    const kv = line.match(/^([a-z_]+):\s*(.*)$/);
     if (kv) meta[kv[1]] = kv[2].trim();
   }
   return { meta, body: m[2] };
@@ -213,7 +213,7 @@ const HEAD_TRACKING = `  <script defer src="/_vercel/insights/script.js"></scrip
   <!-- Google AdSense: only on content pages, never on checkout, sign-in, welcome or goodbye pages. -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7955377099995676" crossorigin="anonymous"></script>`;
 
-function shell({ page, path, title, description, jsonld, body, showGuides, ogType = 'article' }) {
+function shell({ page, path, title, description, jsonld, body, showGuides, ogType = 'article', image = '/og-image.jpg', ticker = false, largePreview = false }) {
   const url = SITE + path;
   return `<!DOCTYPE html>
 <html lang="en" class="no-js" data-page="${page}">
@@ -222,7 +222,7 @@ function shell({ page, path, title, description, jsonld, body, showGuides, ogTyp
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
-  <meta name="theme-color" content="#0a0a10">
+${largePreview ? '  <meta name="robots" content="max-image-preview:large">\n' : ''}  <meta name="theme-color" content="#0a0a10">
   <link rel="canonical" href="${url}">
   <link rel="icon" type="image/png" href="/favicon.png">
   <meta property="og:type" content="${ogType}">
@@ -230,7 +230,7 @@ function shell({ page, path, title, description, jsonld, body, showGuides, ogTyp
   <meta property="og:url" content="${url}">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
-  <meta property="og:image" content="${SITE}/og-image.jpg">
+  <meta property="og:image" content="${SITE}${image}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
@@ -256,7 +256,7 @@ ${showGuides ? '        <a href="/guides/">Guides</a>\n' : ''}${showNews ? '    
   </header>
 
   <main id="main">
-${body}
+${ticker ? tickerHtml() + '\n' : ''}${body}
   </main>
 
   <footer class="site-footer">
@@ -348,6 +348,81 @@ const relatedBlock = (related, label) => related.length
   ? `        <section class="guide-related" aria-label="${label}"><h2>${label}</h2><ul>${related.map(r => `<li><a href="${docPath(r)}">${esc(r.meta.title)}</a></li>`).join('')}</ul></section>\n`
   : '';
 
+// ---------- news-site pieces: lead story, cards, headline list, ticker ----------
+for (const n of allNews) for (const key of ['image', 'tag']) if (!n.meta[key]) throw Error(`${n.slug}: news needs ${key}`);
+for (const d of [...allGuides, ...allNews]) if (d.meta.image && !existsSync(join(ROOT, d.meta.image))) throw Error(`${d.slug}: image not found: ${d.meta.image}`);
+// Cover picture from "image:" in the front matter (required for news); otherwise a guide's first picture.
+const thumbOf = d => d.meta.image || ((d.body.match(/^!\[[^\]]*\]\((\S+)/m) || [])[1] || '/og-image.jpg');
+// Link previews (Facebook, WhatsApp, LinkedIn) use a JPEG copy of the cover when there is one.
+const ogOf = src => { if (!src) return undefined; const jpg = src.replace(/\.webp$/, '.jpg'); return existsSync(join(ROOT, jpg)) ? jpg : src; };
+const tagOf = d => d.kind === 'news' ? d.meta.tag : 'Guide';
+const byNewest = (a, b) => b.meta.published.localeCompare(a.meta.published)
+  || (a.kind === b.kind ? 0 : a.kind === 'news' ? -1 : 1) || a.slug.localeCompare(b.slug);
+// Everything readable, newest first; news comes before a guide from the same day.
+const feed = [...news, ...guides].sort(byNewest);
+const newsSorted = [...news].sort(byNewest);
+// The title below the picture says what it shows, so the picture itself is decorative (alt="").
+const thumbImg = (d, eager = false) => {
+  const src = thumbOf(d);
+  const size = imageSize(src) || { w: 1200, h: 675 };
+  return `<img src="${esc(src)}" alt="" width="${size.w}" height="${size.h}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
+};
+const kicker = (d, tag = tagOf(d)) => `<span class="news-kicker"><span class="news-tag${d.kind === 'guides' ? ' is-guide' : ''}">${esc(tag)}</span><time datetime="${d.meta.published}">${niceDate(d.meta.published)}</time></span>`;
+const readMore = d => `<span class="news-more">${d.kind === 'news' ? 'Read the story' : 'Read the guide'} <span aria-hidden="true">→</span></span>`;
+const leadStory = (d, placement, h = 'h2') => `        <a class="news-lead" href="${docPath(d)}" data-news="${placement}">
+          <span class="news-lead-media">${thumbImg(d, true)}</span>
+          <span class="news-lead-body">${kicker(d)}<${h} class="news-lead-title">${esc(d.meta.title)}</${h}><span class="news-lead-text">${esc(d.meta.description)}</span>${readMore(d)}</span>
+        </a>`;
+const newsCard = (d, placement, tag) => `          <a class="news-card" href="${docPath(d)}" data-news="${placement}"><span class="news-card-media">${thumbImg(d)}</span><span class="news-card-body">${kicker(d, tag)}<h3 class="news-card-title">${esc(d.meta.title)}</h3><span class="news-card-text">${esc(d.meta.description)}</span>${readMore(d)}</span></a>`;
+const headline = (d, placement) => `            <a class="news-compact" href="${docPath(d)}" data-news="${placement}"><span class="news-compact-media">${thumbImg(d)}</span><span class="news-compact-body">${kicker(d)}<h3 class="news-compact-title">${esc(d.meta.title)}</h3></span></a>`;
+
+// A slow headline ticker with a pause button. The second copy of the list only makes the loop
+// seamless: it is hidden from screen readers and from the keyboard. With "reduce motion" it does
+// not scroll; site.js shows one headline at a time instead.
+function tickerHtml() {
+  const items = feed.slice(0, 8);
+  if (!items.length) return '';
+  const copies = Math.max(1, Math.ceil(6 / items.length));
+  const seq = Array.from({ length: copies }, () => items).flat();
+  const item = (d, hidden) => `<li${hidden ? ' aria-hidden="true"' : ''}><a href="${docPath(d)}"${hidden ? ' tabindex="-1"' : ' data-news="ticker"'}><span class="news-ticker-tag${d.kind === 'guides' ? ' is-guide' : ''}">${esc(tagOf(d))}</span><span class="news-ticker-title">${esc(d.meta.title)}</span></a></li>`;
+  const list = second => `<ul class="news-ticker-list"${second ? ' aria-hidden="true"' : ''}>${seq.map((d, i) => item(d, second || i >= items.length)).join('')}</ul>`;
+  const seconds = Math.max(30, Math.round(seq.reduce((n, d) => n + d.meta.title.length + 8, 0) * 0.17));
+  return `    <div class="news-ticker" role="region" aria-label="Latest from Flow News">
+      <div class="wrap news-ticker-inner">
+        <a class="news-ticker-label" href="/news/" data-news="ticker-label"><span class="news-ticker-dot" aria-hidden="true"></span>Flow News</a>
+        <div class="news-ticker-viewport">
+          <div class="news-ticker-move" style="--ticker-time:${seconds}s">${list(false)}${list(true)}</div>
+        </div>
+        <button class="news-ticker-pause" type="button" aria-pressed="false" aria-label="Pause the headlines" data-ticker-pause><svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+      </div>
+    </div>`;
+}
+
+// The homepage is written by hand; these blocks inside it are kept up to date by this script.
+function homeLatest() {
+  if (!feed.length) return '';
+  const first = newsSorted[0] || feed[0];
+  const side = feed.filter(d => d !== first).slice(0, 4);
+  return `    <section class="section news-home" id="latest" aria-labelledby="latest-title">
+      <div class="wrap">
+        <div class="news-home-head">
+          <div>
+            <p class="eyebrow"><span class="news-live-dot" aria-hidden="true"></span>Flow News and guides</p>
+            <h2 id="latest-title">What's new in Google Flow</h2>
+            <p class="muted">New models, features and credit changes, tested in a real Flow account.</p>
+          </div>
+          <div class="news-home-links"><a class="btn btn-sm" href="/news/" data-news="home-all-news">All news</a><a class="btn btn-sm" href="/guides/" data-news="home-all-guides">All guides</a></div>
+        </div>
+        <div class="news-home-grid">
+${leadStory(first, 'home-lead', 'h3')}
+          <div class="news-home-side">
+${side.map(d => headline(d, 'home-list')).join('\n')}
+          </div>
+        </div>
+      </div>
+    </section>`;
+}
+
 for (const g of guides) {
   const { meta } = g;
   for (const key of ['category', 'published', 'updated', 'verified']) if (!meta[key]) throw Error(`${g.slug}: missing ${key}`);
@@ -375,32 +450,34 @@ ${relatedBlock(related, 'Related guides')}        <p class="fine guide-disclaime
       datePublished: meta.published, dateModified: meta.updated, mainEntityOfPage: SITE + path,
       author: { '@type': 'Organization', name: 'Auto Everything Flow', url: SITE + '/about.html' },
       publisher: { '@type': 'Organization', name: 'Auto Everything Flow', logo: { '@type': 'ImageObject', url: SITE + '/logo.png' } },
-      image: SITE + '/og-image.jpg' },
+      image: SITE + (meta.image || '/og-image.jpg') },
     breadcrumb([['Home', '/'], ['Guides', '/guides/'], [meta.title, path]]),
   ];
-  outputs.set(`guides/${g.slug}.html`, shell({ page: `guide-${g.slug}`, path, title: `${meta.title} | Auto Everything Flow`, description: meta.description, jsonld, body, showGuides }));
+  outputs.set(`guides/${g.slug}.html`, shell({ page: `guide-${g.slug}`, path, title: `${meta.title} | Auto Everything Flow`, description: meta.description, jsonld, body, showGuides, ticker: true, image: ogOf(meta.image), largePreview: true }));
 }
 
 if (showGuides) {
   const cats = [...new Set(guides.map(g => g.meta.category))];
-  const body = `    <section class="section">
-      <div class="wrap-narrow">
+  const body = `    <section class="section news-index">
+      <div class="wrap">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>Guides</span></nav>
-        <h1>Google Flow guides</h1>
-        <p class="lead muted">Practical, tested walkthroughs for Google Flow, Veo and Nano Banana: prompts, characters, credits, batches and downloads. Written by the team behind Auto Everything Flow and checked in a real Flow account.</p>
-${cats.map(c => `        <h2 class="guide-cat">${esc(c)}</h2>
-        <div class="guide-list">
-${guides.filter(g => g.meta.category === c).sort((a, b) => b.meta.updated.localeCompare(a.meta.updated)).map(g => `          <a class="card guide-item" href="${g.path}"><h3>${esc(g.meta.title)}</h3><p>${esc(g.meta.description)}</p><span class="faint">${g.minutes} min read · Updated ${niceDate(g.meta.updated)}</span></a>`).join('\n')}
+        <header class="news-index-head">
+          <p class="eyebrow">Guides</p>
+          <h1>Google Flow guides</h1>
+          <p class="lead muted">Practical, tested walkthroughs for Google Flow, Veo and Nano Banana: prompts, characters, credits, batches and downloads. Written by the team behind Auto Everything Flow and checked in a real Flow account.</p>
+        </header>
+${cats.map(c => `        <h2 class="news-section-title">${esc(c)}</h2>
+        <div class="news-grid">
+${guides.filter(g => g.meta.category === c).sort(byNewest).map(g => newsCard(g, 'guides-index', c)).join('\n')}
         </div>`).join('\n')}
-        <p class="fine guide-disclaimer">How we write these guides: see our <a href="/editorial-policy.html">editorial policy</a>.</p>
+        <p class="fine guide-disclaimer">How we write these guides: see our <a href="/editorial-policy.html">editorial policy</a>.${showNews ? ' What changed in Flow lately: <a href="/news/">Flow News</a>.' : ''}</p>
       </div>
     </section>`;
   const jsonld = [breadcrumb([['Home', '/'], ['Guides', '/guides/']])];
-  outputs.set('guides/index.html', shell({ page: 'guides', path: '/guides/', title: 'Google Flow Guides: Veo, Nano Banana, Prompts and Workflows | Auto Everything Flow', description: 'Practical, tested Google Flow guides: Veo and Nano Banana prompts, consistent characters, credits, batch prompts and downloads.', jsonld, body, showGuides, ogType: 'website' }));
+  outputs.set('guides/index.html', shell({ page: 'guides', path: '/guides/', title: 'Google Flow Guides: Veo, Nano Banana, Prompts and Workflows | Auto Everything Flow', description: 'Practical, tested Google Flow guides: Veo and Nano Banana prompts, consistent characters, credits, batch prompts and downloads.', jsonld, body, showGuides, ogType: 'website', ticker: true }));
 }
 
 // ---------- news: what changed in Google Flow, tested in a real account ----------
-const newestFirst = (a, b) => b.meta.published.localeCompare(a.meta.published) || a.slug.localeCompare(b.slug);
 for (const n of news) {
   const { meta } = n;
   for (const key of ['published', 'updated', 'tested']) if (!meta[key]) throw Error(`${n.slug}: missing ${key}`);
@@ -409,44 +486,66 @@ for (const n of news) {
   const path = docPath(n);
   n.path = path;
   const dates = `Published ${niceDate(meta.published)}${meta.updated !== meta.published ? ` · Updated ${niceDate(meta.updated)}` : ''} · Tested in Google Flow on ${niceDate(meta.tested)}`;
+  const cover = imageSize(meta.image);
+  const keep = [...new Set([...relatedDocs(meta.related), ...feed])].filter(d => d !== n).slice(0, 3);
   const body = `    <article class="section guide news-post">
       <div class="wrap-narrow">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/news/">News</a></nav>
+        ${kicker(n)}
         <h1>${esc(meta.title)}</h1>
         <p class="lead muted">${esc(meta.description)}</p>
         <p class="guide-meta">By the Auto Everything Flow team · ${dates}</p>
+        <figure class="news-cover"><img src="${esc(meta.image)}" alt="${esc(meta.image_alt || '')}" width="${cover.w}" height="${cover.h}" decoding="async" fetchpriority="high"></figure>
         <div class="prose guide-body">
 ${html}
         </div>
 ${EXTENSION_BOX}
-${relatedBlock(relatedDocs(meta.related), 'Related reading')}        <p class="fine guide-disclaimer">This is independent news coverage. It is not made or endorsed by Google. Features, limits and prices in Google Flow change often; this post describes what we saw in our own Flow account on ${niceDate(meta.tested)}. Spotted something out of date? <a href="/contact.html">Tell us</a>.</p>
+        <p class="fine guide-disclaimer">This is independent news coverage. It is not made or endorsed by Google. Features, limits and prices in Google Flow change often; this post describes what we saw in our own Flow account on ${niceDate(meta.tested)}. Spotted something out of date? <a href="/contact.html">Tell us</a>.</p>
       </div>
-    </article>`;
+    </article>
+${keep.length ? `    <section class="news-keep" aria-labelledby="keep-reading">
+      <div class="wrap">
+        <h2 id="keep-reading">Keep reading</h2>
+        <div class="news-grid">
+${keep.map(d => newsCard(d, 'keep-reading')).join('\n')}
+        </div>
+      </div>
+    </section>` : ''}`;
   const jsonld = [
     { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: meta.title, description: meta.description,
       datePublished: meta.published, dateModified: meta.updated, mainEntityOfPage: SITE + path,
       author: { '@type': 'Organization', name: 'Auto Everything Flow', url: SITE + '/about.html' },
       publisher: { '@type': 'Organization', name: 'Auto Everything Flow', logo: { '@type': 'ImageObject', url: SITE + '/logo.png' } },
-      image: SITE + '/og-image.jpg' },
+      image: SITE + meta.image },
     breadcrumb([['Home', '/'], ['News', '/news/'], [meta.title, path]]),
   ];
-  outputs.set(`news/${n.slug}.html`, shell({ page: `news-${n.slug}`, path, title: `${meta.title} | Auto Everything Flow`, description: meta.description, jsonld, body, showGuides }));
+  outputs.set(`news/${n.slug}.html`, shell({ page: `news-${n.slug}`, path, title: `${meta.title} | Auto Everything Flow`, description: meta.description, jsonld, body, showGuides, image: ogOf(meta.image), ticker: true, largePreview: true }));
 }
 
 if (showNews) {
-  const body = `    <section class="section">
-      <div class="wrap-narrow">
+  const [top, ...more] = newsSorted;
+  const body = `    <section class="section news-index">
+      <div class="wrap">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>News</span></nav>
-        <h1>Google Flow news</h1>
-        <p class="lead muted">What's new in Google Flow, Veo and Nano Banana, tested in a real Flow account. Each post says what changed, what we saw when we tried it, and what it means for your projects and credits.</p>
-        <div class="guide-list">
-${[...news].sort(newestFirst).map(n => `          <a class="card guide-item" href="${n.path}"><span class="faint">${niceDate(n.meta.published)}</span><h3>${esc(n.meta.title)}</h3><p>${esc(n.meta.description)}</p></a>`).join('\n')}
+        <header class="news-index-head">
+          <p class="eyebrow"><span class="news-live-dot" aria-hidden="true"></span>Flow News</p>
+          <h1>Google Flow news</h1>
+          <p class="lead muted">What's new in Google Flow, Veo and Nano Banana, tested in a real Flow account. Each post says what changed, what we saw when we tried it, and what it means for your projects and credits.</p>
+        </header>
+${leadStory(top, 'news-index-lead')}
+${more.length ? `        <h2 class="news-section-title">More news</h2>
+        <div class="news-grid">
+${more.map(d => newsCard(d, 'news-index')).join('\n')}
+        </div>` : ''}
+        <h2 class="news-section-title">Latest guides</h2>
+        <div class="news-grid">
+${[...guides].sort(byNewest).slice(0, 6).map(d => newsCard(d, 'news-index-guides')).join('\n')}
         </div>
-        <p class="fine guide-disclaimer">How we test and write: see our <a href="/editorial-policy.html">editorial policy</a>. For step-by-step help, see the <a href="/guides/">guides</a>.</p>
+        <p class="fine guide-disclaimer">How we test and write: see our <a href="/editorial-policy.html">editorial policy</a>. All step-by-step help is in the <a href="/guides/">guides</a>.</p>
       </div>
     </section>`;
   const jsonld = [breadcrumb([['Home', '/'], ['News', '/news/']])];
-  outputs.set('news/index.html', shell({ page: 'news', path: '/news/', title: 'Google Flow News: New Models, Features and Credit Changes, Tested | Auto Everything Flow', description: "What's new in Google Flow, Veo and Nano Banana, tested in a real account: new models, features, limits and credit changes.", jsonld, body, showGuides, ogType: 'website' }));
+  outputs.set('news/index.html', shell({ page: 'news', path: '/news/', title: 'Google Flow News: New Models, Features and Credit Changes, Tested | Auto Everything Flow', description: "What's new in Google Flow, Veo and Nano Banana, tested in a real account: new models, features, limits and credit changes.", jsonld, body, showGuides, ogType: 'website', image: ogOf(top.meta.image), ticker: true, largePreview: true }));
 }
 
 for (const p of pages) {
@@ -474,7 +573,7 @@ const urls = [...STATIC_URLS,
   ...(showGuides ? [{ loc: '/guides/', lastmod: guides.map(g => g.meta.updated).sort().pop(), changefreq: 'weekly', priority: '0.8' }] : []),
   ...guides.map(g => ({ loc: g.path, lastmod: g.meta.updated, changefreq: 'monthly', priority: '0.7' })),
   ...(showNews ? [{ loc: '/news/', lastmod: news.map(n => n.meta.updated).sort().pop(), changefreq: 'weekly', priority: '0.7' }] : []),
-  ...[...news].sort(newestFirst).map(n => ({ loc: n.path, lastmod: n.meta.updated, changefreq: 'monthly', priority: '0.6' })),
+  ...newsSorted.map(n => ({ loc: n.path, lastmod: n.meta.updated, changefreq: 'monthly', priority: '0.6' })),
 ];
 outputs.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -487,6 +586,17 @@ ${urls.map(u => `  <url>
 </urlset>
 `);
 
+// Blocks inside hand-written pages, between <!-- generated:NAME --> and <!-- /generated:NAME -->.
+const blocks = [['index.html', 'news-ticker', tickerHtml()], ['index.html', 'news-latest', homeLatest()]];
+for (const [rel, name, html] of blocks) {
+  const prev = outputs.get(rel) ?? readFileSync(join(ROOT, rel), 'utf8').replace(/\r\n/g, '\n');
+  const open = `<!-- generated:${name} -->`, close = `<!-- /generated:${name} -->`;
+  const i = prev.indexOf(open), j = prev.indexOf(close);
+  if (i < 0 || j < i) throw Error(`${rel}: missing ${open} ... ${close}`);
+  const closeLine = prev.lastIndexOf('\n', j) + 1;
+  outputs.set(rel, prev.slice(0, i + open.length) + '\n' + (html ? html + '\n' : '') + prev.slice(closeLine));
+}
+
 let stale = 0;
 for (const [rel, content] of outputs) {
   const file = join(ROOT, rel);
@@ -495,7 +605,8 @@ for (const [rel, content] of outputs) {
   if (now === content) continue;
   if (CHECK) { console.error(`out of date: ${rel}`); stale++; continue; }
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, content);
+  const crlf = existsSync(file) && readFileSync(file, 'utf8').includes('\r\n');
+  writeFileSync(file, crlf ? content.replace(/\n/g, '\r\n') : content);
   console.log(`wrote ${rel}`);
 }
 if (CHECK && stale) process.exit(1);

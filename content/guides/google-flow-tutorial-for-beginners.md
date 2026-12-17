@@ -6,6 +6,7 @@ published: 2026-12-15
 updated: 2026-12-15
 verified: 2026-12-15
 related: google-flow-credits-explained, keep-the-same-character-in-google-flow, how-to-write-veo-prompts-that-work
+image: /assets/img/guides/covers/google-flow-tutorial-for-beginners.webp
 ---
 Google Flow is Google's AI studio for making images and short videos. You type what you want, pick a model such as Nano Banana for images or Veo and Omni Flash for video, and Flow keeps everything in a project you can come back to. This guide walks you through your first session, from opening Flow to your first image and video, and explains which settings matter.
 

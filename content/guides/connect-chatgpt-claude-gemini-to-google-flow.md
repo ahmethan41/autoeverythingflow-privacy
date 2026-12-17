@@ -6,6 +6,7 @@ published: 2026-12-14
 updated: 2026-12-14
 verified: 2026-12-14
 related: run-many-prompts-in-google-flow, download-all-images-and-videos-from-google-flow
+image: /assets/img/guides/covers/connect-chatgpt-claude-gemini-to-google-flow.webp
 ---
 "Make 20 images for my story, turn the best four into videos and download everything." Typing that into ChatGPT, Claude or Gemini and having it happen in your Google Flow project sounds ideal. Can you actually do it? Yes, but not in the way most people expect. This guide explains the three real options, what each one can and cannot do, and which AI plans allow them.
 
