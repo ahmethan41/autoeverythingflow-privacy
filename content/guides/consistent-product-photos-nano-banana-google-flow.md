@@ -39,7 +39,7 @@ Inside the project, open the settings chip next to the prompt box. For product w
 
 - **Image**, not Video.
 - **Nano Banana 3**. It also lets you choose **1k** or **2k** and a **Thinking level** (Low, Medium, High). We left Medium.
-- An aspect ratio that fits where the photo will go. Nano Banana 3 offers 14 shapes, from 8:1 "Wide banner" to 1:8 "Skyscraper". For shop and social posts, **1:1 Profile** and **4:5 Social** are the useful ones; **9:16 Stories** for stories and Reels covers.
+- An aspect ratio that fits where the photo will go. Flow offers 14 shapes for images, from 8:1 "Wide banner" to 1:8 "Skyscraper". For shop and social posts, **1:1 Profile** and **4:5 Social** are the useful ones; **9:16 Stories** for stories and Reels covers.
 
 The panel showed **"Generating will use 0 credits"** for every setting we tried.
 

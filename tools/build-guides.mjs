@@ -1,16 +1,19 @@
 #!/usr/bin/env node
-// Builds the Guides section and the simple text pages (About, Contact, Editorial policy)
-// from Markdown files, in the site's own design. No dependencies, no build step on the host:
-// run it locally, review the HTML, commit the output.
+// Builds the Guides and News sections and the simple text pages (About, Contact, Editorial
+// policy) from Markdown files, in the site's own design. No dependencies, no build step on the
+// host: run it locally, review the HTML, commit the output.
 //
-//   node tools/build-guides.mjs          -> writes guides/*.html, about.html, contact.html,
-//                                           editorial-policy.html and sitemap.xml
+//   node tools/build-guides.mjs          -> writes guides/*.html, news/*.html, about.html,
+//                                           contact.html, editorial-policy.html and sitemap.xml
 //   node tools/build-guides.mjs --check  -> fails if any generated file is out of date
 //
 // Content:
 //   content/guides/<slug>.md   one guide each   (front matter: title, description, category,
 //                                                published, updated, verified, related)
+//   content/news/<slug>.md     one news post    (front matter: title, description, published,
+//                                                updated, tested, related)
 //   content/pages/<slug>.md    one page each    (front matter: title, description, updated)
+// A guide or news post with "draft: true" is not built, listed or linked until the line is removed.
 //
 // Markdown supported: ## / ### headings, paragraphs, - and 1. lists, **bold**, *italic*,
 // `code`, [text](url), ![alt](src "caption"), > notes, ``` code ``` and ```prompt ``` blocks
@@ -243,7 +246,7 @@ ${HEAD_TRACKING}
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
       <nav class="nav" id="site-nav" aria-label="Main">
-${showGuides ? '        <a href="/guides/">Guides</a>\n' : ''}        <a href="/ai-connection.html">AI connection</a>
+${showGuides ? '        <a href="/guides/">Guides</a>\n' : ''}${showNews ? '        <a href="/news/">News</a>\n' : ''}        <a href="/ai-connection.html">AI connection</a>
         <a href="/#features">Features</a>
         <a href="/#pricing">Pricing</a>
         <a href="/help.html">Help</a>
@@ -261,7 +264,7 @@ ${body}
       <div class="row" style="justify-content:space-between">
         <a class="brand" href="/"><img src="/logo.png" alt="" width="30" height="30">Auto Everything Flow</a>
         <nav class="foot-links" aria-label="Footer">
-${showGuides ? '          <a href="/guides/">Guides</a>\n' : ''}          <a href="/ai-connection.html">AI connection</a>
+${showGuides ? '          <a href="/guides/">Guides</a>\n' : ''}${showNews ? '          <a href="/news/">News</a>\n' : ''}          <a href="/ai-connection.html">AI connection</a>
           <a href="/whats-new.html">What's new</a>
           <a href="/help.html">Help</a>
           <a href="/subscribe.html">Pro</a>
@@ -323,17 +326,27 @@ function readDir(dir) {
 }
 
 const outputs = new Map();
-const allGuides = readDir('content/guides');
+const allGuides = readDir('content/guides').map(d => ({ ...d, kind: 'guides' }));
+const allNews = readDir('content/news').map(d => ({ ...d, kind: 'news' }));
 const guides = allGuides.filter(g => g.meta.draft !== 'true');
-// A link to a guide that is still a draft becomes plain text until that guide is published.
-const draftSlugs = allGuides.filter(g => g.meta.draft === 'true').map(g => g.slug);
-for (const g of guides) {
-  for (const s of draftSlugs) {
-    g.body = g.body.replace(new RegExp(`\\[([^\\]]+)\\]\\(/guides/${s}\\.html\\)`, 'g'), '$1');
+const news = allNews.filter(n => n.meta.draft !== 'true');
+const pages = readDir('content/pages');
+// A link to a guide or news post that is still a draft becomes plain text until it is published.
+const draftHrefs = [...allGuides, ...allNews].filter(d => d.meta.draft === 'true').map(d => `/${d.kind}/${d.slug}.html`);
+for (const doc of [...guides, ...news, ...pages]) {
+  for (const href of draftHrefs) {
+    doc.body = doc.body.replace(new RegExp(`\\[([^\\]]+)\\]\\(${href.replace(/\./g, '\\.')}\\)`, 'g'), '$1');
   }
 }
-const pages = readDir('content/pages');
 const showGuides = guides.length > 0;
+const showNews = news.length > 0;
+const docPath = d => `/${d.kind}/${d.slug}.html`;
+// "related:" may name guides and news posts; drafts and unknown names are left out.
+const relatedDocs = list => (list || '').split(',').map(s => s.trim()).filter(Boolean)
+  .map(s => guides.find(x => x.slug === s) || news.find(x => x.slug === s)).filter(Boolean);
+const relatedBlock = (related, label) => related.length
+  ? `        <section class="guide-related" aria-label="${label}"><h2>${label}</h2><ul>${related.map(r => `<li><a href="${docPath(r)}">${esc(r.meta.title)}</a></li>`).join('')}</ul></section>\n`
+  : '';
 
 for (const g of guides) {
   const { meta } = g;
@@ -342,8 +355,7 @@ for (const g of guides) {
   const { html, toc } = markdown(g.body);
   const minutes = Math.max(2, Math.round(words(g.body) / 220));
   const path = `/guides/${g.slug}.html`;
-  const related = (meta.related || '').split(',').map(s => s.trim()).filter(Boolean)
-    .map(s => guides.find(x => x.slug === s)).filter(Boolean);
+  const related = relatedDocs(meta.related);
   g.path = path; g.minutes = minutes;
   const body = `    <article class="section guide">
       <div class="wrap-narrow">
@@ -355,7 +367,7 @@ ${toc.length > 2 ? `        <nav class="guide-toc" aria-label="On this page"><p>
 ${html}
         </div>
 ${EXTENSION_BOX}
-${related.length ? `        <section class="guide-related" aria-label="Related guides"><h2>Related guides</h2><ul>${related.map(r => `<li><a href="${r.path || `/guides/${r.slug}.html`}">${esc(r.meta.title)}</a></li>`).join('')}</ul></section>\n` : ''}        <p class="fine guide-disclaimer">This is an independent guide. It is not made or endorsed by Google. Menu names and credit costs in Google Flow change from time to time; this guide was last checked on ${niceDate(meta.verified)}. Spotted something out of date? <a href="/contact.html">Tell us</a>.</p>
+${relatedBlock(related, 'Related guides')}        <p class="fine guide-disclaimer">This is an independent guide. It is not made or endorsed by Google. Menu names and credit costs in Google Flow change from time to time; this guide was last checked on ${niceDate(meta.verified)}. Spotted something out of date? <a href="/contact.html">Tell us</a>.</p>
       </div>
     </article>`;
   const jsonld = [
@@ -387,6 +399,56 @@ ${guides.filter(g => g.meta.category === c).sort((a, b) => b.meta.updated.locale
   outputs.set('guides/index.html', shell({ page: 'guides', path: '/guides/', title: 'Google Flow Guides: Veo, Nano Banana, Prompts and Workflows | Auto Everything Flow', description: 'Practical, tested Google Flow guides: Veo and Nano Banana prompts, consistent characters, credits, batch prompts and downloads.', jsonld, body, showGuides, ogType: 'website' }));
 }
 
+// ---------- news: what changed in Google Flow, tested in a real account ----------
+const newestFirst = (a, b) => b.meta.published.localeCompare(a.meta.published) || a.slug.localeCompare(b.slug);
+for (const n of news) {
+  const { meta } = n;
+  for (const key of ['published', 'updated', 'tested']) if (!meta[key]) throw Error(`${n.slug}: missing ${key}`);
+  [meta.published, meta.updated, meta.tested].forEach(isoDate);
+  const { html } = markdown(n.body);
+  const path = docPath(n);
+  n.path = path;
+  const dates = `Published ${niceDate(meta.published)}${meta.updated !== meta.published ? ` · Updated ${niceDate(meta.updated)}` : ''} · Tested in Google Flow on ${niceDate(meta.tested)}`;
+  const body = `    <article class="section guide news-post">
+      <div class="wrap-narrow">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/news/">News</a></nav>
+        <h1>${esc(meta.title)}</h1>
+        <p class="lead muted">${esc(meta.description)}</p>
+        <p class="guide-meta">By the Auto Everything Flow team · ${dates}</p>
+        <div class="prose guide-body">
+${html}
+        </div>
+${EXTENSION_BOX}
+${relatedBlock(relatedDocs(meta.related), 'Related reading')}        <p class="fine guide-disclaimer">This is independent news coverage. It is not made or endorsed by Google. Features, limits and prices in Google Flow change often; this post describes what we saw in our own Flow account on ${niceDate(meta.tested)}. Spotted something out of date? <a href="/contact.html">Tell us</a>.</p>
+      </div>
+    </article>`;
+  const jsonld = [
+    { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: meta.title, description: meta.description,
+      datePublished: meta.published, dateModified: meta.updated, mainEntityOfPage: SITE + path,
+      author: { '@type': 'Organization', name: 'Auto Everything Flow', url: SITE + '/about.html' },
+      publisher: { '@type': 'Organization', name: 'Auto Everything Flow', logo: { '@type': 'ImageObject', url: SITE + '/logo.png' } },
+      image: SITE + '/og-image.jpg' },
+    breadcrumb([['Home', '/'], ['News', '/news/'], [meta.title, path]]),
+  ];
+  outputs.set(`news/${n.slug}.html`, shell({ page: `news-${n.slug}`, path, title: `${meta.title} | Auto Everything Flow`, description: meta.description, jsonld, body, showGuides }));
+}
+
+if (showNews) {
+  const body = `    <section class="section">
+      <div class="wrap-narrow">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>News</span></nav>
+        <h1>Google Flow news</h1>
+        <p class="lead muted">What's new in Google Flow, Veo and Nano Banana, tested in a real Flow account. Each post says what changed, what we saw when we tried it, and what it means for your projects and credits.</p>
+        <div class="guide-list">
+${[...news].sort(newestFirst).map(n => `          <a class="card guide-item" href="${n.path}"><span class="faint">${niceDate(n.meta.published)}</span><h3>${esc(n.meta.title)}</h3><p>${esc(n.meta.description)}</p></a>`).join('\n')}
+        </div>
+        <p class="fine guide-disclaimer">How we test and write: see our <a href="/editorial-policy.html">editorial policy</a>. For step-by-step help, see the <a href="/guides/">guides</a>.</p>
+      </div>
+    </section>`;
+  const jsonld = [breadcrumb([['Home', '/'], ['News', '/news/']])];
+  outputs.set('news/index.html', shell({ page: 'news', path: '/news/', title: 'Google Flow News: New Models, Features and Credit Changes, Tested | Auto Everything Flow', description: "What's new in Google Flow, Veo and Nano Banana, tested in a real account: new models, features, limits and credit changes.", jsonld, body, showGuides, ogType: 'website' }));
+}
+
 for (const p of pages) {
   const { meta } = p;
   isoDate(meta.updated);
@@ -411,6 +473,8 @@ const urls = [...STATIC_URLS,
   ...pages.map(p => ({ loc: p.path, lastmod: p.meta.updated, changefreq: 'yearly', priority: '0.4' })),
   ...(showGuides ? [{ loc: '/guides/', lastmod: guides.map(g => g.meta.updated).sort().pop(), changefreq: 'weekly', priority: '0.8' }] : []),
   ...guides.map(g => ({ loc: g.path, lastmod: g.meta.updated, changefreq: 'monthly', priority: '0.7' })),
+  ...(showNews ? [{ loc: '/news/', lastmod: news.map(n => n.meta.updated).sort().pop(), changefreq: 'weekly', priority: '0.7' }] : []),
+  ...[...news].sort(newestFirst).map(n => ({ loc: n.path, lastmod: n.meta.updated, changefreq: 'monthly', priority: '0.6' })),
 ];
 outputs.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -435,4 +499,4 @@ for (const [rel, content] of outputs) {
   console.log(`wrote ${rel}`);
 }
 if (CHECK && stale) process.exit(1);
-console.log(`${guides.length} guides, ${pages.length} pages, ${urls.length} sitemap URLs`);
+console.log(`${guides.length} guides, ${news.length} news posts, ${pages.length} pages, ${urls.length} sitemap URLs`);
