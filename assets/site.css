@@ -499,7 +499,8 @@ kbd {
 .guide-body .note { margin: 18px 0; }
 .guide-body .table-scroll { margin: 18px 0; }
 .guide-figure { margin: 22px 0; }
-.guide-figure img { border-radius: var(--radius); border: 1px solid var(--line); width: 100%; height: auto; }
+.guide-body :not(pre) > code { overflow-wrap: anywhere; }
+.guide-figure img { border-radius: var(--radius); border: 1px solid var(--line); max-width: 100%; height: auto; display: block; margin: 0 auto; }
 .guide-figure figcaption { color: var(--faint); font-size: .85rem; margin-top: 8px; }
 .prompt-card { margin: 16px 0; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--surface); padding: 14px 16px; display: grid; gap: 10px; }
 .prompt-card pre { margin: 0; white-space: pre-wrap; word-break: break-word; font-family: ui-monospace, Consolas, monospace; font-size: .9rem; color: var(--text); line-height: 1.6; }

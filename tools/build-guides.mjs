@@ -42,6 +42,30 @@ const slugify = s => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g
 const isoDate = d => { if (!/^\d{4}-\d{2}-\d{2}$/.test(d || '')) throw Error(`bad date: ${d}`); return d; };
 const niceDate = d => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
+// Width and height of a local WebP/PNG/JPEG image, so the page reserves its space before it loads.
+function imageSize(src) {
+  if (!src.startsWith('/')) return null;
+  const file = join(ROOT, src);
+  if (!existsSync(file)) throw Error(`image not found: ${src}`);
+  const b = readFileSync(file);
+  if (b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP') {
+    const kind = b.toString('ascii', 12, 16);
+    if (kind === 'VP8X') return { w: 1 + b.readUIntLE(24, 3), h: 1 + b.readUIntLE(27, 3) };
+    if (kind === 'VP8 ') return { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
+    if (kind === 'VP8L') { const v = b.readUInt32LE(21); return { w: (v & 0x3fff) + 1, h: ((v >> 14) & 0x3fff) + 1 }; }
+  }
+  if (b.readUInt32BE(0) === 0x89504e47) return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+  if (b[0] === 0xff && b[1] === 0xd8) {
+    for (let i = 2; i < b.length - 9;) {
+      if (b[i] !== 0xff) { i++; continue; }
+      const marker = b[i + 1], len = b.readUInt16BE(i + 2);
+      if (marker >= 0xc0 && marker <= 0xc3) return { w: b.readUInt16BE(i + 7), h: b.readUInt16BE(i + 5) };
+      i += 2 + len;
+    }
+  }
+  return null;
+}
+
 function frontMatter(text, file) {
   const m = text.replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (!m) throw Error(`${file}: missing front matter`);
@@ -121,7 +145,11 @@ function markdown(src) {
     if (img) {
       flush();
       const [, alt, src, caption] = img;
-      out.push(`<figure class="guide-figure"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">${caption ? `<figcaption>${inline(caption)}</figcaption>` : ''}</figure>`);
+      // Tall images are shown at most 620 px high, so a portrait photo does not fill the whole screen.
+      const size = imageSize(src);
+      const k = size ? Math.min(1, 620 / size.h) : 1;
+      const dims = size ? ` width="${Math.round(size.w * k)}" height="${Math.round(size.h * k)}"` : '';
+      out.push(`<figure class="guide-figure"><img src="${esc(src)}" alt="${esc(alt)}"${dims} loading="lazy" decoding="async">${caption ? `<figcaption>${inline(caption)}</figcaption>` : ''}</figure>`);
       i++;
       continue;
     }
