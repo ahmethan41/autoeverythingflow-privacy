@@ -4,6 +4,7 @@ description: Google added Nano Banana 3 to Flow on December 8. We tried it again
 published: 2026-12-17
 updated: 2026-12-17
 tested: 2026-12-17
+time: 05:30
 tag: Models
 image: /assets/img/news/nano-banana-3-cover.webp
 image_alt: The same bookstore prompt made by Nano Banana 2 Lite, Nano Banana 2.1 and Nano Banana 3 in Google Flow, side by side
@@ -24,7 +25,7 @@ According to Google's announcement on December 8, Nano Banana 3 brings:
 - Native generation at **1K or 2K**, with upscaling up to 8K.
 - **Layer extraction**: subjects, backgrounds and text can be split into separate, editable layers.
 
-Google says the model is rolling out on the web and in the mobile app wherever Flow is available. The new image editor and the eight new Flow Tools that came with it are web-only, and Google AI Pro and Ultra subscribers get "more advanced capabilities" in them.
+Google says the model is rolling out on the web and in the mobile app wherever Flow is available. The new image editor and the eight new Flow Tools that came with it are web-only, and Google AI Pro and Ultra subscribers get "more advanced capabilities" in them. We tested the editor too: see [our image editor test](/news/google-flow-new-image-editor-tested.html).
 
 ## What we see in Flow
 

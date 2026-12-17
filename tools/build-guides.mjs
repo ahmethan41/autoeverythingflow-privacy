@@ -11,7 +11,8 @@
 //   content/guides/<slug>.md   one guide each   (front matter: title, description, category,
 //                                                published, updated, verified, related)
 //   content/news/<slug>.md     one news post    (front matter: title, description, published,
-//                                                updated, tested, related)
+//                                                updated, tested, tag, image, image_alt,
+//                                                related, and optional time HH:MM)
 //   content/pages/<slug>.md    one page each    (front matter: title, description, updated)
 // A guide or news post with "draft: true" is not built, listed or linked until the line is removed.
 //
@@ -350,13 +351,16 @@ const relatedBlock = (related, label) => related.length
 
 // ---------- news-site pieces: lead story, cards, headline list, ticker ----------
 for (const n of allNews) for (const key of ['image', 'tag']) if (!n.meta[key]) throw Error(`${n.slug}: news needs ${key}`);
+for (const n of allNews) if (n.meta.time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(n.meta.time)) throw Error(`${n.slug}: time must be HH:MM`);
 for (const d of [...allGuides, ...allNews]) if (d.meta.image && !existsSync(join(ROOT, d.meta.image))) throw Error(`${d.slug}: image not found: ${d.meta.image}`);
 // Cover picture from "image:" in the front matter (required for news); otherwise a guide's first picture.
 const thumbOf = d => d.meta.image || ((d.body.match(/^!\[[^\]]*\]\((\S+)/m) || [])[1] || '/og-image.jpg');
 // Link previews (Facebook, WhatsApp, LinkedIn) use a JPEG copy of the cover when there is one.
 const ogOf = src => { if (!src) return undefined; const jpg = src.replace(/\.webp$/, '.jpg'); return existsSync(join(ROOT, jpg)) ? jpg : src; };
 const tagOf = d => d.kind === 'news' ? d.meta.tag : 'Guide';
-const byNewest = (a, b) => b.meta.published.localeCompare(a.meta.published)
+// "time: HH:MM" (optional, news only) orders posts published on the same day.
+const stamp = d => `${d.meta.published}T${d.meta.time || '00:00'}`;
+const byNewest = (a, b) => stamp(b).localeCompare(stamp(a))
   || (a.kind === b.kind ? 0 : a.kind === 'news' ? -1 : 1) || a.slug.localeCompare(b.slug);
 // Everything readable, newest first; news comes before a guide from the same day.
 const feed = [...news, ...guides].sort(byNewest);
