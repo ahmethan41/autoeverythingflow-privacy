@@ -630,6 +630,7 @@ pre.code { background: var(--surface); border: 1px solid var(--line); border-rad
 .news-section-title { margin: 46px 0 18px; font-size: 1.35rem; }
 .news-post .news-kicker { margin-bottom: 14px; }
 .news-cover { margin: 6px 0 28px; }
+.news-cover figcaption { margin-top: 8px; color: var(--faint); font-size: .85rem; }
 .news-cover img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line); border-radius: var(--radius-lg); }
 .news-keep { padding-bottom: clamp(56px, 8vw, 96px); }
 .news-keep h2 { margin-bottom: 18px; font-size: 1.5rem; }

@@ -412,8 +412,8 @@ function homeLatest() {
         <div class="news-home-head">
           <div>
             <p class="eyebrow"><span class="news-live-dot" aria-hidden="true"></span>Flow News and guides</p>
-            <h2 id="latest-title">What's new in Google Flow</h2>
-            <p class="muted">New models, features and credit changes, tested in a real Flow account.</p>
+            <h2 id="latest-title">What's new in AI and Google Flow</h2>
+            <p class="muted">The AI stories people are talking about, and Flow changes tested in a real account.</p>
           </div>
           <div class="news-home-links"><a class="btn btn-sm" href="/news/" data-news="home-all-news">All news</a><a class="btn btn-sm" href="/guides/" data-news="home-all-guides">All guides</a></div>
         </div>
@@ -484,12 +484,14 @@ ${guides.filter(g => g.meta.category === c).sort(byNewest).map(g => newsCard(g, 
 // ---------- news: what changed in Google Flow, tested in a real account ----------
 for (const n of news) {
   const { meta } = n;
-  for (const key of ['published', 'updated', 'tested']) if (!meta[key]) throw Error(`${n.slug}: missing ${key}`);
-  [meta.published, meta.updated, meta.tested].forEach(isoDate);
+  // "tested:" = we tried it in our own Flow account. "checked:" = AI news written from the linked sources.
+  for (const key of ['published', 'updated']) if (!meta[key]) throw Error(`${n.slug}: missing ${key}`);
+  if (!meta.tested === !meta.checked) throw Error(`${n.slug}: needs either tested: or checked:`);
+  [meta.published, meta.updated, meta.tested || meta.checked].forEach(isoDate);
   const { html } = markdown(n.body);
   const path = docPath(n);
   n.path = path;
-  const dates = `Published ${niceDate(meta.published)}${meta.updated !== meta.published ? ` · Updated ${niceDate(meta.updated)}` : ''} · Tested in Google Flow on ${niceDate(meta.tested)}`;
+  const dates = `Published ${niceDate(meta.published)}${meta.updated !== meta.published ? ` · Updated ${niceDate(meta.updated)}` : ''} · ${meta.tested ? `Tested in Google Flow on ${niceDate(meta.tested)}` : `Sources checked on ${niceDate(meta.checked)}`}`;
   const cover = imageSize(meta.image);
   const keep = [...new Set([...relatedDocs(meta.related), ...feed])].filter(d => d !== n).slice(0, 3);
   const body = `    <article class="section guide news-post">
@@ -499,12 +501,12 @@ for (const n of news) {
         <h1>${esc(meta.title)}</h1>
         <p class="lead muted">${esc(meta.description)}</p>
         <p class="guide-meta">By the Auto Everything Flow team · ${dates}</p>
-        <figure class="news-cover"><img src="${esc(meta.image)}" alt="${esc(meta.image_alt || '')}" width="${cover.w}" height="${cover.h}" decoding="async" fetchpriority="high"></figure>
+        <figure class="news-cover"><img src="${esc(meta.image)}" alt="${esc(meta.image_alt || '')}" width="${cover.w}" height="${cover.h}" decoding="async" fetchpriority="high">${meta.checked ? '<figcaption>Illustration made with Gemini. It does not show real people or events.</figcaption>' : ''}</figure>
         <div class="prose guide-body">
 ${html}
         </div>
 ${EXTENSION_BOX}
-        <p class="fine guide-disclaimer">This is independent news coverage. It is not made or endorsed by Google. Features, limits and prices in Google Flow change often; this post describes what we saw in our own Flow account on ${niceDate(meta.tested)}. Spotted something out of date? <a href="/contact.html">Tell us</a>.</p>
+        <p class="fine guide-disclaimer">This is independent news coverage. It is not made or endorsed by ${meta.tested ? `Google. Features, limits and prices in Google Flow change often; this post describes what we saw in our own Flow account on ${niceDate(meta.tested)}.` : `any company named here. It was researched and drafted with AI tools from the sources listed above, and describes what they said on ${niceDate(meta.checked)}. See <a href="/editorial-policy.html">how we write news</a>.`} Spotted something out of date? <a href="/contact.html">Tell us</a>.</p>
       </div>
     </article>
 ${keep.length ? `    <section class="news-keep" aria-labelledby="keep-reading">
@@ -533,8 +535,8 @@ if (showNews) {
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>News</span></nav>
         <header class="news-index-head">
           <p class="eyebrow"><span class="news-live-dot" aria-hidden="true"></span>Flow News</p>
-          <h1>Google Flow news</h1>
-          <p class="lead muted">What's new in Google Flow, Veo and Nano Banana, tested in a real Flow account. Each post says what changed, what we saw when we tried it, and what it means for your projects and credits.</p>
+          <h1>AI and Google Flow news</h1>
+          <p class="lead muted">The AI stories people are talking about, explained in plain words with links to the sources, and what's new in Google Flow, Veo and Nano Banana, tested in a real Flow account.</p>
         </header>
 ${leadStory(top, 'news-index-lead')}
 ${more.length ? `        <h2 class="news-section-title">More news</h2>
@@ -549,7 +551,7 @@ ${[...guides].sort(byNewest).slice(0, 6).map(d => newsCard(d, 'news-index-guides
       </div>
     </section>`;
   const jsonld = [breadcrumb([['Home', '/'], ['News', '/news/']])];
-  outputs.set('news/index.html', shell({ page: 'news', path: '/news/', title: 'Google Flow News: New Models, Features and Credit Changes, Tested | Auto Everything Flow', description: "What's new in Google Flow, Veo and Nano Banana, tested in a real account: new models, features, limits and credit changes.", jsonld, body, showGuides, ogType: 'website', image: ogOf(top.meta.image), ticker: true, largePreview: true }));
+  outputs.set('news/index.html', shell({ page: 'news', path: '/news/', title: 'AI and Google Flow News, Explained and Tested | Auto Everything Flow', description: "The AI stories people are talking about, in plain words with sources, plus what's new in Google Flow, Veo and Nano Banana, tested in a real account.", jsonld, body, showGuides, ogType: 'website', image: ogOf(top.meta.image), ticker: true, largePreview: true }));
 }
 
 for (const p of pages) {

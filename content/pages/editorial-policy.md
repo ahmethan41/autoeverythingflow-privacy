@@ -1,7 +1,7 @@
 ---
 title: Editorial policy
 description: How we write, test, check and update the Google Flow guides and news on autoeverythingflow.com, how we use AI tools, and how to report a mistake.
-updated: 2026-12-17
+updated: 2026-12-20
 ---
 Our guides should help you get better results in Google Flow, whether or not you ever use our extension. This page explains how we make them.
 
@@ -17,11 +17,15 @@ Guides are written by the team behind Auto Everything Flow. We use Google Flow e
 
 ## How we write news
 
-Our news posts cover changes in Google Flow: new models, new features, and changes to limits and credits. Before we publish, we try the change in our own Flow account and say on the page when we tested it and on which plan. We link Google's own announcement or help page as the source. When we could not test something ourselves, for example a feature only available on a plan we don't have, we say so plainly instead of guessing.
+We publish two kinds of news posts, and each page says which kind it is.
+
+**Google Flow news** covers changes in Flow itself: new models, new features, and changes to limits and credits. Before we publish, we try the change in our own Flow account and say on the page when we tested it and on which plan. We link Google's own announcement or help page as the source. When we could not test something ourselves, for example a feature only available on a plan we don't have, we say so plainly instead of guessing. These posts say "Tested in Google Flow on" with a date.
+
+**AI news** covers the wider world of AI: new apps, studies, laws and safety. These posts say "Sources checked on" with a date. They are researched and drafted with AI tools and checked against the sources linked at the end, such as the company's announcement, a court or government page, the study itself or established news reports. We have not tested the products in them unless the post says so. We separate claims from confirmed facts, and say when we could not open or confirm something. The pictures at the top are illustrations made with an AI image tool, not photos of real people or events.
 
 ## How we use AI tools
 
-We use AI writing tools to help research, outline and draft. A person on our team then checks every step, setting, menu name and number against Google Flow before anything is published. We do not publish pages that were generated automatically without that review.
+We use AI tools to help research, outline and draft. For guides and Google Flow news, a person on our team then checks every step, setting, menu name and number against Google Flow before anything is published. We do not publish guides that were generated automatically without that review. AI news posts are checked against their sources as described above.
 
 ## Keeping guides up to date
 
