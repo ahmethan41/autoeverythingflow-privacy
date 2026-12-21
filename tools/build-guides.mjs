@@ -501,7 +501,7 @@ for (const n of news) {
         <h1>${esc(meta.title)}</h1>
         <p class="lead muted">${esc(meta.description)}</p>
         <p class="guide-meta">By the Auto Everything Flow team · ${dates}</p>
-        <figure class="news-cover"><img src="${esc(meta.image)}" alt="${esc(meta.image_alt || '')}" width="${cover.w}" height="${cover.h}" decoding="async" fetchpriority="high">${meta.checked ? '<figcaption>Illustration made with Gemini. It does not show real people or events.</figcaption>' : ''}</figure>
+        <figure class="news-cover"><img src="${esc(meta.image)}" alt="${esc(meta.image_alt || '')}" width="${cover.w}" height="${cover.h}" decoding="async" fetchpriority="high">${meta.checked ? '<figcaption>Illustration made with Gemini. It does not show real people or events.</figcaption>' : meta.cover_note ? `<figcaption>${esc(meta.cover_note)}</figcaption>` : ''}</figure>
         <div class="prose guide-body">
 ${html}
         </div>
