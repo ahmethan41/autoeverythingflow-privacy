@@ -54,16 +54,61 @@ There are three pieces, and you already have two of them:
 
 You add the connection to your AI app once, with one link, and approve it. After that, when you ask for something, the AI sends a job to the extension, and the extension does the clicks in your Flow tab: it switches between Image and Video mode, sets the model and aspect ratio, sends the prompts one by one and reports back. The side panel can stay closed while it works.
 
-## What your AI can do in Flow
+## Almost everything you click in Flow, from one chat
 
-- **Make images and videos** from a list of prompts, up to 100 per job, with the model, aspect ratio, number of outputs, resolution and length you ask for.
-- **Read Flow's settings live,** including the credit cost Flow shows, so it knows what is on offer today.
-- **Check results** and retry the prompts that failed, with a changed prompt.
-- **Turn images into videos:** scan the project's gallery, then animate one image, combine several, or use a start and an end frame.
-- **Download everything** from a project at once.
-- **Open a project by name** or create a new one, and refresh Flow when it needs it.
+Think of the work you do in Flow by hand. Nearly all of it can now be one sentence to your AI:
 
-What it can't do: it can't see your images and videos, your password or payment details, or any page outside Flow. It gets back counts, prompts and status, not the pictures. So if you want an opinion on a result, look at it yourself.
+| What you want | By hand in Flow | With your AI and the extension |
+|---|---|---|
+| A set of images | Paste each prompt, set the model and ratio, wait, repeat | "Make 20 product shots of this mug, 1:1" |
+| Videos | The same, in Video mode, with length and resolution | "Turn these 10 scenes into 8-second videos, 720p" |
+| The same character in every scene | Add the character before every single prompt | "Use my character Mia in all 15 scenes" |
+| Images into videos | Find each image, attach it, write the motion | "Animate images 3, 5 and 8 with a slow camera push" |
+| A video from a start and an end frame | Pick both frames by hand | "Make a video from image 2 to image 6" |
+| Retry what failed | Find the failed tiles, edit, resend | "Retry the ones that failed with simpler prompts" |
+| Get everything on your computer | Download each result one by one | "Download the whole project into a folder called Bakery" |
+| Find or start a project | Search the home page | "Open my project Bakery ad" or "Create a project called Spring sale" |
+
+Your AI also reads Flow's settings live, including the models on offer and the credit cost Flow shows, so it doesn't ask for a model that no longer exists.
+
+## Your character, in every image
+
+This is the part people ask us about most. Make your character **once in Flow**: open **Characters**, upload a photo or describe the person, and give it a name, say **Mia**. From then on you can tell your AI:
+
+```prompt
+Use my character Mia in 12 scenes of her first day in Paris: the airport, a café, the Eiffel Tower at night, and so on. 16:9, Nano Banana 3.
+```
+
+The AI writes the 12 prompts, and before each one the extension attaches Mia, just as you would with **@** in Flow. The same face and outfit carry into every image, and into the videos you make from them. Your AI can also list the characters saved in the extension, so you don't have to remember the exact name.
+
+Two honest limits: the AI **can't upload a new photo into Flow for you**, so the first step, making the character, is yours. And automatic character selection is part of **Pro**. Our [character guide](/guides/keep-the-same-character-in-google-flow.html) shows how to make a good one in Flow.
+
+## Why 100 prompts per job?
+
+One job can hold **up to 100 prompts**. That number is **our limit, not Google's**, and it is there on purpose:
+
+- **It protects your credits.** AI apps sometimes misunderstand. If "make 100 images" turned into 1,000, a video job could burn through your Flow credits before you noticed. Capping each job keeps a mistake small.
+- **It protects your account.** Flow is built for people, not for thousands of requests in a row. Jobs go out one at a time, with a few requests per minute, so your account behaves like a busy person, not like a bot.
+- **Big jobs ask first.** A job with more than 50 prompts asks you once in the extension's panel before it starts.
+- **It is easy to stop.** You can watch every job in the panel and stop it at any time. Smaller jobs mean less to undo.
+
+Need more than 100? Just ask. For 300 images, your AI splits the list into three jobs and sends them one after another. On Pro there is no limit on how many jobs you run; only Flow's own credits and daily limits apply.
+
+## What it can't do
+
+- It **can't see** your images and videos, your password, your payment details or any page outside Flow. It gets back counts, prompts and status, not the pictures, so judge the results with your own eyes.
+- It **can't upload** new pictures or use Flow's image editor for you.
+- It runs **one job at a time**, and Chrome has to stay open.
+
+## Why not just use Flow's own agent?
+
+Flow has its own agent now, and its new 60-second version is great at planning one story ([here is how it works](/news/google-flow-agent-turn-off-60-second-videos.html)). The AI connection is for a different kind of work:
+
+- **You keep control.** You choose the exact model, aspect ratio and number of results, and the AI follows them for every prompt.
+- **Volume.** Up to 100 prompts per job, with your character in every one.
+- **Downloads.** The whole project lands in a folder on your computer.
+- **Your own AI.** Use Claude, ChatGPT or Gemini, the app where your notes, scripts and ideas already are.
+- **Any Flow plan.** Flow's new 60-second agent is in early access for Google AI Ultra only. The AI connection works with whatever Flow plan you have.
 
 ## Which AI apps can connect
 
@@ -82,7 +127,7 @@ Each AI company decides which of its plans may add a custom connection like this
 
 ## Good to know
 
-- One job runs at a time, and Chrome has to stay open with the computer awake.
+- Keep the computer awake while a job runs; the side panel can stay closed.
 - If Flow updates and the page needs a reload, your AI can ask for a refresh.
 - Google changes Flow often. When it does, we update the extension; that is what [version 9.4](/whats-new.html) was about.
 - We are not the only way to connect an AI to Flow; there are open-source servers and other extensions too. Ours is made for people who want no install beyond the extension and no code: one link, approve, done.
