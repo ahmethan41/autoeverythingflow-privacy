@@ -34,7 +34,7 @@ const CHECK = process.argv.includes('--check');
 const STATIC_URLS = [
   { loc: '/', lastmod: '2026-12-14', changefreq: 'weekly', priority: '1.0' },
   { loc: '/ai-connection.html', lastmod: '2026-12-04', changefreq: 'monthly', priority: '0.9' },
-  { loc: '/whats-new.html', lastmod: '2026-12-04', changefreq: 'monthly', priority: '0.6' },
+  { loc: '/whats-new.html', lastmod: '2026-12-21', changefreq: 'monthly', priority: '0.6' },
   { loc: '/help.html', lastmod: '2026-12-04', changefreq: 'monthly', priority: '0.7' },
   { loc: '/privacy-policy.html', lastmod: '2026-12-05', changefreq: 'yearly', priority: '0.5' },
   { loc: '/terms-of-service.html', lastmod: '2026-12-04', changefreq: 'yearly', priority: '0.5' },
