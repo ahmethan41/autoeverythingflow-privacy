@@ -69,7 +69,7 @@ Scan the images in this project, turn images 1 to 4 into 4-second videos, 9:16, 
 
 ### What the AI can and cannot see
 
-The AI app can send jobs (prompts, settings, a folder name) and read their status and a short summary, such as how many finished or your project names. It cannot see your password, payment details, the images and videos themselves, or any page outside Google Flow. You can switch the connection off at any time. What you type to your AI app is also handled by its provider under its own privacy policy.
+The AI app can send jobs (prompts, settings, a folder name) and read their status and a short summary, such as how many finished or your project names. It cannot see your password, payment details or any page outside Google Flow. It sees your images and videos only as small previews, and only if you turn on "Let my AI see the results" in the extension (version 9.5 or later; it is off by default). You can switch the connection off at any time. What you type to your AI app is also handled by its provider under its own privacy policy.
 
 ## Which option should you choose?
 

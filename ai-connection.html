@@ -244,7 +244,8 @@
         <h2>What the AI can and can't see</h2>
         <ul>
           <li>It can send jobs (prompts, settings, a download folder name) and read their status and a short result summary, such as counts, prompts found in a scan or your Flow project names.</li>
-          <li>It can't see your password, payment details, the images and videos themselves, or any page outside Google Flow.</li>
+          <li>It can't see your password, payment details or any page outside Google Flow.</li>
+          <li>It sees your images and videos only if you allow it: from extension 9.5 there is a switch, “Let my AI see the results”, which is off until you turn it on. Then a small preview goes to your AI app when it asks for one, and our server deletes it as it is delivered (within 10 minutes at the latest).</li>
           <li>Jobs are deleted after 7 days. You can switch the connection off or remove an app at any time in the extension.</li>
           <li>What you write to your AI app is also handled by its provider (Anthropic, OpenAI or Google) under its own privacy policy.</li>
         </ul>
@@ -266,6 +267,7 @@
           <div><code>images_to_video</code><span>Animate images, alone or combined.</span></div>
           <div><code>frames_to_video</code><span>Videos from start and end frames.</span></div>
           <div><code>get_results</code><span>What finished, failed or is still rendering.</span></div>
+          <div><code>view_results</code><span>A small preview of the results, only if you allow it (9.5).</span></div>
           <div><code>download_results</code><span>Download images or videos into a folder.</span></div>
           <div><code>list_projects</code><span>Your Flow projects.</span></div>
           <div><code>open_project</code><span>Open a project by name or id.</span></div>
