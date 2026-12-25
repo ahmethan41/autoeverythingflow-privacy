@@ -108,10 +108,10 @@ kbd {
 .brand img { width: 30px; height: 30px; border-radius: 8px; }
 .brand:hover { color: #fff; }
 .nav { margin-inline-start: auto; display: flex; align-items: center; gap: 6px; }
-.nav a:not(.btn) { color: var(--muted); text-decoration: none; font-size: .94rem; font-weight: 500; padding: 8px 10px; border-radius: 8px; }
+.nav a:not(.btn) { color: var(--muted); text-decoration: none; font-size: .94rem; font-weight: 500; padding: 8px 10px; border-radius: 8px; white-space: nowrap; }
 .nav a:not(.btn):hover { color: #fff; background: rgba(255, 255, 255, .05); }
 .nav-toggle { display: none; }
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   .nav-toggle {
     display: inline-flex; margin-inline-start: auto; align-items: center; justify-content: center;
     width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--line-2);
@@ -634,3 +634,12 @@ pre.code { background: var(--surface); border: 1px solid var(--line); border-rad
 .news-cover img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line); border-radius: var(--radius-lg); }
 .news-keep { padding-bottom: clamp(56px, 8vw, 96px); }
 .news-keep h2 { margin-bottom: 18px; font-size: 1.5rem; }
+
+/* "Ask us anything": the box starts the question, /ask.html sends it. */
+.ask-box p { margin: 0 0 14px; }
+.ask-box textarea { display: block; width: 100%; min-height: 92px; padding: 12px 14px; resize: vertical; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line-2); border-radius: 12px; }
+.ask-box textarea::placeholder { color: var(--faint); }
+.ask-box textarea:focus { border-color: var(--brand-2); outline: 2px solid rgba(167, 139, 250, .35); }
+.ask-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 12px; }
+.ask-row .fine { flex: 1 1 260px; }
+#question-list summary span, #question-list .answer p { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }

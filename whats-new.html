@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>What's new in 9.4 — Auto Everything Flow</title>
-  <meta name="description" content="Auto Everything Flow 9.4: ready for the new Google Flow screen, gallery scan in every Flow language, clearer credit messages, plus the 9.1 AI connection for Claude, ChatGPT and Gemini.">
+  <title>What's new: updates and answers — Auto Everything Flow</title>
+  <meta name="description" content="What is new in Auto Everything Flow for Google Flow: the newest version 9.7, every earlier update, and answers to questions from users.">
   <meta name="theme-color" content="#0a0a10">
   <link rel="canonical" href="https://www.autoeverythingflow.com/whats-new.html">
   <link rel="icon" type="image/png" href="/favicon.png">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.autoeverythingflow.com/whats-new.html">
-  <meta property="og:title" content="What's new in Auto Everything Flow 9.4">
-  <meta property="og:description" content="Ready for the new Google Flow screen, gallery scan in every Flow language, and your AI connected to Google Flow.">
+  <meta property="og:title" content="What's new in Auto Everything Flow">
+  <meta property="og:description" content="The newest version, every earlier update, and answers to your questions.">
   <meta property="og:image" content="https://www.autoeverythingflow.com/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -19,10 +19,13 @@
   <style>
     .news-hero { padding-block: clamp(40px, 7vw, 80px) 20px; }
     .news-hero .lead { max-width: 620px; margin: 0 auto; color: var(--muted); font-size: 1.1rem; }
-    .news { display: grid; gap: 14px; }
-    .news .cap { padding: 20px; }
-    .news .cap h3 { font-size: 1.08rem; }
-    .news .cap p { font-size: .95rem; }
+    .latest h2 { margin: 14px 0 6px; }
+    .latest h3 { margin: 20px 0 8px; font-size: 1rem; color: var(--brand-3); }
+    .ticks, .versions ul { margin: 0; padding-inline-start: 20px; display: grid; gap: 9px; color: var(--muted); }
+    .versions ul.answer { padding: 0 20px 18px 38px; }
+    .ticks strong, .versions strong { color: var(--text); }
+    .latest .fine { margin: 20px 0 0; }
+    .ver { display: inline-block; margin-inline-end: 8px; padding: 2px 9px; border-radius: 7px; background: rgba(167, 139, 250, .18); color: var(--brand-3); font-size: .82rem; }
   </style>
   <script defer src="/_vercel/insights/script.js"></script>
   <!-- Google Analytics 4: only on content pages, never on checkout, sign-in, welcome or goodbye pages. Consent Mode v2: EEA/UK/CH start denied until the consent message answers. -->
@@ -51,6 +54,7 @@
         <a href="/guides/">Guides</a>
         <a href="/news/">News</a>
         <a href="/ai-connection.html">AI connection</a>
+        <a href="/whats-new.html">What's new</a>
         <a href="/#features">Features</a>
         <a href="/#pricing">Pricing</a>
         <a href="/help.html">Help</a>
@@ -62,37 +66,97 @@
   <main id="main">
     <section class="news-hero glow center">
       <div class="wrap-narrow">
-        <p class="pill">Version 9.4</p>
-        <h1 style="font-size:clamp(2rem,4.4vw,3rem);margin-top:16px">Ready for the new Google Flow</h1>
-        <p class="lead">Google redesigned Flow in December. Versions 9.2 to 9.4 keep the panel and your AI connection working on the new screen, in every Flow language.</p>
+        <h1 style="font-size:clamp(2rem,4.4vw,3rem)">What's new</h1>
+        <p class="lead">Every update in short, and answers to your questions.</p>
       </div>
     </section>
 
-    <section class="section" style="padding-top:28px">
-      <div class="wrap-narrow news">
-        <div class="cap reveal"><span class="ico" aria-hidden="true">🧭</span><div><h3>Works with Flow's new screen</h3><p>The extension finds "New project" on Flow's new home page, picks aspect ratios from the new list, and waits while Flow's own agent finishes an answer. If your account uses Flow's new agent experience, it tells you where to turn it off.</p></div></div>
-        <div class="cap reveal"><span class="ico" aria-hidden="true">🖼️</span><div><h3>Gallery scan in every Flow language</h3><p>Scanning your gallery for image-to-video now works whatever language Flow is in, and also when Flow is in a background tab.</p></div></div>
-        <div class="cap reveal"><span class="ico" aria-hidden="true">💬</span><div><h3>Clear messages instead of silent stops</h3><p>When Flow runs out of credits or is busy, the panel and your AI say so in your language, and tell you what to do next.</p></div></div>
-        <div class="cap reveal"><span class="ico" aria-hidden="true">🎁</span><div><h3>Free AI jobs come back if nothing was made</h3><p>If a free AI job ends without sending or downloading anything, you get that free job back.</p></div></div>
-        <div class="cap reveal"><span class="ico" aria-hidden="true">🌍</span><div><h3>The panel opens in your language</h3><p>If you never picked a language, the panel now follows your Chrome language (30 languages). Your own choice always wins.</p></div></div>
-        <div class="cap reveal"><span class="ico" aria-hidden="true">🛡️</span><div><h3>Steadier connection</h3><p>When our server is busy, the AI connection checks in less often and comes back by itself once things are normal.</p></div></div>
-      </div>
-    </section>
-
-    <section class="section" style="padding-top:0">
+    <section class="section" style="padding-top:28px" aria-labelledby="latest">
       <div class="wrap-narrow">
-        <p class="pill">Version 9.1</p>
-        <h2 style="margin-top:12px">Your AI can run Google Flow</h2>
+        <div class="card latest">
+          <p class="pill">Newest version · 9.7 · December 2026</p>
+          <h2 id="latest">Your AI fixes missing pictures itself</h2>
+          <h3>New</h3>
+          <ul class="ticks">
+            <li><strong>Your AI finds its way back.</strong> When pictures in your Flow project have moved or changed, your AI is told to scan the gallery again and can carry on by itself.</li>
+            <li><strong>A clearer way to connect.</strong> No account yet? The connection page now shows every step instead of a plain refusal.</li>
+            <li><strong>A tidier side panel.</strong> One topic to a whole set of clips is now something you simply ask your AI for, so the separate "Finished video" section is gone.</li>
+          </ul>
+          <h3>Fixed</h3>
+          <ul class="ticks">
+            <li><strong>Image to video stopped with "image not found".</strong> This could happen when the gallery had been scanned with an older version. A new scan now solves it.</li>
+            <li><strong>Whole jobs could be sent twice.</strong> If some videos of a job could not be sent, your AI now learns exactly which ones, so finished clips do not have to be paid for twice.</li>
+          </ul>
+          <p class="fine">Rolling out now. The Chrome Web Store checks every new version first, then Chrome updates the extension by itself. You see your version at the bottom of the side panel.</p>
+        </div>
       </div>
-      <div class="wrap-narrow news" style="margin-top:16px">
-        <div class="cap reveal"><span class="ico" aria-hidden="true">🤖</span><div><h3>AI connection</h3><p>Connect Claude (recommended), ChatGPT or Gemini with one link, no code. Your AI can generate images and videos, pick Flow's model, aspect ratio and length, check results, retry failures, download everything and open or create projects. <a href="/ai-connection.html">Set it up</a></p></div></div>
-        <div class="cap reveal"><span class="ico" aria-hidden="true">🎁</span><div><h3>3 free AI jobs</h3><p>Sign in with Google and try the AI connection for free. No card needed. AI jobs count toward the free daily limits.</p></div></div>
-        <div class="cap reveal"><span class="ico" aria-hidden="true">🌙</span><div><h3>Works with the panel closed</h3><p>Jobs from your AI run while the side panel is closed and Chrome is behind other apps. Waits between prompts no longer stretch when Chrome is in the background.</p></div></div>
-        <div class="cap reveal"><span class="ico" aria-hidden="true">📥</span><div><h3>Faster, steadier downloads</h3><p>Downloads read Flow's own list of your project's media, so they work in the background and need less scrolling.</p></div></div>
-        <div class="cap reveal"><span class="ico" aria-hidden="true">🎞️</span><div><h3>Frames and ingredients</h3><p>Make videos from a start and an end frame, or combine several images in one video.</p></div></div>
-        <div class="cap reveal"><span class="ico" aria-hidden="true">🔌</span><div><h3>Stays connected</h3><p>Signing out of the extension no longer disconnects your AI app. After an update, the extension reconnects to open Flow tabs by itself.</p></div></div>
-        <div class="cap reveal"><span class="ico" aria-hidden="true">💜</span><div><h3>Pro is now $5.99 a month</h3><p>Same Pro, lower price, now with the AI connection included. Existing subscribers are moving to the new price too. <a href="/subscribe.html">See Pro</a></p></div></div>
+    </section>
+
+    <section class="section section-alt" id="questions" aria-labelledby="questions-title">
+      <div class="wrap-narrow">
+        <div class="card">
+          <form class="ask-box" data-ask="whats-new" action="/ask.html">
+            <h2 id="questions-title" style="font-size:1.4rem;margin-bottom:6px"><label for="ask-text">Need a hand? Ask us anything.</label></h2>
+            <p class="muted">A real person answers. Questions and answers then appear below, so they help others too.</p>
+            <textarea id="ask-text" rows="3" maxlength="1000" placeholder="Type your question here..."></textarea>
+            <div class="ask-row">
+              <button class="btn btn-primary" type="submit">Send question</button>
+              <span class="fine">Next step: sign in with Google, so that robots stay out. We never show your name or email.</span>
+            </div>
+          </form>
+        </div>
+        <h2 style="font-size:1.4rem;margin:34px 0 14px">Questions and answers</h2>
+        <p class="muted" id="question-note">Loading the answers...</p>
+        <div class="faq" id="question-list"></div>
+        <noscript><p class="muted">Please turn on JavaScript to read the answers, or see our <a href="/help.html">help page</a>.</p></noscript>
       </div>
+    </section>
+
+    <section class="section" aria-labelledby="earlier">
+      <div class="wrap-narrow">
+        <h2 id="earlier" style="font-size:1.4rem;margin-bottom:14px">Earlier versions</h2>
+      </div>
+      <div class="wrap-narrow"><div class="faq versions">
+        <details>
+          <summary><span><b class="ver">9.6</b> AI jobs start within seconds</span></summary>
+          <ul class="answer">
+            <li><strong>AI jobs start within seconds.</strong> Our server wakes the extension when your AI has a job, even with the side panel closed.</li>
+            <li><strong>The panel keeps working when our server does not.</strong> If our server is slow or silent, the side panel carries on with your prompts and downloads.</li>
+          </ul>
+        </details>
+        <details>
+          <summary><span><b class="ver">9.5</b> Character photo and real background work</span></summary>
+          <ul class="answer">
+            <li><strong>Character photo.</strong> Add a photo once in the side panel and give it a name. The extension puts it into your Flow project and adds it to your prompts.</li>
+            <li><strong>Real background work.</strong> Watch a film or use another tab: Flow no longer jumps to the front.</li>
+            <li><strong>Let your AI see the results.</strong> If you switch it on, your AI can look at small previews and make weak pictures again. It is off until you turn it on.</li>
+            <li><strong>The gallery scanner works in every language of Google Flow.</strong> Before, it could miss pictures in some languages.</li>
+          </ul>
+        </details>
+        <details>
+          <summary><span><b class="ver">9.2 – 9.4</b> Ready for the new Google Flow</span></summary>
+          <ul class="answer">
+            <li><strong>Works with Flow's new screen</strong> The extension finds "New project" on Flow's new home page, picks aspect ratios from the new list, and waits while Flow's own agent finishes an answer. If your account uses Flow's new agent experience, it tells you where to turn it off.</li>
+            <li><strong>Gallery scan in every Flow language</strong> Scanning your gallery for image-to-video now works whatever language Flow is in, and also when Flow is in a background tab.</li>
+            <li><strong>Clear messages instead of silent stops</strong> When Flow runs out of credits or is busy, the panel and your AI say so in your language, and tell you what to do next.</li>
+            <li><strong>Free AI jobs come back if nothing was made</strong> If a free AI job ends without sending or downloading anything, you get that free job back.</li>
+            <li><strong>The panel opens in your language</strong> If you never picked a language, the panel now follows your Chrome language (30 languages). Your own choice always wins.</li>
+            <li><strong>Steadier connection</strong> When our server is busy, the AI connection checks in less often and comes back by itself once things are normal.</li>
+          </ul>
+        </details>
+        <details>
+          <summary><span><b class="ver">9.1</b> Your AI can run Google Flow</span></summary>
+          <ul class="answer">
+            <li><strong>AI connection</strong> Connect Claude (recommended), ChatGPT or Gemini with one link, no code. Your AI can generate images and videos, pick Flow's model, aspect ratio and length, check results, retry failures, download everything and open or create projects. <a href="/ai-connection.html">Set it up</a></li>
+            <li><strong>3 free AI jobs</strong> Sign in with Google and try the AI connection for free. No card needed. AI jobs count toward the free daily limits.</li>
+            <li><strong>Works with the panel closed</strong> Jobs from your AI run while the side panel is closed and Chrome is behind other apps. Waits between prompts no longer stretch when Chrome is in the background.</li>
+            <li><strong>Faster, steadier downloads</strong> Downloads read Flow's own list of your project's media, so they work in the background and need less scrolling.</li>
+            <li><strong>Frames and ingredients</strong> Make videos from a start and an end frame, or combine several images in one video.</li>
+            <li><strong>Stays connected</strong> Signing out of the extension no longer disconnects your AI app. After an update, the extension reconnects to open Flow tabs by itself.</li>
+            <li><strong>Pro is now $5.99 a month</strong> Same Pro, lower price, now with the AI connection included. Existing subscribers are moving to the new price too. <a href="/subscribe.html">See Pro</a></li>
+          </ul>
+        </details>
+      </div></div>
     </section>
 
     <section class="section" style="padding-top:0">
@@ -112,7 +176,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <div class="row" style="justify-content:space-between">
-        <a class="brand" href="/"><img src="/logo.png" alt="" width="30" height="30">Auto Everything Flow <span class="faint" style="font-weight:500">v9.4</span></a>
+        <a class="brand" href="/"><img src="/logo.png" alt="" width="30" height="30">Auto Everything Flow <span class="faint" style="font-weight:500">v9.7</span></a>
         <nav class="foot-links" aria-label="Footer">
           <a href="/guides/">Guides</a>
           <a href="/news/">News</a>
@@ -131,5 +195,6 @@
   </footer>
 
   <script src="/assets/site.js" defer></script>
+  <script type="module" src="/questions.mjs"></script>
 </body>
 </html>

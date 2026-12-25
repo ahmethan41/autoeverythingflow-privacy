@@ -1,7 +1,8 @@
 // Auto Everything Flow — shared site script (9.1 redesign).
 // Small on purpose: mobile menu, gentle reveal on scroll, store-link source tags,
 // click counts for store and Pro links (through the page's own Google Analytics, if loaded).
-// No cookies, no storage, no network requests of its own.
+// No cookies and no network requests of its own. The only thing it keeps is a question the visitor
+// typed, in this tab, until /ask.html has it.
 (function () {
   'use strict';
   var doc = document.documentElement;
@@ -118,6 +119,18 @@
       } else {
         done(url);
       }
+    });
+  });
+
+  // "Ask us anything": the text goes along to /ask.html in this tab's storage, never in the address.
+  document.querySelectorAll('form[data-ask]').forEach(function (form) {
+    var text = form.querySelector('textarea');
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!text.value.trim()) { text.focus(); return; }
+      try { sessionStorage.setItem('ask-draft', text.value); } catch (_) { /* /ask.html has its own box */ }
+      track('ask_click', form.getAttribute('data-ask'));
+      window.location.href = '/ask.html';
     });
   });
 

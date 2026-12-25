@@ -30,7 +30,7 @@
     "name": "Auto Everything Flow",
     "applicationCategory": "BrowserApplication",
     "operatingSystem": "Chrome",
-    "softwareVersion": "9.4",
+    "softwareVersion": "9.7",
     "url": "https://www.autoeverythingflow.com/",
     "downloadUrl": "https://chromewebstore.google.com/detail/auto-everything-flow-auto/pklocmmjbncflpkopogbfoimombnkbae",
     "description": "Chrome extension for Google Flow: let your AI app run image, video and download jobs, or paste prompts in batches yourself.",
@@ -90,6 +90,7 @@
         <a href="/guides/">Guides</a>
         <a href="/news/">News</a>
         <a href="/ai-connection.html">AI connection</a>
+        <a href="/whats-new.html">What's new</a>
         <a href="#features">Features</a>
         <a href="#pricing">Pricing</a>
         <a href="/help.html">Help</a>
@@ -114,7 +115,7 @@
     <section class="hero-home glow">
       <div class="wrap hero-grid">
         <div>
-          <a class="badge-new" href="/whats-new.html"><b>NEW</b>Version 9.4: ready for the new Google Flow</a>
+          <a class="badge-new" href="/whats-new.html"><b>NEW</b>Version 9.7: your AI fixes missing pictures itself</a>
           <p class="eyebrow" style="margin:14px 0 6px">The Google Flow extension for Chrome</p>
           <h1>Just tell your AI. <span class="accent">It runs Google Flow for you.</span></h1>
           <p class="lead">Write one sentence to your AI — Claude, ChatGPT or Gemini. Auto Everything Flow makes the images in your Google Flow project, turns them into videos and downloads everything — while you do something else.</p>
@@ -502,12 +503,16 @@
     <!-- Help offer -->
     <section class="section" style="padding-bottom:0">
       <div class="wrap-narrow">
-        <div class="card split reveal" style="grid-template-columns:1fr auto">
-          <div>
-            <h2 style="font-size:1.4rem;margin-bottom:6px">Need a hand? Ask us anything.</h2>
-            <p class="muted" style="margin:0">Connecting your AI, setting up a workflow, a job that didn't go as planned: write to us and a real person answers.</p>
-          </div>
-          <a class="btn btn-primary" href="mailto:autoeverythingflow@gmail.com?subject=Question%20about%20Auto%20Everything%20Flow">Ask us</a>
+        <div class="card reveal">
+          <form class="ask-box" data-ask="home" action="/ask.html">
+            <h2 style="font-size:1.4rem;margin-bottom:6px"><label for="ask-text">Need a hand? Ask us anything.</label></h2>
+            <p class="muted">Connecting your AI, setting up a workflow, a job that didn't go as planned: a real person answers. <a href="/whats-new.html#questions">See the answers so far</a></p>
+            <textarea id="ask-text" rows="3" maxlength="1000" placeholder="Type your question here..."></textarea>
+            <div class="ask-row">
+              <button class="btn btn-primary" type="submit">Send question</button>
+              <span class="fine">Next step: sign in with Google, so that robots stay out. We never show your name or email.</span>
+            </div>
+          </form>
         </div>
       </div>
     </section>
@@ -531,7 +536,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <div class="row" style="justify-content:space-between">
-        <a class="brand" href="/"><img src="/logo.png" alt="" width="30" height="30">Auto Everything Flow <span class="faint" style="font-weight:500">v9.4</span></a>
+        <a class="brand" href="/"><img src="/logo.png" alt="" width="30" height="30">Auto Everything Flow <span class="faint" style="font-weight:500">v9.7</span></a>
         <nav class="foot-links" aria-label="Footer">
           <a href="/guides/">Guides</a>
           <a href="/news/">News</a>

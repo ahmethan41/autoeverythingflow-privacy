@@ -57,6 +57,7 @@
       </button>
       <nav class="nav" id="site-nav" aria-label="Main">
         <a href="/ai-connection.html" aria-current="page">AI connection</a>
+        <a href="/whats-new.html">What's new</a>
         <a href="/guides/">Guides</a>
         <a href="/news/">News</a>
         <a href="/#features">Features</a>
@@ -70,7 +71,7 @@
   <main id="main">
     <section class="guide-hero glow center">
       <div class="wrap-narrow">
-        <p class="eyebrow">AI connection · Version 9.4</p>
+        <p class="eyebrow">AI connection · Version 9.7</p>
         <h1 style="font-size:clamp(2rem,4.4vw,3rem)">Connect your AI to Google Flow — no code</h1>
         <p class="lead">Claude, ChatGPT or Gemini: paste one link, approve with an email code, and from then on just tell your AI what to make. The extension does the clicking in your own Chrome.</p>
         <nav class="toc" aria-label="On this page">
@@ -232,9 +233,15 @@
         </div>
         <p class="fine" style="margin-top:12px">These rules belong to Anthropic, OpenAI and Google and can change; when they open up more plans, Auto Everything Flow works there too without any change.</p>
         <div class="card" style="margin-top:22px">
-          <h3 style="margin-bottom:6px">Need a hand? Ask us anything.</h3>
-          <p class="muted" style="margin-bottom:14px">Not sure your plan allows it, or stuck on a step? Write to us and a real person helps you connect.</p>
-          <a class="btn btn-primary" href="mailto:autoeverythingflow@gmail.com?subject=Connecting%20my%20AI">Ask us</a>
+          <form class="ask-box" data-ask="ai-connection" action="/ask.html">
+            <h3 style="margin-bottom:6px"><label for="ask-text">Need a hand? Ask us anything.</label></h3>
+            <p class="muted">Not sure your plan allows it, or stuck on a step? A real person helps you connect. <a href="/whats-new.html#questions">See the answers so far</a></p>
+            <textarea id="ask-text" rows="3" maxlength="1000" placeholder="Type your question here..."></textarea>
+            <div class="ask-row">
+              <button class="btn btn-primary" type="submit">Send question</button>
+              <span class="fine">Next step: sign in with Google, so that robots stay out. We never show your name or email.</span>
+            </div>
+          </form>
         </div>
       </div>
     </section>
@@ -285,7 +292,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <div class="row" style="justify-content:space-between">
-        <a class="brand" href="/"><img src="/logo.png" alt="" width="30" height="30">Auto Everything Flow <span class="faint" style="font-weight:500">v9.4</span></a>
+        <a class="brand" href="/"><img src="/logo.png" alt="" width="30" height="30">Auto Everything Flow <span class="faint" style="font-weight:500">v9.7</span></a>
         <nav class="foot-links" aria-label="Footer">
           <a href="/guides/">Guides</a>
           <a href="/news/">News</a>
