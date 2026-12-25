@@ -128,9 +128,27 @@
   </url>
   <url>
     <loc>https://www.autoeverythingflow.com/news/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.autoeverythingflow.com/news/claude-makes-a-picture-book-google-flow.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.autoeverythingflow.com/news/claude-instead-of-google-flow-agent-7-reasons.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.autoeverythingflow.com/news/15-things-to-tell-claude-in-google-flow.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.autoeverythingflow.com/news/claude-runs-google-flow-ai-connection-test.html</loc>
