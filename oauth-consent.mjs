@@ -65,7 +65,7 @@ function isPublicSupabaseKey(key) {
 export async function startConsent(env = globalThis) {
   const doc = env.document;
   const $ = id => doc.getElementById(id);
-  const forms = { email: $('email-form'), code: $('code-form'), consent: $('consent-form') };
+  const forms = { email: $('email-form'), setup: $('setup-form'), code: $('code-form'), consent: $('consent-form') };
   const status = $('consent-status');
   const title = $('consent-title');
   const emailInput = $('email');
@@ -76,7 +76,13 @@ export async function startConsent(env = globalThis) {
   const approveButton = $('approve');
   const denyButton = $('deny');
   const unsupported = $('unsupported');
-  let config, email = '', accessToken = '', details = null, busy = false, stage = 'email', nextEmailAt = 0;
+  const newEmail = $('new-email');
+  const firstTitle = 'Connect your AI app';
+  const nextSteps = $('next-steps');
+  let config, email = '', accessToken = '', details = null, busy = false, stage = 'email';
+  let sentTo = '', nextEmailAt = 0;
+  const newAccounts = new Set(); // emails without an account that the user chose to continue with
+
 
   const show = message => { status.textContent = message; };
   function render() {
@@ -130,27 +136,58 @@ export async function startConsent(env = globalThis) {
     env.window.location.assign(url);
   }
 
-  forms.email.addEventListener('submit', event => {
-    event.preventDefault();
-    if (stage !== 'email') return;
-    if (Date.now() < nextEmailAt) { show('Please wait a minute before requesting another code.'); return; }
-    email = String(emailInput.value || '').trim();
-    if (!/^[^\s@]{1,64}@[^\s@]{1,255}$/.test(email)) { show('Enter the email address you use in the extension.'); return; }
+  const key = () => email.toLowerCase();
+
+  // The AI connection belongs to the account signed in to the extension, so an unknown email is first
+  // asked about (setup step) and only gets an account when the user goes on with it.
+  function sendCode() {
+    if (sentTo === key() && Date.now() < nextEmailAt) { show('Please wait a minute before requesting another code.'); return; }
     void run(async () => {
       show('Sending a sign-in code...');
-      nextEmailAt = Date.now() + 60000;
-      // Only existing accounts: the AI connection belongs to the account signed in to the extension.
-      const { response } = await call('POST', '/auth/v1/otp', { email, create_user: false });
-      if (!response.ok) {
+      const { response, data } = await call('POST', '/auth/v1/otp', { email, create_user: newAccounts.has(key()) });
+      if (response.ok) {
+        sentTo = key(); nextEmailAt = Date.now() + 60000;
+        codeInput.value = '';
+        setStage('code');
+        show(`We sent a code to ${email}. Enter it here. Check your spam folder too.`);
+      } else if (data?.error_code === 'otp_disabled' && !newAccounts.has(key())) {
+        newEmail.textContent = email;
+        setStage('setup');
+        title.textContent = 'You need our free extension too';
+        show('No code was sent yet.');
+      } else {
         show(response.status === 429 ? 'Please wait a minute before requesting another code.'
-          : 'No Auto Everything Flow account was found for this email, or the code could not be sent. Sign in to the extension with this email first.');
-        return;
+          : 'We could not send a code to this email. Check it for typing mistakes and try again.');
       }
-      codeInput.value = '';
-      setStage('code');
-      show('Enter the code from your email. Check your spam folder too.');
     }, 'We could not send a code. Please try again.');
+  }
+
+  function otherEmail() {
+    if (busy) return;
+    title.textContent = firstTitle;
+    setStage('email');
+    emailInput.focus?.();
+    show('Enter the email you use in the Auto Everything Flow extension.');
+  }
+
+  forms.email.addEventListener('submit', event => {
+    event.preventDefault();
+    if (stage !== 'email' || busy) return;
+    email = String(emailInput.value || '').trim();
+    if (!/^[^\s@]{1,64}@[^\s@]{1,255}$/.test(email)) { show('Enter the email address you use in the extension.'); return; }
+    sendCode();
   });
+
+  forms.setup.addEventListener('submit', event => {
+    event.preventDefault();
+    if (stage !== 'setup' || busy) return;
+    newAccounts.add(key());
+    title.textContent = firstTitle;
+    sendCode();
+  });
+  $('setup-other').addEventListener('click', otherEmail);
+  $('code-other').addEventListener('click', otherEmail);
+  $('resend').addEventListener('click', () => { if (stage === 'code' && !busy) sendCode(); });
 
   forms.code.addEventListener('submit', event => {
     event.preventDefault();
@@ -162,7 +199,7 @@ export async function startConsent(env = globalThis) {
       const { response, data } = await call('POST', '/auth/v1/verify', { email, token, type: 'email' });
       if (!response.ok || typeof data?.access_token !== 'string' || data.user?.is_anonymous !== false
           || String(data.user?.email || '').toLowerCase() !== email.toLowerCase()) {
-        show('The code could not be verified. Check it or request a new one after a minute.');
+        show('The code could not be verified. Check it, or send a new code after a minute.');
         return;
       }
       accessToken = data.access_token;
@@ -185,6 +222,7 @@ export async function startConsent(env = globalThis) {
       accountEmail.textContent = String(details.user?.email || email);
       approveButton.hidden = !label;
       unsupported.hidden = Boolean(label);
+      nextSteps.hidden = !label || !newAccounts.has(key());
       setStage('consent');
       title.textContent = label ? `Connect ${label}?` : 'This app is not supported';
       show(label ? 'Review what this AI app will be able to do, then approve or deny.' : 'Only Claude, ChatGPT and Gemini can connect. Deny this request.');

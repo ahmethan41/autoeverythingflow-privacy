@@ -31,8 +31,23 @@
         <fieldset>
           <label for="email">Email address</label>
           <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
-          <p class="input-note"><strong>Use the email you are signed in with in the Auto Everything Flow extension.</strong> Another email will not reach your extension. We will email you a code.</p>
+          <p class="input-note"><strong>Use the email you are signed in with in the Auto Everything Flow extension.</strong> Another email will not reach your extension. No extension yet? Enter your email and we will show you the steps.</p>
           <button class="button" type="submit">Send sign-in code</button>
+        </fieldset>
+      </form>
+
+      <form id="setup-form" method="post" action="/oauth-consent.html" hidden>
+        <fieldset>
+          <p><strong id="new-email" class="account-email"></strong> has no account in the Auto Everything Flow extension yet.</p>
+          <p>Your AI app works through this extension, in Chrome on a <strong>computer</strong>. You can connect now, even on a phone, and add the extension afterwards:</p>
+          <ol class="setup-steps">
+            <li>Continue with this email and approve the connection.</li>
+            <li>On your computer, <a href="https://chromewebstore.google.com/detail/auto-everything-flow-auto/pklocmmjbncflpkopogbfoimombnkbae" target="_blank" rel="noopener noreferrer">add the extension to Chrome</a>.</li>
+            <li>In its side panel, open <strong>AI connection</strong>, sign in with this same email and turn on <strong>Allow AI to run jobs</strong>.</li>
+          </ol>
+          <button class="button" type="submit">Continue with this email</button>
+          <p class="small-note">Already signed in to the extension? Then use the email you see there under Settings.</p>
+          <button id="setup-other" class="text-button" type="button">Use another email</button>
         </fieldset>
       </form>
 
@@ -40,7 +55,9 @@
         <fieldset>
           <label for="code">Verification code</label>
           <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" maxlength="10" required>
-          <button class="button" type="submit">Verify</button>
+          <button class="button code-verify" type="submit">Verify</button>
+          <button id="resend" class="text-button" type="button">Send a new code</button>
+          <button id="code-other" class="text-button" type="button">Use another email</button>
         </fieldset>
       </form>
 
@@ -58,6 +75,13 @@
           </ul>
           <p class="small-note">It cannot see your password, payment details or anything outside Google Flow. You can switch it off or disconnect at any time in the extension's "AI connection" menu.</p>
           <p id="unsupported" class="notice" hidden>Only Claude, ChatGPT and Gemini can connect to Auto Everything Flow.</p>
+          <div id="next-steps" class="notice" hidden>
+            <p><strong>After you approve, two steps are left on your computer:</strong></p>
+            <ol class="setup-steps">
+              <li><a href="https://chromewebstore.google.com/detail/auto-everything-flow-auto/pklocmmjbncflpkopogbfoimombnkbae" target="_blank" rel="noopener noreferrer">Add the extension to Chrome</a>.</li>
+              <li>In its side panel, open <strong>AI connection</strong>, sign in with this same email and turn on <strong>Allow AI to run jobs</strong>.</li>
+            </ol>
+          </div>
           <button id="approve" class="button" type="button">Approve</button>
           <button id="deny" class="text-button" type="button">Deny</button>
         </fieldset>

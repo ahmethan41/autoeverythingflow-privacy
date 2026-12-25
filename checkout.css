@@ -83,6 +83,13 @@ input[readonly] { color: var(--muted); }
 .status-box:empty { display: none; }
 .notice { padding: 16px; border: 1px solid #b79465; border-radius: 8px; background: #b7946512; color: #f3d9b3; font-size: 14px; }
 .account-email { overflow-wrap: anywhere; color: var(--text); font-weight: 650; }
+.setup-steps { margin: 0 0 22px; padding-left: 22px; }
+.setup-steps li { padding: 4px 0; }
+.notice > p { margin-bottom: 8px; }
+.notice .setup-steps { margin-bottom: 0; }
+#next-steps { margin-bottom: 20px; }
+.code-verify { margin-top: 16px; }
+#resend { margin-right: 22px; }
 .checkout-layout { max-width: 670px; margin: 48px auto 64px; padding: 0 24px; }
 .checkout-panel h1 { font-size: clamp(2rem, 6vw, 2.8rem); }
 .checkout-panel .small-note { margin: 20px 0; }
