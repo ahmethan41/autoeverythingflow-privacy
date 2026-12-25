@@ -73,7 +73,7 @@ async function signIn(send) {
   store.set(DRAFT, question.value);
   if (!store.set(SIGN_IN, JSON.stringify({ verifier, send }))) { say('Your browser blocks the storage this sign-in needs. Please use the contact page.'); return; }
   say('Opening Google...');
-  const query = new URLSearchParams({ provider: 'google', redirect_to: PAGE, code_challenge: challenge, code_challenge_method: 's256' });
+  const query = new URLSearchParams({ provider: 'google', prompt: 'select_account', redirect_to: PAGE, code_challenge: challenge, code_challenge_method: 's256' });
   location.assign(`${SUPABASE_URL}/auth/v1/authorize?${query}`);
 }
 
