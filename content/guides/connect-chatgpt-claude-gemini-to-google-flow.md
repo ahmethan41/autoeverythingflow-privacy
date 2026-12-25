@@ -3,9 +3,9 @@ title: Can ChatGPT, Claude or Gemini Control Google Flow?
 description: There is no public Google Flow API, but your AI app can still run Flow jobs. Compare the three real options, which plans allow them, and how to set one up.
 category: AI and automation
 published: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-25
 verified: 2026-12-14
-related: run-many-prompts-in-google-flow, download-all-images-and-videos-from-google-flow
+related: connect-google-flow-to-chatgpt, run-many-prompts-in-google-flow, download-all-images-and-videos-from-google-flow
 image: /assets/img/guides/covers/connect-chatgpt-claude-gemini-to-google-flow.webp
 ---
 "Make 20 images for my story, turn the best four into videos and download everything." Typing that into ChatGPT, Claude or Gemini and having it happen in your Google Flow project sounds ideal. Can you actually do it? Yes, but not in the way most people expect. This guide explains the three real options, what each one can and cannot do, and which AI plans allow them.
@@ -42,7 +42,7 @@ Each AI company decides which of its plans may add custom connectors. As of Dece
 | ChatGPT | Business, Enterprise and Edu workspaces; an admin or owner adds it as a custom app |
 | Gemini | Personal Google accounts in the US, in English, 18+; Gemini asks you to confirm each action |
 
-These rules belong to Anthropic, OpenAI and Google and can change. Claude is the easiest place to start, because even its free plan can connect.
+These rules belong to Anthropic, OpenAI and Google and can change. Claude is the easiest place to start, because even its free plan can connect. On a personal ChatGPT plan, there is another way: [let ChatGPT write the list and send it to Flow in one go](/guides/connect-google-flow-to-chatgpt.html).
 
 ### How setup works
 

@@ -9,7 +9,8 @@
 //
 // Content:
 //   content/guides/<slug>.md   one guide each   (front matter: title, description, category,
-//                                                published, updated, verified, related)
+//                                                published, updated, verified, related,
+//                                                and optional verified_in: against X's help pages)
 //   content/news/<slug>.md     one news post    (front matter: title, description, published,
 //                                                updated, tested, tag, image, image_alt,
 //                                                related, and optional time HH:MM)
@@ -364,7 +365,8 @@ const stamp = d => `${d.meta.published}T${d.meta.time || '00:00'}`;
 const byNewest = (a, b) => stamp(b).localeCompare(stamp(a))
   || (a.kind === b.kind ? 0 : a.kind === 'news' ? -1 : 1) || a.slug.localeCompare(b.slug);
 // Everything readable, newest first; news comes before a guide from the same day.
-const feed = [...news, ...guides].sort(byNewest);
+// Guides about error messages are for people who search for them, not for the front page.
+const feed = [...news, ...guides.filter(g => g.meta.category !== 'Fix a problem')].sort(byNewest);
 const newsSorted = [...news].sort(byNewest);
 // The title below the picture says what it shows, so the picture itself is decorative (alt="").
 const thumbImg = (d, eager = false) => {
@@ -385,7 +387,8 @@ const headline = (d, placement) => `            <a class="news-compact" href="${
 // seamless: it is hidden from screen readers and from the keyboard. With "reduce motion" it does
 // not scroll; site.js shows one headline at a time instead.
 function tickerHtml() {
-  const items = feed.slice(0, 8);
+  // News first; guides only fill what is left.
+  const items = [...feed.filter(d => d.kind === 'news'), ...feed.filter(d => d.kind !== 'news')].slice(0, 8);
   if (!items.length) return '';
   const copies = Math.max(1, Math.ceil(6 / items.length));
   const seq = Array.from({ length: copies }, () => items).flat();
@@ -442,7 +445,7 @@ for (const g of guides) {
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span>${esc(meta.category)}</span></nav>
         <h1>${esc(meta.title)}</h1>
         <p class="lead muted">${esc(meta.description)}</p>
-        <p class="guide-meta">By the Auto Everything Flow team · Updated ${niceDate(meta.updated)} · Last verified in Google Flow on ${niceDate(meta.verified)} · ${minutes} min read</p>
+        <p class="guide-meta">By the Auto Everything Flow team · Updated ${niceDate(meta.updated)} · Last verified ${esc(meta.verified_in || 'in Google Flow')} on ${niceDate(meta.verified)} · ${minutes} min read</p>
 ${toc.length > 2 ? `        <nav class="guide-toc" aria-label="On this page"><p>On this page</p><ol>${toc.map(t => `<li><a href="#${t.id}">${esc(t.text)}</a></li>`).join('')}</ol></nav>\n` : ''}        <div class="prose guide-body">
 ${html}
         </div>

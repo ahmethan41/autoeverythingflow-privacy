@@ -1,11 +1,12 @@
 ---
 title: Google Flow Not Working? Fixes for the Most Common Errors
 description: Unusual activity, generating too quickly, stuck Pending cards, audio failures, missing credits. What each Google Flow error means and how to fix it.
-category: Getting started
+category: Fix a problem
 published: 2026-12-16
-updated: 2026-12-16
-verified: 2026-12-15
-related: google-flow-credits-explained, google-flow-tutorial-for-beginners, run-many-prompts-in-google-flow
+updated: 2026-12-25
+verified: 2026-12-25
+verified_in: against Google's help pages
+related: google-flow-requesting-generations-too-quickly, google-flow-unusual-activity-error, google-flow-credits-explained
 image: /assets/img/guides/covers/google-flow-not-working-fixes.webp
 ---
 Google Flow is usually smooth, but when something goes wrong the messages can be vague. This guide lists the errors people run into most, what Google's own help pages say they mean, and the fixes worth trying, in order from quickest to slowest.
@@ -34,12 +35,15 @@ What else helps, from our experience:
 - Don't send many prompts in a very short time from several tabs or devices at once.
 - If you use browser extensions that change pages, try one generation with them switched off (that includes ours) to rule them out.
 
+Still there? Our [unusual activity guide](/guides/google-flow-unusual-activity-error.html) has a step-by-step check and says where to report it.
+
 ## "You're requesting generations too quickly"
 
-This is a rate limit. Google says limits apply especially to **zero-credit models** (such as the free image models), and that they ease within a minute after you have made many generations in a day.
+This is a rate limit. Google says it applies especially to **zero-credit models** (such as the image models), and that after a large number of generations in a day you can make fewer of them per minute.
 
-- Wait a minute, then send again.
+- Wait a few minutes, then send one prompt.
 - When sending a long list of prompts, leave a pause between each one instead of sending as fast as you can click. Our [batch guide](/guides/run-many-prompts-in-google-flow.html) explains how to pace a batch.
+- If it lasts for hours, see [what to do about "requesting generations too quickly"](/guides/google-flow-requesting-generations-too-quickly.html).
 
 ## A card stays on "Pending" or shows an error
 
@@ -81,7 +85,7 @@ Some features depend on your country or your plan:
 
 - **Avatars** and **editing uploaded videos** are not available in the EEA, the UK and Switzerland.
 - **Longer Omni videos (up to 15 seconds), extending clips and buying extra credits** need a Google AI Plus, Pro or Ultra plan.
-- **4K upscaling** and **Nano Banana Pro** are Ultra features, and Google says Nano Banana Pro will be retired on December 22, 2026.
+- **4K upscaling** is an Ultra feature. **Nano Banana Pro**, also Ultra only, was due to be retired on December 22, 2026.
 - **AI credits** are not available in Japan.
 
 If a menu looks different from a guide, Flow may simply have changed. Flow's **⋮** menu (top right of a project) has **View all changelogs**, a list of recent updates with dates.

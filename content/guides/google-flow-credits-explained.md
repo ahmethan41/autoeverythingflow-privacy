@@ -1,16 +1,26 @@
 ---
-title: Google Flow Credits Explained: Costs, Limits and How to Spend Less
-description: How many credits does a Google Flow video cost? Real numbers for Omni Flash and Veo 3.1 Lite, daily image limits, plan allowances, refunds and 9 ways to save credits.
+title: Google Flow Credits: How Many You Get, Cost per Video, Reset Time
+description: 50 credits a day for everyone, 1,000 more a month on Pro. A Veo 3.1 Lite clip costs 10, images cost 0. When credits reset, what x4 costs, and 9 ways to spend less.
 category: Getting started
 published: 2026-12-15
-updated: 2026-12-15
-verified: 2026-12-15
+updated: 2026-12-25
+verified: 2026-12-25
+verified_in: against Google's help pages
 related: google-flow-tutorial-for-beginners, run-many-prompts-in-google-flow, google-flow-not-working-fixes
 image: /assets/img/guides/covers/google-flow-credits-explained.webp
 ---
-Every video you make in Google Flow uses credits, and it is easy to run out halfway through a project. This guide explains how Flow credits work, what each model really costs, where to see your balance, and practical ways to get more out of the credits you have. All numbers come from Google's Flow help pages and from the settings panel in our own Flow account, checked on the date at the bottom of this page.
+Credits are what Google Flow charges when it makes a video. Everybody gets **50 a day**, paid plans get more each month, and what is left over does not carry on to the next day or month.
 
-> **Quick answer:** in our account, image generation cost **0 credits** (images have a daily limit instead). Video costs credits: Omni 1.2 Flash is priced per second (a 4-second 720p clip was **12 credits**, 360p was **4**), and a Veo 3.1 Lite clip was **10 credits**. The exact cost of any send is on the last line of the settings panel next to the prompt box.
+| Question | Short answer |
+|---|---|
+| How many credits do I get? | 50 a day. Plus adds 200 a month, Pro 1,000, Ultra 10,000 or 25,000 |
+| What does a video cost? | Veo 3.1 Lite: 10 a clip. Omni 1.2 Flash: 3 per second at 720p, 1 per second at 360p |
+| What does an image cost? | 0 credits. Images have a daily limit instead |
+| When do daily credits reset? | The day after your first generation |
+| Do credits roll over? | No, neither daily nor monthly ones |
+| What do x1, x2, x3, x4 mean? | How many results one send makes. x4 costs four times as much |
+
+The numbers come from Google's Flow help pages. Where we say "in our account", they come from the settings panel of our own Flow account in December 2026.
 
 ## Where to see your credits
 
@@ -27,15 +37,19 @@ From Google's help page:
 | Plan | Flow credits |
 |---|---|
 | No subscription | 50 per day |
-| Google AI Plus | +200 per month |
-| Google AI Pro | +1,000 per month |
-| Google AI Ultra ($100 tier) | +10,000 per month |
-| Google AI Ultra ($200 tier) | +25,000 per month |
+| Google AI Plus | 50 per day + 200 per month |
+| Google AI Pro | 50 per day + 1,000 per month |
+| Google AI Ultra ($100 tier) | 50 per day + 10,000 per month |
+| Google AI Ultra ($200 tier) | 50 per day + 25,000 per month |
 
-Things to know:
+## When do Flow credits reset?
 
-- **Daily credits refresh after your first generation.** Google's example: if you first use Flow on August 12, the next 50 credits are available on August 13. Unused daily credits do not roll over.
-- **Monthly credits refresh at the start of your billing cycle,** and unused monthly credits do not roll over either.
+- **Daily credits:** the refresh is triggered by your first generation. Google's example: if you first use Flow on August 12, the next 50 credits are available on August 13. Google does not publish a clock time.
+- **Monthly credits:** at the start of your billing cycle. The date is in the panel under your profile picture.
+- **Nothing rolls over.** Unused daily credits and unused monthly credits are gone at the next reset.
+
+Two more things to know:
+
 - **Free users can be blocked from video at peak times,** roughly 2 PM to 5 PM UTC, according to Google. Images and the Flow Agent still work.
 - **You can buy extra AI credits** with a Plus, Pro or Ultra plan in supported regions (not in Japan). Purchased credits can expire, as stated when you buy them.
 
@@ -72,7 +86,9 @@ In our account the panel showed **10 credits** for a Veo 3.1 Lite clip.
 
 ![Google Flow video settings panel with Omni 1.2 Flash, 16:9, 720p, 4 seconds, x1 and the line Generating will use 12 credits](/assets/img/guides/flow-video-credit-cost.webp "Change any setting and the credit line updates before you send.")
 
-**x2, x3 and x4 multiply the cost.** One send at x4 makes four videos and costs four times as much.
+### What do x1, x2, x3 and x4 mean?
+
+They are the number of results you get from one send. x1 makes one video, x4 makes four versions of the same prompt. The cost is multiplied too: a 12-credit clip at x4 costs 48 credits.
 
 ## What images cost
 
@@ -86,7 +102,7 @@ Google's help page says all image generations and upscales in Flow currently cos
 | 2K upscale (all models) | 200 / day | 500 / day | 500 / day |
 | 4K upscale | — | — | 200 / day |
 
-A model's daily limit resets 24 hours after your first generation with it. Google also says Nano Banana Pro (Ultra only) will be retired on December 22, 2026.
+A model's daily limit resets 24 hours after your first generation with it. Nano Banana Pro, which only Ultra subscribers had, was due to be retired on December 22, 2026.
 
 ## Do failed generations cost credits?
 
@@ -113,10 +129,6 @@ Credits are taken when a generation starts. Google says that if it **fails or hi
 ### How many videos can I make with 1,000 credits?
 
 It depends on the model and settings. At the costs shown in our account, 1,000 credits is about 83 four-second 720p Omni clips (12 credits each), 250 four-second 360p Omni clips (4 each) or 100 Veo 3.1 Lite clips (10 each), at x1.
-
-### Do unused credits carry over?
-
-No. Google says unused daily credits and unused monthly plan credits do not roll over.
 
 ### Why did my credits go down when nothing was generated?
 
