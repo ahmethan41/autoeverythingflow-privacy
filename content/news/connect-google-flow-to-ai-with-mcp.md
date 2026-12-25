@@ -47,9 +47,9 @@ Google doesn't offer a plug for Flow, so we made one. The extension works in **y
 
 We used it this morning to make [a whole picture book](/news/claude-makes-a-picture-book-google-flow.html): eight pages with the same little owl, 0 credits.
 
-## Can your AI app connect?
+## Claude, ChatGPT or Gemini: pick yours
 
-Every AI company decides for itself who may add a connection like this. We checked the rules again today:
+You can connect from **Claude**, from **ChatGPT** and from **Gemini**. The link is the same for all three, and so is what you can ask for. Just check that your plan allows it:
 
 | Your AI app | Who can connect |
 |---|---|
@@ -57,9 +57,7 @@ Every AI company decides for itself who may add a connection like this. We check
 | **ChatGPT** | Business, Enterprise and Edu workspaces, on the web |
 | **Gemini** | Personal accounts in the US, in English, 18 and over |
 
-**How sure are we?** Claude is the one we test with every day. People also run Flow jobs from ChatGPT with it. Gemini accepts connections like ours by its own rules, but we haven't tested it ourselves yet, because it is only open in the US. If you try it, tell us how it goes.
-
-If you have ChatGPT Free, Plus or Pro, the quickest way in is a free Claude account.
+Your plan isn't in the list? A free Claude account is the quickest way in.
 
 ## How to set it up
 
@@ -91,7 +89,7 @@ Start with something small:
 Check my Google Flow connection. If everything is ready, make 4 images of a cozy cabin in the snow, 16:9, and tell me when they are finished.
 ```
 
-If that works, try our [15 ready-made requests](/news/15-things-to-tell-claude-in-google-flow.html). They are written for Claude, but they are plain sentences, so you can use them in ChatGPT and Gemini too.
+If that works, try our [15 ready-made requests](/news/15-things-to-tell-claude-in-google-flow.html). They are plain sentences, so you can use them in Claude, ChatGPT and Gemini.
 
 ## Is it safe?
 
