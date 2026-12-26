@@ -146,9 +146,15 @@
   </url>
   <url>
     <loc>https://www.autoeverythingflow.com/news/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.autoeverythingflow.com/news/finish-all-google-flow-work-with-one-sentence.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.autoeverythingflow.com/news/connect-google-flow-to-ai-with-mcp.html</loc>
