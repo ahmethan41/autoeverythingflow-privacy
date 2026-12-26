@@ -114,9 +114,11 @@ Not on the list? A free Claude account is the quickest way in.
 
 One job can hold up to 100 prompts. If you need more, your AI sends a second job.
 
-## What it costs
+## Try the AI connection for free
 
-The extension is free, and a free account gets **3 AI jobs** to try the connection. Making the pictures is one job and downloading them is another. Free accounts can also make **10 prompts and 10 downloads a day**, so start with a small story of 5 to 8 scenes. Pro costs **$5.99 a month** and has no extension limits, so that is the plan for 20 or 40 scenes in one go. Flow's own credits and limits always apply.
+Your **first 3 AI jobs are free**, no card needed. A good first try is a short story of 5 to 8 scenes: one job makes the pictures, the next one downloads them.
+
+Like it? **Pro** ($5.99 a month) takes the extension's limits away, so your AI can make 20, 40 or 100 scenes from one sentence, as often as you want. Flow's own credits and limits always apply. [All details on the AI connection](/ai-connection.html#limits).
 
 :::cta
 **Your next project is one sentence away.** Add the free extension to Chrome, connect your AI and send your first request.
