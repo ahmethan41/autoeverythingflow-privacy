@@ -5,8 +5,8 @@ published: 2026-12-27
 updated: 2026-12-27
 checked: 2026-12-27
 tag: How-to
-image: /og-image.jpg
-image_alt: An open film script whose lines turn into a long storyboard of small illustrated scene panels
+image: /assets/img/news/google-flow-batch-image-generator-script-to-100-scenes-cover.webp
+image_alt: News cover with the words Script to scenes, from one script to 100, next to a script page turning into a film strip
 time: 09:15
 related: run-many-prompts-in-google-flow, generate-100-images-google-flow-without-copy-pasting, keep-the-same-character-in-google-flow
 ---

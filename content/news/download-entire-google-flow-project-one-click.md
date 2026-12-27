@@ -5,8 +5,8 @@ published: 2026-12-27
 updated: 2026-12-27
 checked: 2026-12-27
 tag: How-to
-image: /og-image.jpg
-image_alt: A glowing download arrow above a laptop with image and video thumbnails flowing into a labeled folder
+image: /assets/img/news/download-entire-google-flow-project-one-click-cover.webp
+image_alt: News cover with the words One-click download, your whole Flow project, next to a glowing arrow dropping images into a folder
 time: 09:10
 related: download-all-images-and-videos-from-google-flow, google-flow-tutorial-for-beginners, run-many-prompts-in-google-flow
 ---

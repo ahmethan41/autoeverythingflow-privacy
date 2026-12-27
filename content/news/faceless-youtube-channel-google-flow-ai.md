@@ -5,8 +5,8 @@ published: 2026-12-27
 updated: 2026-12-27
 checked: 2026-12-27
 tag: How-to
-image: /og-image.jpg
-image_alt: Over-the-shoulder view of a home studio with headphones, a microphone and a video timeline full of AI scenes
+image: /assets/img/news/faceless-youtube-channel-google-flow-ai-cover.webp
+image_alt: News cover with the words Faceless channel, built with Google Flow, next to a hooded figure, a microphone and a YouTube play icon
 time: 09:20
 related: vertical-9-16-videos-google-flow-shorts-reels-tiktok, keep-the-same-character-in-google-flow, consistent-ai-characters-100-scenes-google-flow
 ---

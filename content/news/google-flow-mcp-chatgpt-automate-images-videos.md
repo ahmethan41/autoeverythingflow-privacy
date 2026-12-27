@@ -5,8 +5,8 @@ published: 2026-12-27
 updated: 2026-12-27
 checked: 2026-12-27
 tag: How-to
-image: /og-image.jpg
-image_alt: A glowing chat bubble linked by a cable of light to a stack of film frames and image cards
+image: /assets/img/news/google-flow-mcp-chatgpt-automate-images-videos-cover.webp
+image_alt: News cover with the words Flow plus ChatGPT, automate with MCP, next to a glowing chat bubble plugged into a film strip
 time: 09:30
 related: connect-google-flow-to-chatgpt, connect-google-flow-to-ai-with-mcp, 15-things-to-tell-claude-in-google-flow
 ---

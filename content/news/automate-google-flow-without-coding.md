@@ -5,8 +5,8 @@ published: 2026-12-27
 updated: 2026-12-27
 checked: 2026-12-27
 tag: How-to
-image: /og-image.jpg
-image_alt: A creator at a desk with coffee while a laptop fills with a grid of AI images and video thumbnails
+image: /assets/img/news/automate-google-flow-without-coding-cover.webp
+image_alt: News cover with the words Automate Flow, no coding needed, next to a robot hand pressing a glowing play button as image tiles fly out
 time: 09:40
 related: run-many-prompts-in-google-flow, google-flow-mcp-chatgpt-automate-images-videos, google-flow-tutorial-for-beginners
 ---

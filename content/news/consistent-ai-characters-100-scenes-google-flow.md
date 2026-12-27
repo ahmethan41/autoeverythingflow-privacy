@@ -5,8 +5,8 @@ published: 2026-12-27
 updated: 2026-12-27
 checked: 2026-12-27
 tag: How-to
-image: /og-image.jpg
-image_alt: Six film stills on a light table showing the same red-haired woman in a yellow raincoat in different places
+image: /assets/img/news/consistent-ai-characters-100-scenes-google-flow-cover.webp
+image_alt: News cover with the words Same character, across 100 scenes, next to six frames of the same child in a yellow raincoat in different places
 time: 09:00
 related: keep-the-same-character-in-google-flow, consistent-product-photos-nano-banana-google-flow, nano-banana-3-prompts-tested-google-flow
 ---

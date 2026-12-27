@@ -5,8 +5,8 @@ published: 2026-12-27
 updated: 2026-12-27
 checked: 2026-12-27
 tag: How-to
-image: /og-image.jpg
-image_alt: A wall-sized mosaic of 100 small AI images with one person standing in front of it holding a tablet
+image: /assets/img/news/generate-100-images-google-flow-without-copy-pasting-cover.webp
+image_alt: News cover with the words 100 images, zero copy-paste, next to a wave of small picture tiles
 time: 09:35
 related: run-many-prompts-in-google-flow, google-flow-batch-image-generator-script-to-100-scenes, nano-banana-3-prompts-tested-google-flow
 ---

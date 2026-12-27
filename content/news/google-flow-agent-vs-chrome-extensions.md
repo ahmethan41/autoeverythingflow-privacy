@@ -5,8 +5,8 @@ published: 2026-12-27
 updated: 2026-12-27
 checked: 2026-12-27
 tag: How-to
-image: /og-image.jpg
-image_alt: A split screen with an AI chat arranging storyboard frames on one side and a browser queue of image thumbnails on the other
+image: /assets/img/news/google-flow-agent-vs-chrome-extensions-cover.webp
+image_alt: News cover with the words Agent vs extension, which one wins, next to a robot head and a puzzle piece split by lightning
 time: 09:05
 related: google-flow-agent-turn-off-60-second-videos, claude-instead-of-google-flow-agent-7-reasons, run-many-prompts-in-google-flow
 ---

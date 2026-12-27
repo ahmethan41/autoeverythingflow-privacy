@@ -5,8 +5,8 @@ published: 2026-12-27
 updated: 2026-12-27
 checked: 2026-12-27
 tag: How-to
-image: /og-image.jpg
-image_alt: Printed photos on a wooden table, each coming to life as a short film strip unrolls from its edge
+image: /assets/img/news/turn-50-images-into-videos-google-flow-cover.webp
+image_alt: News cover with the words Images to video, 50 at once, next to photos turning into video frames with play buttons
 time: 09:25
 related: vertical-9-16-videos-google-flow-shorts-reels-tiktok, how-to-write-veo-prompts-that-work, google-flow-credits-explained
 ---
