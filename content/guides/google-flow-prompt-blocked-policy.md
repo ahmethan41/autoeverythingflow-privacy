@@ -7,7 +7,9 @@ updated: 2026-12-28
 verified: 2026-12-28
 verified_in: for accuracy
 related: google-flow-not-working-fixes, google-flow-unusual-activity-error, keep-the-same-character-in-google-flow
-image: /assets/img/guides/covers/google-flow-prompt-blocked-policy.webp
+image: /assets/img/guides/covers/google-flow-prompt-blocked-policy-cover.webp
+image_alt: Red text PROMPT BLOCKED? next to a glass prompt box with a red warning sign and shield
+show_cover: true
 ---
 You send a prompt and the card comes back red with a line like **"This prompt might violate our policies about generating prominent people. Please try a different prompt or send feedback."** Nothing is broken. A safety filter read your prompt (or your reference image) and decided not to make it. The good news: most blocked prompts go through after a small rewrite, and the credits come back.
 

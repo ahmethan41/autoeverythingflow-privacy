@@ -10,7 +10,8 @@
 // Content:
 //   content/guides/<slug>.md   one guide each   (front matter: title, description, category,
 //                                                published, updated, verified, related,
-//                                                and optional verified_in: against X's help pages)
+//                                                and optional verified_in: against X's help pages,
+//                                                show_cover: true + image_alt to show the cover on top)
 //   content/news/<slug>.md     one news post    (front matter: title, description, published,
 //                                                updated, tested, tag, image, image_alt,
 //                                                related, and optional time HH:MM)
@@ -446,7 +447,7 @@ for (const g of guides) {
         <h1>${esc(meta.title)}</h1>
         <p class="lead muted">${esc(meta.description)}</p>
         <p class="guide-meta">By the Auto Everything Flow team · Updated ${niceDate(meta.updated)} · Last verified ${esc(meta.verified_in || 'in Google Flow')} on ${niceDate(meta.verified)} · ${minutes} min read</p>
-${toc.length > 2 ? `        <nav class="guide-toc" aria-label="On this page"><p>On this page</p><ol>${toc.map(t => `<li><a href="#${t.id}">${esc(t.text)}</a></li>`).join('')}</ol></nav>\n` : ''}        <div class="prose guide-body">
+${meta.show_cover === 'true' && meta.image ? (c => `        <figure class="news-cover"><img src="${esc(meta.image)}" alt="${esc(meta.image_alt || '')}" width="${c.w}" height="${c.h}" decoding="async" fetchpriority="high"></figure>\n`)(imageSize(meta.image)) : ''}${toc.length > 2 ? `        <nav class="guide-toc" aria-label="On this page"><p>On this page</p><ol>${toc.map(t => `<li><a href="#${t.id}">${esc(t.text)}</a></li>`).join('')}</ol></nav>\n` : ''}        <div class="prose guide-body">
 ${html}
         </div>
 ${EXTENSION_BOX}

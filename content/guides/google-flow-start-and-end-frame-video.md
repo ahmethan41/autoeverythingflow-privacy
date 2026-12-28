@@ -7,7 +7,9 @@ updated: 2026-12-28
 verified: 2026-12-28
 verified_in: for accuracy
 related: vertical-9-16-videos-google-flow-shorts-reels-tiktok, how-to-write-veo-prompts-that-work, keep-the-same-character-in-google-flow
-image: /assets/img/guides/covers/google-flow-start-and-end-frame-video.webp
+image: /assets/img/guides/covers/google-flow-start-and-end-frame-video-cover.webp
+image_alt: Gold text START + END FRAMES with two glass photo frames of a city street by day and by night, joined by a film strip
+show_cover: true
 ---
 A text-only video prompt gives Flow a lot of freedom, and it doesn't always end where you need it to. With **start and end frames** you decide both ends: the first picture and the last picture. Flow fills in the movement between them. It's the easiest way to make a product spin into place, a door open onto a new room, or a day turn into night, and to make clips that cut together cleanly.
 

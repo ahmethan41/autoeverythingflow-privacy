@@ -7,7 +7,9 @@ updated: 2026-12-28
 verified: 2026-12-28
 verified_in: for accuracy
 related: connect-chatgpt-claude-gemini-to-google-flow, connect-google-flow-to-chatgpt, run-many-prompts-in-google-flow
-image: /assets/img/guides/covers/connect-claude-to-google-flow.webp
+image: /assets/img/guides/covers/connect-claude-to-google-flow-cover.webp
+image_alt: Glowing orange text CLAUDE + FLOW with a glass chat bubble plugged into a glass play button and a strip of image cards
+show_cover: true
 ---
 Claude is very good at turning an idea into a list of scenes. Google Flow is very good at turning scenes into images and videos. Put the two together and you can write one sentence, "make 12 pictures for my bedtime story, same owl in every one", and watch Flow fill up while you do something else. This guide shows the whole setup, click by click.
 
