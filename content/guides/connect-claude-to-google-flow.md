@@ -5,7 +5,7 @@ category: AI and automation
 published: 2026-12-28
 updated: 2026-12-28
 verified: 2026-12-28
-verified_in: against Anthropic's help pages and our AI connection page
+verified_in: for accuracy
 related: connect-chatgpt-claude-gemini-to-google-flow, connect-google-flow-to-chatgpt, run-many-prompts-in-google-flow
 image: /assets/img/guides/covers/connect-claude-to-google-flow.webp
 ---

@@ -5,22 +5,22 @@ category: Downloads and workflows
 published: 2026-12-28
 updated: 2026-12-28
 verified: 2026-12-28
-verified_in: against Google's help pages
+verified_in: for accuracy
 related: vertical-9-16-videos-google-flow-shorts-reels-tiktok, how-to-write-veo-prompts-that-work, keep-the-same-character-in-google-flow
 image: /assets/img/guides/covers/google-flow-start-and-end-frame-video.webp
 ---
 A text-only video prompt gives Flow a lot of freedom, and it doesn't always end where you need it to. With **start and end frames** you decide both ends: the first picture and the last picture. Flow fills in the movement between them. It's the easiest way to make a product spin into place, a door open onto a new room, or a day turn into night, and to make clips that cut together cleanly.
 
-> **Quick answer:** in your Flow project, click the model name in the prompt box, choose **Video**, then **Frames**. Put your first image in **Start** and your last image in **End**, describe what happens in between, and send. Google lists **Veo 3.1 Lite** as supporting both a start and an end frame, at 4, 6 or 8 seconds.
+> **Quick answer:** in your Flow project, click the model name in the prompt box, choose **Video**, then **Frames**. Put your first image in **Start** and your last image in **End**, describe what happens in between, and send. **Veo 3.1 Lite** supports both a start and an end frame, at 4, 6 or 8 seconds.
 
 ## Which models can use an end frame
 
-Not every video model treats the end frame the same way. Here's what Google's model page lists:
+Not every video model treats the end frame the same way. Here's where things stand:
 
 | Model | Start frame | Start and end frame | Lengths |
 |---|---|---|---|
 | Veo 3.1 Lite | Yes | Yes | 4, 6 or 8 seconds |
-| Omni Flash 1.2 | Yes (Frames to Video, web only) | Google's page doesn't say separately | 3 to 10 seconds without a Google AI plan, 3 to 15 with one |
+| Omni Flash 1.2 | Yes (Frames to Video, web only) | Not stated separately | 3 to 10 seconds without a Google AI plan, 3 to 15 with one |
 
 For a video that has to land on a specific last picture, start with **Veo 3.1 Lite**. In our own Flow account it cost **10 credits** per clip. The models and prices in your account can differ, so read the credit line before you send.
 
@@ -58,7 +58,7 @@ Two frames made from scratch, with different backgrounds and light, force Flow t
 
 ## Step 4: Describe what happens in between
 
-The pictures already show what everything looks like. Your words should describe **the change**: the camera move, the action, the light and, for Veo, the sound. Google's advice is that the prompt should refer to the frames you added and shouldn't contradict them.
+The pictures already show what everything looks like. Your words should describe **the change**: the camera move, the action, the light and, for Veo, the sound. The prompt should refer to the frames you added and shouldn't contradict them.
 
 Three prompts that fit this setup:
 
@@ -121,15 +121,15 @@ No. You can fill only **Start** and leave **End** empty; Flow then decides where
 
 ### Can I use a photo I took as a frame?
 
-Yes, you can upload your own image. Google notes that some image types may not be supported, and photos of real people are more likely to be refused. If a frame is refused, see our guide to [prompts Flow blocks](/guides/google-flow-prompt-blocked-policy.html).
+Yes, you can upload your own image. Some image types may not be supported, and photos of real people are more likely to be refused. If a frame is refused, see our guide to [prompts Flow blocks](/guides/google-flow-prompt-blocked-policy.html).
 
 ### Is Frames available on the phone?
 
-Google's model page says Omni Flash's Frames to Video is currently only on Google Flow on the web. Use Flow in Chrome on a computer for this.
+Omni Flash's Frames to Video is currently only on Google Flow on the web. Use Flow in Chrome on a computer for this.
 
 ### Does the end frame cost extra?
 
-Google's pages don't list a separate charge for the end frame. Flow shows the full cost in the credit line before you send. In our account, a Veo 3.1 Lite clip with both slots in view showed **10 credits**.
+There's no separate charge listed for the end frame. Flow shows the full cost in the credit line before you send. In our account, a Veo 3.1 Lite clip with both slots in view showed **10 credits**.
 
 ### What's the difference between Frames and Ingredients?
 

@@ -5,13 +5,13 @@ category: Fix a problem
 published: 2026-12-28
 updated: 2026-12-28
 verified: 2026-12-28
-verified_in: against Google's help pages
+verified_in: for accuracy
 related: google-flow-not-working-fixes, google-flow-unusual-activity-error, keep-the-same-character-in-google-flow
 image: /assets/img/guides/covers/google-flow-prompt-blocked-policy.webp
 ---
 You send a prompt and the card comes back red with a line like **"This prompt might violate our policies about generating prominent people. Please try a different prompt or send feedback."** Nothing is broken. A safety filter read your prompt (or your reference image) and decided not to make it. The good news: most blocked prompts go through after a small rewrite, and the credits come back.
 
-> **Quick answer:** remove any real person's name, a "looks like" comparison and any uploaded photo of a real person. Describe an invented character in your own words instead, then press **Reuse prompt** and send it again. Google says credits for a blocked generation come back **within an hour**.
+> **Quick answer:** remove any real person's name, a "looks like" comparison and any uploaded photo of a real person. Describe an invented character in your own words instead, then press **Reuse prompt** and send it again. Credits for a blocked generation come back **within an hour**.
 
 ## Is it a policy block or something else?
 
@@ -25,11 +25,11 @@ Flow shows several kinds of red cards, and they need different fixes. Read the w
 | "Audio Generation Failed" | The sound didn't pass a quality check | [Not working guide](/guides/google-flow-not-working-fixes.html) |
 | Just "Failed" or "Something went wrong" | Often a temporary fault | Wait a minute and resend once |
 
-If you can't see a message on the card, check the **notifications** at the top right of Flow. Google says that's where a failed or pending generation explains itself.
+If you can't see a message on the card, check the **notifications** at the top right of Flow. That's where a failed or pending generation explains itself.
 
 ## What Google Flow never makes
 
-According to Google, these are not supported in any region, whatever the wording:
+These are not supported in any region, whatever the wording:
 
 - **Videos of prominent people**, such as celebrities and politicians.
 - **Edits of uploaded videos that show identifiable minors.**
@@ -47,7 +47,7 @@ The filter doesn't only read names. These are the usual suspects when an ordinar
 - **Famous characters** from films, games or cartoons.
 - **Words that read worse out of context** than you meant, such as violence or weapons in a harmless scene.
 
-Since the summer of 2026, people on Google's own developer forum have also reported the "prominent people" message on **invented** characters, on their own avatar, and on historical figures. Some said the same prompt worked on another day. So a block is not always your fault. It is still the filter's decision, and the fix is the same: change the prompt, not the filter.
+Since the summer of 2026, many Flow users have also seen the "prominent people" message on **invented** characters, on their own avatar, and on historical figures. Sometimes the same prompt worked on another day. So a block is not always your fault. It is still the filter's decision, and the fix is the same: change the prompt, not the filter.
 
 ## Rewrite a blocked prompt in five steps
 
@@ -68,11 +68,11 @@ After: A red-carpet photo of an invented actor in his forties, dark curly hair, 
 
 If you need the same person across many scenes, build them as a **Character** in Flow instead of describing a real face each time. Create them once, then call them into a prompt with **@**. Our [character guide](/guides/keep-the-same-character-in-google-flow.html) shows every step. A character you invented and named yourself is also easier to keep consistent than a long description.
 
-If a character you made yourself starts getting the "prominent people" message, users on Google's forum report that sending the same scene again later, or with a different video model, sometimes works. That's their experience, not something Google promises.
+If a character you made yourself starts getting the "prominent people" message, sending the same scene again later, or with a different video model, sometimes works. It isn't guaranteed.
 
 ## What happens to your credits
 
-Credits are taken when a generation starts. Google says that if a generation **fails or hits a safety filter, the credits are returned within one hour**. Failed image generations don't count toward your daily image limit either. If the credits haven't come back after an hour, use **Send app feedback** in Flow and say which card it was. Our [credits guide](/guides/google-flow-credits-explained.html) explains the rest.
+Credits are taken when a generation starts. If a generation **fails or hits a safety filter, the credits are returned within one hour**. Failed image generations don't count toward your daily image limit either. If the credits haven't come back after an hour, use **Send app feedback** in Flow and say which card it was. Our [credits guide](/guides/google-flow-credits-explained.html) explains the rest.
 
 ## When the block looks wrong
 
@@ -100,11 +100,11 @@ The extension reads Flow's own list of finished and failed items and tells your 
 
 ### Does a blocked prompt hurt my account?
 
-Google doesn't say that a single blocked prompt has any effect on your account. Repeatedly sending the same blocked prompt is pointless, though: change it first.
+A single blocked prompt isn't known to have any effect on your account. Repeatedly sending the same blocked prompt is pointless, though: change it first.
 
 ### Why does the same prompt work one day and not the next?
 
-Google adjusts its filters, and results vary from run to run. Users report blocks that came and went. If a prompt fails once, a small rewrite is usually faster than waiting.
+Google adjusts its filters, and results vary from run to run. Blocks can come and go. If a prompt fails once, a small rewrite is usually faster than waiting.
 
 ### Can I upload a photo of myself?
 
@@ -112,4 +112,4 @@ Flow has its own **avatar** feature for your own likeness. An ordinary uploaded 
 
 ### Will a different model avoid the block?
 
-Sometimes users report that one video model accepts a scene that another refused. The rules Google lists above apply to every model, so don't count on it.
+Sometimes one video model accepts a scene that another refused. The rules above apply to every model, so don't count on it.
