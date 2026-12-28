@@ -89,32 +89,12 @@
       </div>
     </section>
 
-    <section class="section section-alt" id="questions" aria-labelledby="questions-title">
-      <div class="wrap-narrow">
-        <div class="card">
-          <form class="ask-box" data-ask="whats-new" action="/ask.html">
-            <h2 id="questions-title" style="font-size:1.4rem;margin-bottom:6px"><label for="ask-text">Need a hand? Ask us anything.</label></h2>
-            <p class="muted">A real person answers. Questions and answers then appear below, so they help others too.</p>
-            <textarea id="ask-text" rows="3" maxlength="1000" placeholder="Type your question here..."></textarea>
-            <div class="ask-row">
-              <button class="btn btn-primary" type="submit">Send question</button>
-              <span class="fine">Next step: sign in with Google, so that robots stay out. We never show your name or email.</span>
-            </div>
-          </form>
-        </div>
-        <h2 style="font-size:1.4rem;margin:34px 0 14px">Questions and answers</h2>
-        <p class="muted" id="question-note">Loading the answers...</p>
-        <div class="faq" id="question-list"></div>
-        <noscript><p class="muted">Please turn on JavaScript to read the answers, or see our <a href="/help.html">help page</a>.</p></noscript>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="earlier">
+    <section class="section" style="padding-top:0" aria-labelledby="earlier">
       <div class="wrap-narrow">
         <h2 id="earlier" style="font-size:1.4rem;margin-bottom:14px">Earlier versions</h2>
       </div>
       <div class="wrap-narrow"><div class="faq versions">
-        <details>
+        <details open>
           <summary><span><b class="ver">9.7</b> Your AI fixes missing pictures itself</span></summary>
           <ul class="answer">
             <li><strong>Your AI finds its way back.</strong> When pictures in your Flow project have moved or changed, your AI is told to scan the gallery again and can carry on by itself.</li>
@@ -124,7 +104,7 @@
             <li><strong>Whole jobs could be sent twice.</strong> If some videos of a job could not be sent, your AI now learns exactly which ones, so finished clips do not have to be paid for twice.</li>
           </ul>
         </details>
-        <details>
+        <details open>
           <summary><span><b class="ver">9.6</b> AI jobs start within seconds</span></summary>
           <ul class="answer">
             <li><strong>AI jobs start within seconds.</strong> Our server wakes the extension when your AI has a job, even with the side panel closed.</li>
@@ -164,6 +144,26 @@
           </ul>
         </details>
       </div></div>
+    </section>
+
+    <section class="section section-alt" id="questions" aria-labelledby="questions-title">
+      <div class="wrap-narrow">
+        <div class="card">
+          <form class="ask-box" data-ask="whats-new" action="/ask.html">
+            <h2 id="questions-title" style="font-size:1.4rem;margin-bottom:6px"><label for="ask-text">Need a hand? Ask us anything.</label></h2>
+            <p class="muted">A real person answers. Questions and answers then appear below, so they help others too.</p>
+            <textarea id="ask-text" rows="3" maxlength="1000" placeholder="Type your question here..."></textarea>
+            <div class="ask-row">
+              <button class="btn btn-primary" type="submit">Send question</button>
+              <span class="fine">Next step: sign in with Google, so that robots stay out. We never show your name or email.</span>
+            </div>
+          </form>
+        </div>
+        <h2 style="font-size:1.4rem;margin:34px 0 14px">Questions and answers</h2>
+        <p class="muted" id="question-note">Loading the answers...</p>
+        <div class="faq" id="question-list"></div>
+        <noscript><p class="muted">Please turn on JavaScript to read the answers, or see our <a href="/help.html">help page</a>.</p></noscript>
+      </div>
     </section>
 
     <section class="section" style="padding-top:0">

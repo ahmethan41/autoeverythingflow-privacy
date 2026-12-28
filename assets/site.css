@@ -617,3 +617,9 @@ pre.code { background: var(--surface); border: 1px solid var(--line); border-rad
 .ask-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 12px; }
 .ask-row .fine { flex: 1 1 260px; }
 #question-list summary span, #question-list .answer p { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+
+/* Homepage: the last three versions of the extension */
+.updates { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 18px 22px; }
+.updates h2 { font-size: 1.05rem; margin: 0; }
+.updates ul { flex: 1 1 320px; margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; color: var(--muted); font-size: .92rem; }
+.updates li b { display: inline-block; margin-inline-end: 6px; padding: 1px 8px; border-radius: 7px; background: rgba(167, 139, 250, .18); color: var(--brand-3); font-size: .8rem; }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Installed! Your first images in 3 steps — Auto Everything Flow</title>
+  <title>Installed! Let your AI run Google Flow — Auto Everything Flow</title>
   <meta name="description" content="Auto Everything Flow is installed. Pin it, open Google Flow, sign in with one click — then paste your prompts or just tell your AI what to make.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0a0a10">
@@ -27,6 +27,18 @@
       color: var(--brand-3); font-weight: 800;
     }
     .why { margin-top: 14px; }
+    .choices { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; max-width: 760px; margin: 0 auto; text-align: start; }
+    .choice { display: grid; gap: 6px; align-content: start; padding: 20px 22px; border: 1px solid var(--line-2); border-radius: 18px; background: rgba(20, 20, 31, .75); color: var(--muted); text-decoration: none; }
+    .choice b { color: var(--text); font-size: 1.12rem; }
+    .choice .ico { font-size: 1.6rem; line-height: 1.2; }
+    .choice i { font-style: normal; justify-self: start; margin-top: 6px; font-size: .8rem; }
+    .choice.main { background: linear-gradient(150deg, rgba(124, 58, 237, .42), rgba(20, 20, 31, .9) 80%); border-color: rgba(167, 139, 250, .6); }
+    .choice.main b { font-size: 1.4rem; }
+    .choice:hover, .choice:focus-visible { border-color: var(--brand-3); }
+    .ai-caps { grid-column: 1 / -1; margin-top: 4px; }
+    .setup-title { font-size: 1.5rem; margin: 42px 0 18px; }
+    #ai, #myself { scroll-margin-top: 84px; }
+    @media (max-width: 640px) { .choices { grid-template-columns: 1fr; } }
     .ai-card { background: linear-gradient(160deg, rgba(124, 58, 237, .16), rgba(20, 20, 31, .9) 55%); border-color: rgba(167, 139, 250, .35); }
     .tag-example { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); margin-bottom: 8px; }
     .help-row { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: center; color: var(--muted); }
@@ -56,27 +68,51 @@
       <div class="wrap">
         <p class="pill pill-ok">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-          Auto Everything Flow is installed
+          <span data-tr="Auto Everything Flow kuruldu">Auto Everything Flow is installed</span>
         </p>
-        <h1>You're 3 steps from your first images</h1>
-        <p class="lead">It takes about a minute. Then paste your prompts — or just tell your AI what you want, and it runs Google Flow for you.</p>
-        <div class="row facts">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Free every day: 10 images + 10 downloads</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>3 free AI jobs</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No card needed</span>
+        <h1 data-tr="Nasıl başlamak istersiniz?">How do you want to start?</h1>
+        <p class="lead" data-tr="İkisi de ücretsiz denenir. Kart gerekmez.">Both are free to try. No card needed.</p>
+        <div class="choices">
+          <a class="choice main" href="#ai"><span class="ico" aria-hidden="true">🤖</span><b data-tr="Yapay zekâm yapsın">Let my AI do it</b><span data-tr="Bir cümle yazın; resimler, videolar ve indirmeler hazır olsun.">Write one sentence and get images, videos and downloads.</span><i class="pill" data-tr="3 iş ücretsiz">3 free jobs</i></a>
+          <a class="choice" href="#myself"><span class="ico" aria-hidden="true">✍️</span><b data-tr="Kendim yapayım">I'll do it myself</b><span data-tr="Prompt'larınızı yapıştırın, Başlat'a basın.">Paste your prompts and press Start.</span><i class="pill" data-tr="Her gün 10 görsel + 10 indirme">10 images + 10 downloads a day</i></a>
         </div>
       </div>
     </section>
 
-    <section class="section" style="padding-top:24px" aria-label="Setup steps">
+    <section class="section" style="padding-top:24px">
       <div class="wrap">
+        <article class="card step-card split ai-card" id="ai">
+          <div>
+            <p class="eyebrow" data-tr="Yapay zekâm yapsın">Let my AI do it</p>
+            <h2 class="h3" style="font-size:1.6rem" data-tr="Bir cümle yazın, işi o yapsın">Write one sentence. It does the work.</h2>
+            <p class="muted" data-tr="Claude, ChatGPT ya da Gemini'yi bir kez bağlayın: tek link, kod yok. Sonra ne istediğinizi yazın; resimleri, videoları ve indirmeleri Chrome'unuzda eklenti yapar. Panel kapalıyken de çalışır, Flow'un kendi Agent'ına erişiminiz olmasa da.">Connect Claude, ChatGPT or Gemini once: one link, no code. Then say what you want, and the extension makes the images, videos and downloads in your Chrome. It works with the panel closed, and without access to Flow's own Agent.</p>
+            <p class="muted" data-tr="Aşağıdaki 3 adımdan sonra panelde &lt;strong>Yapay zekâ bağlantısı&lt;/strong> bölümünü açın. Önerimiz Claude: ücretsiz planıyla bile bağlanır. Takılırsanız &lt;a href=&quot;/ask.html&quot;>bize sorun&lt;/a>.">After the 3 steps below, open <strong>AI connection</strong> in the panel. We recommend Claude: even its free plan can connect. Stuck? <a href="/ask.html">Ask us</a>.</p>
+            <div class="step-actions"><a class="btn btn-primary" href="/ai-connection.html" data-tr="Nasıl bağlanır?">How to connect</a></div>
+          </div>
+          <div class="mock" aria-hidden="true">
+            <div class="mock-body mock-chat">
+              <p class="tag-example" data-tr="Örnek">Example</p>
+              <div class="bubble me" data-tr="Karakterim Mia ile 8 sahne yap, en iyi 2 tanesini videoya çevir, hepsini indir.">Make 8 scenes with my character Mia, turn the best 2 into videos, then download everything.</div>
+              <div class="bubble ai" data-tr="&lt;b>Başladım.&lt;/b> 8 sahne Flow projenizde üretiliyor. Bitince 2 tanesini videoya çevirip hepsini klasöre kaydedeceğim."><b>On it.</b> 8 scenes are generating in your Flow project. Then I'll turn 2 into videos and save everything to a folder.</div>
+            </div>
+          </div>
+          <div class="ai-caps mini-grid">
+            <div class="cap"><span class="ico" aria-hidden="true">🧑</span><div><h3 data-tr="Karakteriniz hep aynı">The same character</h3><p data-tr="Karakterinizin fotoğrafını bir kez yükleyin, her sahnede o olsun.">Add your character's photo once. It goes into every scene.</p></div></div>
+            <div class="cap"><span class="ico" aria-hidden="true">🎬</span><div><h3 data-tr="Görselden videoya">Images into videos</h3><p data-tr="Resimleriniz hareket etsin: bir tanesi ya da bütün galeri.">Your pictures start to move, one or a whole gallery.</p></div></div>
+            <div class="cap"><span class="ico" aria-hidden="true">🎞️</span><div><h3 data-tr="İlk kare, son kare">Start and end frame</h3><p data-tr="İlk ve son resmi seçin, arasını Flow doldursun.">Choose the first and the last picture. Flow fills in between.</p></div></div>
+            <div class="cap"><span class="ico" aria-hidden="true">🖼️</span><div><h3 data-tr="Toplu görsel">Many pictures at once</h3><p data-tr="Bütün sahne listeniz arka arkaya üretilsin.">A whole list of scenes, one after another.</p></div></div>
+            <div class="cap"><span class="ico" aria-hidden="true">✅</span><div><h3 data-tr="Kontrol ve tekrar">Check and try again</h3><p data-tr="Yapay zekânız olmayanları görür, yeniden gönderir.">Your AI sees what failed and sends it again.</p></div></div>
+            <div class="cap"><span class="ico" aria-hidden="true">📥</span><div><h3 data-tr="Hepsini indir">Download everything</h3><p data-tr="İstediğiniz adda bir klasöre insin.">Into a folder with the name you want.</p></div></div>
+          </div>
+          <p class="fine ai-caps" data-tr="Ücretsiz: 3 yapay zekâ işi, günlük ücretsiz sınır içinde. Bilgisayar ve Chrome açık kalmalı. Kendi Google Flow kredilerinizi kullanır; sonuçlar Flow'a bağlıdır.">Free: 3 AI jobs, within the daily free limit. Keep your computer awake and Chrome open. Uses your own Google Flow credits; results depend on Flow.</p>
+        </article>
 
-        <!-- Step 1: pin -->
+        <h2 class="center setup-title" data-tr="Önce 3 küçük adım">First, 3 small steps</h2>
         <article class="card step-card split reveal" id="pin">
           <div>
             <span class="step-num" aria-hidden="true">1</span>
-            <h2 class="h3" style="font-size:1.45rem">Pin it to your toolbar</h2>
-            <p class="muted">Click the <strong>puzzle icon</strong> at the top right of Chrome, then the <strong>pin</strong> next to Auto Everything Flow. Now it's always one click away.</p>
+            <h2 class="h3" style="font-size:1.45rem" data-tr="Araç çubuğuna sabitleyin">Pin it to your toolbar</h2>
+            <p class="muted" data-tr="Chrome'un sağ üstündeki &lt;strong>yapboz simgesine&lt;/strong>, sonra Auto Everything Flow'un yanındaki &lt;strong>raptiyeye&lt;/strong> tıklayın. Artık hep elinizin altında.">Click the <strong>puzzle icon</strong> at the top right of Chrome, then the <strong>pin</strong> next to Auto Everything Flow. Now it's always one click away.</p>
           </div>
           <div class="mock" aria-hidden="true">
             <div class="mock-bar">
@@ -97,15 +133,14 @@
           </div>
         </article>
 
-        <!-- Step 2: open Flow -->
         <article class="card step-card split reveal" id="open-flow">
           <div>
             <span class="step-num" aria-hidden="true">2</span>
-            <h2 class="h3" style="font-size:1.45rem">Open Google Flow</h2>
-            <p class="muted">Open a project, or create a new one. The extension works inside your own Flow account, in the Chrome you already use.</p>
+            <h2 class="h3" style="font-size:1.45rem" data-tr="Google Flow'u açın">Open Google Flow</h2>
+            <p class="muted" data-tr="Bir proje açın ya da yenisini oluşturun. Flow zaten açıksa sayfayı bir kez yenileyin. Eklenti kendi Flow hesabınızda, kendi Chrome'unuzda çalışır.">Open a project, or create a new one. If Flow was already open, reload the page once. The extension works inside your own Flow account, in the Chrome you already use.</p>
             <div class="step-actions">
               <a class="btn btn-primary" href="https://flow.google.com/" target="_blank" rel="noopener">
-                Open Google Flow
+                <span data-tr="Google Flow'u aç">Open Google Flow</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
               </a>
             </div>
@@ -127,15 +162,14 @@
           </div>
         </article>
 
-        <!-- Step 3: sign in -->
         <article class="card step-card split reveal" id="sign-in">
           <div>
             <span class="step-num" aria-hidden="true">3</span>
-            <h2 class="h3" style="font-size:1.45rem">Open the panel and sign in</h2>
-            <p class="muted">Click the Auto Everything Flow icon — the panel opens at the side of Flow. Go to <strong>Settings › Account</strong> and click <strong>Sign in with Google</strong>.</p>
+            <h2 class="h3" style="font-size:1.45rem" data-tr="Paneli açın ve giriş yapın">Open the panel and sign in</h2>
+            <p class="muted" data-tr="Auto Everything Flow simgesine tıklayın, panel Flow'un yanında açılır. Panelin en üstünde &lt;strong>Google&lt;/strong> ya da &lt;strong>E-posta&lt;/strong> ile giriş yapın. Orada görmüyorsanız &lt;strong>Ayarlar › Hesap&lt;/strong> bölümüne bakın.">Click the Auto Everything Flow icon and the panel opens at the side of Flow. Sign in with <strong>Google</strong> or <strong>Email</strong> at the top of the panel. Not there? Look in <strong>Settings › Account</strong>.</p>
             <div class="note why">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
-              <span><strong>Why sign in?</strong> It's free and takes one click. It unlocks your 3 free AI jobs. No card, no payment details.</span>
+              <span data-tr="&lt;strong>Neden giriş?&lt;/strong> Ücretsiz. 3 ücretsiz yapay zekâ işinizi açar. Kart ya da ödeme bilgisi istenmez."><strong>Why sign in?</strong> It's free and takes one click. It unlocks your 3 free AI jobs. No card, no payment details.</span>
             </div>
           </div>
           <div class="mock" aria-hidden="true">
@@ -144,47 +178,27 @@
               <strong style="font-size:.88rem">Auto Everything Flow</strong>
             </div>
             <div class="mock-body mock-panel">
-              <div class="mock-sec">Generator <span class="faint">›</span></div>
-              <div class="mock-sec">Downloader <span class="faint">›</span></div>
-              <div class="mock-sec">AI connection <span class="pill" style="padding:2px 8px;font-size:.68rem">NEW</span></div>
-              <div class="mock-sec open">Settings <span class="faint">⌄</span></div>
-              <div style="padding:4px 4px 2px;color:var(--muted);font-weight:600">Account</div>
-              <div class="mock-btn light pulse-ring">Sign in with Google</div>
-              <div class="faint center" style="font-size:.76rem">or with email</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                <div class="mock-btn light pulse-ring">Google</div>
+                <div class="mock-btn light" data-tr="E-posta">Email</div>
+              </div>
+              <div class="mock-sec"><span data-tr="Prompt oluşturucu">Generator</span> <span class="faint">›</span></div>
+              <div class="mock-sec"><span data-tr="Yapay zekâ bağlantısı">AI connection</span> <span class="pill" style="padding:2px 8px;font-size:.68rem" data-tr="YENİ">NEW</span></div>
             </div>
           </div>
         </article>
 
-        <!-- First job -->
-        <article class="card step-card split reveal" id="first-job">
+        <article class="card step-card split reveal" id="myself">
           <div>
-            <p class="eyebrow">Your first job</p>
-            <h2 class="h3" style="font-size:1.45rem">Paste prompts, press Start</h2>
-            <p class="muted">Open <strong>Generator</strong>, paste a few prompts — one per line — and press <strong>Start Generating</strong>. Flow makes them one after another while you do something else. Then <strong>Downloader</strong> saves them all at once.</p>
+            <p class="eyebrow" data-tr="Kendim yapayım">I'll do it myself</p>
+            <h2 class="h3" style="font-size:1.45rem" data-tr="Prompt'ları yapıştırın, Başlat'a basın">Paste prompts, press Start</h2>
+            <p class="muted" data-tr="&lt;strong>Prompt oluşturucuyu&lt;/strong> açın, her satıra bir prompt yazın ve &lt;strong>Oluşturmayı Başlat&lt;/strong>'a basın. Siz başka iş yaparken Flow hepsini sırayla üretir. Sonra &lt;strong>indirici&lt;/strong> hepsini tek seferde kaydeder.">Open <strong>Generator</strong>, paste a few prompts — one per line — and press <strong>Start Generating</strong>. Flow makes them one after another while you do something else. Then <strong>Downloader</strong> saves them all at once.</p>
           </div>
           <div class="mock" aria-hidden="true">
             <div class="mock-body mock-panel">
-              <div class="mock-sec open">Generator <span class="faint">⌄</span></div>
-              <div class="mock-field">A cozy cabin in the snow at night<br>The same cabin at sunrise<br>Inside the cabin, a fire burning</div>
-              <div class="mock-btn">▶ Start Generating</div>
-            </div>
-          </div>
-        </article>
-
-        <!-- AI -->
-        <article class="card step-card split ai-card reveal" id="ai">
-          <div>
-            <p class="eyebrow">New · AI connection</p>
-            <h2 class="h3" style="font-size:1.6rem">Or just tell your AI</h2>
-            <p class="muted">Connect your AI once — Claude, ChatGPT or Gemini — paste one link, no code, no terminal. After that, write one sentence and the extension does the clicking in your Chrome: images, videos and downloads. Works with the panel closed.</p>
-            <p class="muted">In the panel, open <strong>AI connection</strong> and follow the 4 short steps. We recommend Claude: even its free plan works. Stuck? <a href="mailto:autoeverythingflow@gmail.com?subject=Connecting%20my%20AI">Ask us anything</a>.</p>
-            <p class="fine">Free: 3 AI jobs, within the daily free limit. Jobs over 50 prompts ask you once before they start. Keep your computer awake and Chrome open. Uses your own Google Flow credits.</p>
-          </div>
-          <div class="mock" aria-hidden="true">
-            <div class="mock-body mock-chat">
-              <p class="tag-example">Example</p>
-              <div class="bubble me">Make 8 images of a cozy cabin in the snow at night, turn the best 2 into videos, then download everything.</div>
-              <div class="bubble ai"><b>On it.</b> 8 images are generating in your Flow project. I'll pick 2 for videos and save all results to a folder.</div>
+              <div class="mock-sec open"><span data-tr="Prompt oluşturucu">Generator</span> <span class="faint">⌄</span></div>
+              <div class="mock-field"><span data-tr="Gece karda sıcak bir kulübe&lt;br>Aynı kulübe gün doğarken&lt;br>Kulübenin içi, şömine yanıyor">A cozy cabin in the snow at night<br>The same cabin at sunrise<br>Inside the cabin, a fire burning</span></div>
+              <div class="mock-btn" data-tr="▶ Oluşturmayı Başlat">▶ Start Generating</div>
             </div>
           </div>
         </article>
@@ -194,14 +208,23 @@
 
     <section class="section center" style="padding-top:0">
       <div class="wrap-narrow">
-        <h2 style="font-size:1.35rem">Stuck somewhere?</h2>
+        <h2 style="font-size:1.35rem" data-tr="Takıldınız mı?">Stuck somewhere?</h2>
         <div class="help-row">
-          <a href="/help.html">Help &amp; FAQ</a>
+          <a href="/help.html" data-tr="Yardım">Help &amp; FAQ</a>
+          <a href="/whats-new.html" data-tr="Yenilikler">What's new</a>
           <a href="mailto:autoeverythingflow@gmail.com">autoeverythingflow@gmail.com</a>
         </div>
       </div>
     </section>
   </main>
+  <script>
+    // The extension opens this page with ?lang=. Turkish has its own texts; every other language reads English.
+    if (/^tr\b/i.test(new URLSearchParams(location.search).get('lang') || '')) {
+      document.documentElement.lang = 'tr';
+      document.title = 'Kuruldu! — Auto Everything Flow';
+      document.querySelectorAll('[data-tr]').forEach(function (el) { el.innerHTML = el.dataset.tr; });
+    }
+  </script>
 
   <footer class="site-footer">
     <div class="wrap">

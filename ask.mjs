@@ -153,6 +153,13 @@ addEventListener('pageshow', event => { if (event.persisted) { busy = false; say
 
 async function start() {
   question.value = (store.get(DRAFT) || '').slice(0, 1000);
+  // The panel's "Report this error" opens this page with the error's code and the version after the #.
+  const report = new URLSearchParams(location.hash.slice(1)), code = (report.get('report') || '').replace(/[^\w:.-]/g, '').slice(0, 60);
+  if (code) {
+    const version = (report.get('v') || '').replace(/[^\d.]/g, '').slice(0, 12);
+    question.value = `Error in the side panel: ${code}${version ? ` (version ${version})` : ''}\nWhat I was doing: `;
+    store.set(DRAFT, question.value); history.replaceState(null, '', location.pathname + location.search);
+  }
   const back = new URL(location.href).searchParams;
   let pending = null;
   try { pending = JSON.parse(store.get(SIGN_IN)); } catch { /* damaged: treat as none */ }
