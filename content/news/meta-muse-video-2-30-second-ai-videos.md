@@ -52,11 +52,3 @@ Meta also says its videos carry **Content Seal**, an invisible watermark that he
 On paper, length is the big difference. In Google Flow, Omni Flash clips run from 3 to **15 seconds** with a paid plan, and up to 10 seconds without one. We have not tested Muse Video 2, so we can't say which one looks better, and we would be careful with anyone who decides that from a single demo.
 
 For Shorts, Reels and TikTok, 30 seconds in one piece is useful, but a strong opening still matters more. Our [vertical video guide](/guides/vertical-9-16-videos-google-flow-shorts-reels-tiktok.html) shows how we make 9:16 clips in Flow, and [these prompt tips](/guides/how-to-write-veo-prompts-that-work.html) are a good start for writing video prompts.
-
-## Sources
-
-- Meta: [Tell Your Story With New Muse Image and Video Features](https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/) (December 16, 2026)
-- Meta: [Introducing Muse Video 2 and Muse Image 2](https://research.meta.ai/blog/muse-video2-and-image2) (December 16, 2026)
-- Meta for developers: [Video generation with Muse Video 2](https://dev.meta.ai/docs/muse-video)
-- Digital Boom: [Meta launches Muse Video 2](https://adigitalboom.com/news/muse-video-2/) (December 17, 2026), for the free limit in the app
-- Google Flow Help: [models and limits](https://support.google.com/flow/answer/16352836)

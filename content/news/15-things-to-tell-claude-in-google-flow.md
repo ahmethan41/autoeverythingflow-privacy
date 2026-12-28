@@ -136,10 +136,3 @@ The same sentences work in ChatGPT (Business, Enterprise and Edu workspaces) and
 :::cta
 **Try number 4 first.** It is the quickest way to see what this can do: one sentence, a whole set of pictures. Free accounts get 3 AI jobs.
 :::
-
-## Sources
-
-- Our own tests in a Google Flow account (Pro plan) with Claude and Auto Everything Flow, December 21 and 25, 2026
-- Auto Everything Flow: [AI connection setup and limits](/ai-connection.html)
-- Google Flow Help: [Google Flow models and supported features](https://support.google.com/flow/answer/16352836)
-- Claude: [Connectors FAQ](https://claude.com/docs/connectors/faq), on adding and using connections

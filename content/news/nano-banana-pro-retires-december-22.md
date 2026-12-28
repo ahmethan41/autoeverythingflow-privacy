@@ -44,9 +44,3 @@ Nano Banana 3 accepts up to 14 reference images, so a character or product from 
 When we checked on December 17, Google listed 150 Nano Banana 3 images a day on Plus and Pro, and 20 without a plan. In our Pro account an image showed 0 credits. Details are in our [credits guide](/guides/google-flow-credits-explained.html).
 
 We don't have an Ultra plan, so we could not run a last side-by-side test of Nano Banana Pro and Nano Banana 3. If you do one, we would love to see it: [write to us](/contact.html).
-
-## Sources
-
-- Google Flow Help: [models, limits and the Nano Banana Pro retirement note](https://support.google.com/flow/answer/16352836)
-- Google: [Bringing Nano Banana 3 to Google Flow](https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3/) (December 8, 2026)
-- Our own Nano Banana 3 tests in Google Flow, December 17 to 19, 2026

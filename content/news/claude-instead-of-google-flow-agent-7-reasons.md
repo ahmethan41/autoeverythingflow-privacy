@@ -36,7 +36,7 @@ Flow's Agent can also make several versions of a picture at once, but it is a co
 
 ## 3. You can start it from your phone
 
-Claude's phone app can [use connections you have already added](https://claude.com/docs/connectors/faq) on the web. So you can type "make 20 pictures for tomorrow's video" on the bus, and the computer at home does the work. The computer has to be awake with Chrome open.
+Claude's phone app can use connections you have already added on the web. So you can type "make 20 pictures for tomorrow's video" on the bus, and the computer at home does the work. The computer has to be awake with Chrome open.
 
 ## 4. You pick the settings, every picture follows them
 
@@ -54,7 +54,7 @@ Flow can download a whole project as one ZIP. That is handy too, but the files a
 
 ## 7. It doesn't use up your Agent queries
 
-Google gives every AI plan a [daily limit of Agent queries](https://support.google.com/flow/answer/17093911) and doesn't publish the number. Jobs from Claude go through Flow's **normal prompt box**, not through the Agent, so they don't touch that limit.
+Google gives every AI plan a daily limit of Agent queries and doesn't publish the number. Jobs from Claude go through Flow's **normal prompt box**, not through the Agent, so they don't touch that limit.
 
 Two other limits still count: your Flow credits, and the message limit of your own AI app.
 
@@ -85,10 +85,3 @@ Claude works on **every plan, even the free one**. ChatGPT needs a Business, Ent
 :::cta
 **Give your AI a pair of hands.** Install the free extension, paste one link into Claude, approve it, and say what you want. No code. The [setup page](/ai-connection.html) shows every click.
 :::
-
-## Sources
-
-- Google Flow Help: [Use the Google Flow Agent](https://support.google.com/flow/answer/17093911), checked December 25, 2026
-- Google: [A more helpful creative agent in Google Flow](https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/) (December 15, 2026)
-- Claude: [Connectors FAQ](https://claude.com/docs/connectors/faq), on using connections in the phone apps
-- Our own tests in a Google Flow account (Pro plan), December 21 and 25, 2026

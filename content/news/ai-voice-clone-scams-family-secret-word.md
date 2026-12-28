@@ -48,8 +48,3 @@ The FBI also recommends limiting recordings of your voice and pictures of your f
 ## Send this to one person
 
 Think of the relative who always answers unknown numbers. Call them today, agree on a word, and laugh about how silly it is. Silly words are the easiest to remember.
-
-## Sources
-
-- FBI Internet Crime Complaint Center: [2025 IC3 Annual Report](https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf), pages 39 and 40
-- FBI Internet Crime Complaint Center: [Criminals Use Generative Artificial Intelligence to Facilitate Financial Fraud](https://www.ic3.gov/PSA/2024/PSA241203) (December 3, 2024)

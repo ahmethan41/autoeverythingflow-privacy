@@ -123,9 +123,3 @@ Like it? **Pro** ($5.99 a month) takes the extension's limits away, so your AI c
 :::cta
 **Your next project is one sentence away.** Add the free extension to Chrome, connect your AI and send your first request.
 :::
-
-## Sources
-
-- Claude Help: [Get started with custom connectors using remote MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
-- OpenAI Help: [Connecting custom MCP servers in ChatGPT](https://help.openai.com/en/articles/12584461-developer-mode-and-full-mcp-connectors-in-chatgpt-beta)
-- Google Help: [Connect and manage custom apps for Gemini Apps](https://support.google.com/gemini/answer/17209137)

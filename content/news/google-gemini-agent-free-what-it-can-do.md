@@ -47,9 +47,3 @@ We found no fixed number of free tasks on Google's help pages. The agent shares 
 ## Not in your country?
 
 We have not been able to test the agent ourselves, so this post is based on Google's pages and on reporting by Android Central. In the meantime, there is another kind of AI help for creative work: [our guide](/guides/connect-chatgpt-claude-gemini-to-google-flow.html) shows how to let an AI app run your image and video jobs in Google Flow.
-
-## Sources
-
-- Google: [Gemini release notes](https://gemini.google/release-notes/) (December 14, 2026)
-- Gemini Help: [the Gemini agent](https://support.google.com/gemini/answer/19051148?hl=en) and [usage limits](https://support.google.com/gemini/answer/16275805?hl=en)
-- Android Central: [Google's most powerful Gemini upgrade yet is now rolling out for free](https://www.androidcentral.com/apps-software/ai/gemini-agent-now-available) (December 17, 2026)

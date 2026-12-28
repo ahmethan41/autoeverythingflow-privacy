@@ -488,14 +488,14 @@ ${guides.filter(g => g.meta.category === c).sort(byNewest).map(g => newsCard(g, 
 // ---------- news: what changed in Google Flow, tested in a real account ----------
 for (const n of news) {
   const { meta } = n;
-  // "tested:" = we tried it in our own Flow account. "checked:" = AI news written from the linked sources.
+  // "tested:" = we tried it in our own Flow account. "checked:" = AI news written from public announcements and reports.
   for (const key of ['published', 'updated']) if (!meta[key]) throw Error(`${n.slug}: missing ${key}`);
   if (!meta.tested === !meta.checked) throw Error(`${n.slug}: needs either tested: or checked:`);
   [meta.published, meta.updated, meta.tested || meta.checked].forEach(isoDate);
   const { html } = markdown(n.body);
   const path = docPath(n);
   n.path = path;
-  const dates = `Published ${niceDate(meta.published)}${meta.updated !== meta.published ? ` · Updated ${niceDate(meta.updated)}` : ''} · ${meta.tested ? `Tested in Google Flow on ${niceDate(meta.tested)}` : `Sources checked on ${niceDate(meta.checked)}`}`;
+  const dates = `Published ${niceDate(meta.published)}${meta.updated !== meta.published ? ` · Updated ${niceDate(meta.updated)}` : ''} · ${meta.tested ? `Tested in Google Flow on ${niceDate(meta.tested)}` : `Facts checked on ${niceDate(meta.checked)}`}`;
   const cover = imageSize(meta.image);
   const keep = [...new Set([...relatedDocs(meta.related), ...feed])].filter(d => d !== n).slice(0, 3);
   const body = `    <article class="section guide news-post">
@@ -510,7 +510,7 @@ for (const n of news) {
 ${html}
         </div>
 ${EXTENSION_BOX}
-        <p class="fine guide-disclaimer">This is independent news coverage. It is not made or endorsed by ${meta.tested ? `Google. Features, limits and prices in Google Flow change often; this post describes what we saw in our own Flow account on ${niceDate(meta.tested)}.` : `any company named here. It was researched and drafted with AI tools from the sources listed above, and describes what they said on ${niceDate(meta.checked)}. See <a href="/editorial-policy.html">how we write news</a>.`} Spotted something out of date? <a href="/contact.html">Tell us</a>.</p>
+        <p class="fine guide-disclaimer">This is independent news coverage. It is not made or endorsed by ${meta.tested ? `Google. Features, limits and prices in Google Flow change often; this post describes what we saw in our own Flow account on ${niceDate(meta.tested)}.` : `any company named here. It was researched and drafted with AI tools from public announcements and reports, and describes what they said on ${niceDate(meta.checked)}. See <a href="/editorial-policy.html">how we write news</a>.`} Spotted something out of date? <a href="/contact.html">Tell us</a>.</p>
       </div>
     </article>
 ${keep.length ? `    <section class="news-keep" aria-labelledby="keep-reading">
@@ -540,7 +540,7 @@ if (showNews) {
         <header class="news-index-head">
           <p class="eyebrow"><span class="news-live-dot" aria-hidden="true"></span>Flow News</p>
           <h1>AI and Google Flow news</h1>
-          <p class="lead muted">The AI stories people are talking about, explained in plain words with links to the sources, and what's new in Google Flow, Veo and Nano Banana, tested in a real Flow account.</p>
+          <p class="lead muted">The AI stories people are talking about, explained in plain words, and what's new in Google Flow, Veo and Nano Banana, tested in a real Flow account.</p>
         </header>
 ${leadStory(top, 'news-index-lead')}
 ${more.length ? `        <h2 class="news-section-title">More news</h2>
@@ -555,7 +555,7 @@ ${[...guides].sort(byNewest).slice(0, 6).map(d => newsCard(d, 'news-index-guides
       </div>
     </section>`;
   const jsonld = [breadcrumb([['Home', '/'], ['News', '/news/']])];
-  outputs.set('news/index.html', shell({ page: 'news', path: '/news/', title: 'AI and Google Flow News, Explained and Tested | Auto Everything Flow', description: "The AI stories people are talking about, in plain words with sources, plus what's new in Google Flow, Veo and Nano Banana, tested in a real account.", jsonld, body, showGuides, ogType: 'website', image: ogOf(top.meta.image), ticker: true, largePreview: true }));
+  outputs.set('news/index.html', shell({ page: 'news', path: '/news/', title: 'AI and Google Flow News, Explained and Tested | Auto Everything Flow', description: "The AI stories people are talking about, in plain words, plus what's new in Google Flow, Veo and Nano Banana, tested in a real account.", jsonld, body, showGuides, ogType: 'website', image: ogOf(top.meta.image), ticker: true, largePreview: true }));
 }
 
 for (const p of pages) {

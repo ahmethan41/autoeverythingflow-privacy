@@ -45,8 +45,3 @@ The authors themselves say they do not want people to conclude that they should 
 ## Try the small version
 
 You don't need a blocker or $80. For one week, pick one kind of question you normally give to AI, such as what to cook, what to watch or how to fix something, and **ask a person instead**. Keep AI for the rest. The worst that can happen is a longer phone call.
-
-## Sources
-
-- Zhao and others: [AI Deactivation Reduces Loneliness and Increases Social Interaction](https://arxiv.org/abs/2611.25263) (arXiv preprint, November 18, 2026)
-- PsyPost: [A two-week break from ChatGPT reduces loneliness and boosts in-person socializing](https://www.psypost.org/a-two-week-break-from-chatgpt-reduces-loneliness-and-boosts-in-person-socializing-stanford-led-experiment-finds/) (December 4, 2026)

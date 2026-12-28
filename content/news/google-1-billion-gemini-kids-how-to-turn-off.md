@@ -54,10 +54,3 @@ No. The penalty goes to the US Treasury, as Fortune points out. For comparison, 
 ## Three minutes well spent
 
 Turning a switch off is only half of it. Ask your child what they use AI for. "Homework", "stories" and "someone to talk to" are three very different answers, and each one needs a different conversation.
-
-## Sources
-
-- Federal Trade Commission: [Google to pay record $1 billion over children's privacy charges](https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law) (December 16, 2026)
-- Google: [Providing schools and parents controls for AI products](https://blog.google/products-and-platforms/products/education/ai-products-controls/) (December 16, 2026)
-- Google For Families Help: [Guide your child's Gemini Apps experience](https://support.google.com/families/answer/16109150)
-- Fortune: [What is the Google FTC $1 billion settlement?](https://fortune.com/2026/12/16/what-is-the-google-ftc-1-billion-settlement-coppa-gemini-ai-mode-schools/) (December 16, 2026)

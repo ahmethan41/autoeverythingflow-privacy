@@ -135,9 +135,3 @@ Each AI company decides which of its plans may add a custom connection like this
 ## Try it
 
 Setting it up takes a few minutes. The [AI connection page](/ai-connection.html) walks you through the four steps, and [this guide](/guides/connect-chatgpt-claude-gemini-to-google-flow.html) covers each AI app in detail. Then ask for something small first, like four images, and watch Flow fill up on its own.
-
-## Sources
-
-- Our own test in a Google Flow account (Pro plan), with Claude and Auto Everything Flow 9.4, December 21, 2026
-- Auto Everything Flow: [AI connection setup and limits](/ai-connection.html)
-- Google Flow Help: [Google Flow models and supported features](https://support.google.com/flow/answer/16352836)

@@ -51,9 +51,3 @@ A viral clip shows the attempt that worked. It rarely shows the failures, the pr
 - **Typing a PIN?** Cover your hand, as you would at a cash machine. A longer code is better than four digits.
 - **Throwing away documents?** A shredder that makes small pieces is still far better than no shredder.
 - **Seeing an amazing AI clip?** Ask three things: who posted it first, how many tries did it take, and what happened before the video started?
-
-## Sources
-
-- The Next Web: [Viral clips turn GPT-6.3 Astra into a spy tool, and some of it holds up](https://thenextweb.com/news/gpt-6-3-astra-privacy-viral-clips-pin-shredded-documents) (December 20, 2026)
-- AI Parabellum: [GPT-6.3 Astra surveillance claims tested](https://aiparabellum.com/gpt-63-astra-viral-surveillance-claims-tested/) (December 18, 2026), the source of the view count
-- The Verge: [the original test](https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine). We could not open this page ourselves, so its results are described here from the two reports above.

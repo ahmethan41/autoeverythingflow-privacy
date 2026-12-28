@@ -42,8 +42,3 @@ Anthropic told CBS News that it supports strong government oversight and indepen
 The first thing to watch is the request for an early order, which could limit some of the companies while the case goes on. The word "high-risk" will matter too, because everything depends on which models it covers. Big cases like this one can take years.
 
 Until then, this is the interesting part: the question "should we slow down?" has moved from conference stages and open letters to a courtroom, where someone has to answer it.
-
-## Sources
-
-- CBS News: [4 states sue Anthropic, OpenAI and others](https://www.cbsnews.com/news/states-sue-ai-companies-high-risk-ai-openai-anthropic-google/) (updated December 18, 2026)
-- Tech Policy Press: [Four States Sue to Halt "High-Risk AI"](https://techpolicy.press/four-states-sue-to-halt-high-risk-ai) (December 20, 2026)

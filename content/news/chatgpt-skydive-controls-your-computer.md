@@ -51,9 +51,3 @@ Our advice: close your bank, your email and your password manager first. Don't s
 Pick tasks that are boring, easy to check and harmless if they go wrong: sorting a downloads folder, filling a spreadsheet from a list, or changing the same setting in many places. Save the holiday shopping for your own hands.
 
 If your repetitive clicks happen in Google Flow, you can also [connect an AI app to Flow](/guides/connect-chatgpt-claude-gemini-to-google-flow.html) with our extension.
-
-## Sources
-
-- OpenAI: [Meet Skydive](https://openai.com/index/meet-skydive/) (December 14, 2026, updated December 18)
-- OpenAI Help Center: [Skydive holiday promo](https://help.openai.com/en/articles/20001753-skydive-holiday-promo)
-- SiliconANGLE: [OpenAI launches Skydive](https://siliconangle.com/2026/12/14/openai-launches-skydive-a-faster-real-time-way-for-chatgpt-to-operate-a-mac/) (December 14, 2026)

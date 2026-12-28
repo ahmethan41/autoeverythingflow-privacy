@@ -114,9 +114,3 @@ You need Chrome on a computer, a Google Flow account, the free extension and Cla
 :::cta
 **Bedtime is in two hours?** Connect Claude, copy the request above and change the animal. No code, no prompt writing.
 :::
-
-## Sources
-
-- Our own test in a Google Flow account (Pro plan) with Claude and Auto Everything Flow, December 25, 2026
-- Google Help: [Google Flow models and supported features](https://support.google.com/flow/answer/16352836)
-- Auto Everything Flow: [AI connection setup and limits](/ai-connection.html)

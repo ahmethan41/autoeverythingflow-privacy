@@ -85,10 +85,3 @@ Our take after using both:
 - **Use the classic prompt box** when you want a specific model, aspect ratio and number of results, when you are making many separate images or clips, or when you want to know exactly how many credits each step will use.
 
 Nothing stops you from mixing them: plan a project with the Agent, then switch it off to remake one shot exactly the way you want.
-
-## Sources
-
-- Google: [A more helpful creative agent in Google Flow](https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/) (December 15, 2026)
-- Google Flow Help: [Use the Google Flow Agent](https://support.google.com/flow/answer/17093911)
-- Google Flow Help: [Google Flow models and supported features](https://support.google.com/flow/answer/16352836)
-- Our own check in a Google Flow account (Pro plan, not Ultra), December 21, 2026

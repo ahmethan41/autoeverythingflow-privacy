@@ -62,8 +62,3 @@ We did not test everything in this first look, but this is what the editor offer
 - **Fix, don't redo.** A wrong word, a wrong color, an extra object: you can now fix one thing without losing a picture you like.
 - **Text is editable.** For signs, labels and posters, this is the biggest change. Our [product photo guide](/guides/consistent-product-photos-nano-banana-google-flow.html) suggests fixing small label errors with Edit; this is the tool for it.
 - **It keeps a history.** If an edit goes wrong, the earlier version is still there.
-
-## Sources
-
-- Google: [Bringing Nano Banana 3 to Google Flow](https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3/) (December 8, 2026)
-- Our own test in Google Flow on December 17, 2026, on a Google AI Pro plan

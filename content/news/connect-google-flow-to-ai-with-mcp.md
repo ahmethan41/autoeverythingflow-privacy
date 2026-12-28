@@ -108,10 +108,3 @@ The extension is free, and free accounts get **3 AI jobs** to try the connection
 :::cta
 **Your AI already writes the prompts. Let it press the buttons too.** Install the free extension, paste one link, and send your first request.
 :::
-
-## Sources
-
-- Claude Help: [Get started with custom connectors using remote MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
-- OpenAI Help: [Connecting custom MCP servers in ChatGPT](https://help.openai.com/en/articles/12584461-developer-mode-and-full-mcp-connectors-in-chatgpt-beta)
-- Google Help: [Connect and manage custom apps for Gemini Apps](https://support.google.com/gemini/answer/17209137)
-- Our own tests in a Google Flow account (Pro plan) with Claude, December 21 and 25, 2026

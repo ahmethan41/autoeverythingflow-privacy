@@ -45,10 +45,3 @@ A week-old file on GitHub can't meet them. When another AI-assisted Riemann proo
 ## Why this matters if you hated math at school
 
 The same question is coming to other jobs. If an AI hands you an answer that passes every test but nobody can explain, do you use it? Mathematicians are among the first to face it in public, with a problem people know by name.
-
-## Sources
-
-- OpenAI on GitHub: [openai/math](https://github.com/openai/math) and its [release history](https://github.com/openai/math/blob/main/history.md)
-- The Decoder: [Math professor on OpenAI's extended Riemann hypothesis proof](https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/) (December 13, 2026)
-- Clay Mathematics Institute: [Rules for the Millennium Prize Problems](https://www.claymath.org/millennium-problems/rules/)
-- Wikipedia: [OpenAI bulk release of mathematical papers](https://en.wikipedia.org/wiki/OpenAI_bulk_release_of_mathematical_papers)

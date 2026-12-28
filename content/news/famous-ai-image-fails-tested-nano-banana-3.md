@@ -171,11 +171,3 @@ A whole cheese pizza seen from directly above, cut from the center like a seven-
 ## How we tested
 
 We used Google Flow on a Google AI Pro plan on December 19, 2026. Every image was 16:9, with Nano Banana 3 at 1k and Medium thinking. Flow showed 0 credits for every image. We did not swap any first result for a better one. One extra image was left out of the score, because two prompts were sent together by mistake. Ten prompts are a fun check and not a benchmark, so your results will differ. The prompts above are complete, so you can copy them and try.
-
-## Sources
-
-- Google: [Bringing Nano Banana 3 to Google Flow](https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3/) (December 8, 2026)
-- Luca Cazzaniga: [It's Always 10:10: Reference Images Break a Bias That Prompts Only Dent](https://arxiv.org/abs/2610.11320) (arXiv preprint, October 8, 2026)
-- Digital Camera World: [Why are AI-generated images of clocks always set to 10 past 10?](https://www.digitalcameraworld.com/tech/artificial-intelligence/why-are-ai-generated-images-of-clocks-always-set-to-10-past-10-i-think-i-know-the-answer) (January 15, 2025)
-- Futura: [Why can't AI draw a perfectly full glass of wine?](https://www.futura-sciences.com/en/why-cant-ai-draw-a-perfectly-full-glass-of-wine-the-shocking-reason_35460/) (July 10, 2026)
-- Our own test in Google Flow on December 19, 2026
