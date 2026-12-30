@@ -3,6 +3,15 @@
   "rewrites": [
     { "source": "/bye/:reason", "destination": "/bye.html" }
   ],
+  "redirects": [
+    {
+      "source": "/connect/claude",
+      "destination": "https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Auto%20Everything%20Flow&connectorUrl=https%3A%2F%2Fkjgskmhpqqrsejxhbofn.supabase.co%2Ffunctions%2Fv1%2Fmcp",
+      "permanent": false
+    },
+    { "source": "/connect/codex", "destination": "https://learn.chatgpt.com/docs/app", "permanent": false },
+    { "source": "/connect/antigravity", "destination": "https://antigravity.google/download", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/(welcome|goodbye|bye|ai-connection|whats-new|index)(\\.html)?",

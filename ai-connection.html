@@ -77,6 +77,7 @@
         <nav class="toc" aria-label="On this page">
           <a href="#setup">Setup</a>
           <a href="#say">What to say</a>
+          <a href="#character">Your character</a>
           <a href="#limits">Limits</a>
           <a href="#trouble">Troubleshooting</a>
           <a href="#plans">Which plans</a>
@@ -173,12 +174,27 @@
         <p>Talk normally. A few ideas:</p>
         <div class="grid-2">
           <div class="bubble me" style="max-width:none">Write 20 scenes for a story about a fox who learns to swim, one image each, 16:9.</div>
-          <div class="bubble me" style="max-width:none">Use my saved character Mia in 10 scenes of her day in Paris.</div>
+          <div class="bubble me" style="max-width:none">Make 10 scenes with my character Mia: her day in Paris.</div>
           <div class="bubble me" style="max-width:none">Turn images 1 to 4 into 8-second videos with slow camera moves.</div>
           <div class="bubble me" style="max-width:none">Make a video that starts on image 2 and ends on image 5.</div>
           <div class="bubble me" style="max-width:none">Which prompts failed? Retry them, then download everything into a folder called Fox story.</div>
           <div class="bubble me" style="max-width:none">Open my project called Winter ad and show me which Flow models I can use.</div>
         </div>
+      </div>
+    </section>
+
+    <section class="section prose" id="character">
+      <div class="wrap-narrow">
+        <h2>Give your AI your character</h2>
+        <p>Your own face, your pet, a hero you drew: one photo is enough for all your scenes.</p>
+        <ol class="steps-list">
+          <li>In the side panel, open <strong>Generator</strong> and switch on <strong>🎭 Character Image</strong>.</li>
+          <li>Press <strong>📷 Add a character photo</strong>, choose the photo and give it a name, for example <em>Mia</em>. You do this once; it works in all your Flow projects.</li>
+          <li>Tell your AI: <em>Make 10 scenes with my character Mia.</em> The extension puts the photo into every prompt.</li>
+        </ol>
+        <p><strong>Not in the chat:</strong> AI apps can't pass a photo from the chat on to Google Flow, so add it in the side panel. Use only photos you have permission for.</p>
+        <figure style="margin:20px 0 0"><img style="width:100%;height:auto;border-radius:16px" src="/assets/img/one-character-three-scenes.webp" alt="One character, three scenes: a portrait of a man in a yellow raincoat, and the same man reading in a library, on a pier with seagulls and cooking in a kitchen" width="960" height="600" loading="lazy" decoding="async">
+          <figcaption class="fine" style="margin-top:8px">Our test in Google Flow, 30 December 2026: we gave only the picture and the three places, not the looks. The man is AI-made.</figcaption></figure>
       </div>
     </section>
 
@@ -211,6 +227,8 @@
           <dd>In your AI app, disconnect and connect it again (Step 4). If you removed the app from the extension's app list, connect again too.</dd>
           <dt>Your AI can't find the tools</dt>
           <dd>Start a new chat and check that the connection is turned on for it (Claude: + › Connectors; ChatGPT: type @ and pick it).</dd>
+          <dt>I sent a photo in the chat, but it isn't in the pictures</dt>
+          <dd>AI apps can't pass a photo from the chat on to Google Flow. <a href="#character">Add it once in the side panel</a> and tell your AI its name.</dd>
           <dt>A job failed</dt>
           <dd>Your AI gets the reason and usually knows what to do. If not, check the side panel and <a href="/help.html">contact us</a>.</dd>
         </dl>
@@ -266,7 +284,7 @@
         <p>For the technically curious. Tools that change something in Flow work for Pro accounts and for free trial jobs.</p>
         <div class="tools">
           <div><code>get_status</code><span>Is everything ready? Plan, extension, open project.</span></div>
-          <div><code>list_characters</code><span>Characters saved in the extension.</span></div>
+          <div><code>list_characters</code><span>The characters you saved with a photo and a name.</span></div>
           <div><code>get_flow_settings</code><span>Models, aspect ratios, lengths and credit cost Flow offers.</span></div>
           <div><code>generate_images</code><span>Send image prompts to the open project.</span></div>
           <div><code>generate_videos</code><span>Send text-to-video prompts.</span></div>

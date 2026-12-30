@@ -205,7 +205,7 @@
         <div class="say reveal" data-tabs>
           <div class="say-list" role="tablist" aria-label="Examples">
             <button role="tab" id="t-batch" aria-controls="p-batch" aria-selected="true">🖼️ A batch of images</button>
-            <button role="tab" id="t-char" aria-controls="p-char" aria-selected="false" tabindex="-1">🧑 The same character</button>
+            <button role="tab" id="t-char" aria-controls="p-char" aria-selected="false" tabindex="-1">🎭 Your own character</button>
             <button role="tab" id="t-video" aria-controls="p-video" aria-selected="false" tabindex="-1">🎬 Images into videos</button>
             <button role="tab" id="t-frames" aria-controls="p-frames" aria-selected="false" tabindex="-1">🎞️ Start and end frames</button>
             <button role="tab" id="t-dl" aria-controls="p-dl" aria-selected="false" tabindex="-1">📥 Check, retry, download</button>
@@ -221,11 +221,11 @@
               </ol>
             </div>
             <div role="tabpanel" id="p-char" aria-labelledby="t-char" hidden>
-              <div class="bubble me">Use my saved character Mia in 10 scenes of her day in Paris.</div>
+              <div class="bubble me">Make 10 scenes with my character Mia: her day in Paris.</div>
               <ol>
-                <li>Your AI reads the characters saved in the extension.</li>
-                <li>It writes 10 scenes with Mia.</li>
-                <li>The extension attaches Mia's reference image before each prompt.</li>
+                <li>You add Mia's photo once in the side panel and give it a name.</li>
+                <li>Your AI writes 10 scenes with her.</li>
+                <li>The extension puts her photo into every prompt, so she is the same in each scene.</li>
               </ol>
             </div>
             <div role="tabpanel" id="p-video" aria-labelledby="t-video" hidden>
@@ -364,10 +364,11 @@
 
         <div class="feature reveal">
           <div>
-            <h3 style="font-size:1.4rem">Name a character once. Reuse it in every prompt.</h3>
-            <p>Give the character's name from your Flow project and the extension attaches its reference image before each prompt, so the same person appears across scenes. Final results depend on Google Flow.</p>
+            <h3 style="font-size:1.4rem">Give your AI your character</h3>
+            <p>Add a photo once in the side panel and give it a name. Then tell your AI "Make 10 scenes with my character Mia". The extension puts the photo into every prompt, so the same person, animal or figure is in every scene. It works without an AI too.</p>
+            <p class="fine" style="margin-top:10px">Our test in Google Flow: we gave only the picture and the three places, not the looks. The man is AI-made. Results depend on Google Flow.</p>
           </div>
-          <figure class="feature-media" style="margin:0"><img src="/assets/img/character.webp" alt="Flow's add menu finding a saved character reference by name" width="960" height="600" loading="lazy" decoding="async"></figure>
+          <figure class="feature-media" style="margin:0"><img src="/assets/img/one-character-three-scenes.webp" alt="One character, three scenes: a portrait of a man in a yellow raincoat, and the same man reading in a library, on a pier with seagulls and cooking in a kitchen" width="960" height="600" loading="lazy" decoding="async"></figure>
         </div>
 
         <div class="feature reveal">
