@@ -10,6 +10,8 @@ const ALLOWED_HTTPS_HOSTS = Object.freeze({
   'claude.ai': 'Claude', 'claude.com': 'Claude',
   'chatgpt.com': 'ChatGPT', 'chat.openai.com': 'ChatGPT',
   'gemini.google.com': 'Gemini',
+  // One address for the Antigravity app, IDE and command line, one for its remote agents.
+  'antigravity.google': 'Google Antigravity', 'antigravity.google.com': 'Google Antigravity',
 });
 const LOOPBACK_HOSTS = Object.freeze(['localhost', '127.0.0.1', '[::1]']);
 
@@ -225,7 +227,7 @@ export async function startConsent(env = globalThis) {
       nextSteps.hidden = !label || !newAccounts.has(key());
       setStage('consent');
       title.textContent = label ? `Connect ${label}?` : 'This app is not supported';
-      show(label ? 'Review what this AI app will be able to do, then approve or deny.' : 'Only Claude, ChatGPT and Gemini can connect. Deny this request.');
+      show(label ? 'Review what this AI app will be able to do, then approve or deny.' : 'Only Claude, ChatGPT, Codex, Gemini and Antigravity can connect. Deny this request.');
     }, 'Sign-in could not be verified. Please try again.');
   });
 
