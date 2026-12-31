@@ -20,7 +20,7 @@
 //
 // Markdown supported: ## / ### headings, paragraphs, - and 1. lists, **bold**, *italic*,
 // `code`, [text](url), ![alt](src "caption"), > notes, ``` code ``` and ```prompt ``` blocks
-// (a prompt block gets a Copy button), | tables |, and one ":::cta" ... ":::" block per guide
+// (a prompt block gets a Copy button; ```copy ``` is the same for commands and settings), | tables |, and one ":::cta" ... ":::" block per guide
 // (a short, topic-matched box with the "Add to Chrome" button).
 
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
@@ -130,8 +130,8 @@ function markdown(src) {
       while (i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i++]);
       i++;
       const code = buf.join('\n');
-      if (kind === 'prompt') {
-        out.push(`<div class="prompt-card"><pre>${esc(code)}</pre><button class="btn btn-sm" type="button" data-copy="${esc(code)}"><span data-copy-label>Copy prompt</span></button></div>`);
+      if (kind === 'prompt' || kind === 'copy') {
+        out.push(`<div class="prompt-card"><pre>${esc(code)}</pre><button class="btn btn-sm" type="button" data-copy="${esc(code)}"><span data-copy-label>${kind === 'copy' ? 'Copy' : 'Copy prompt'}</span></button></div>`);
       } else {
         out.push(`<pre class="code"><code>${esc(code)}</code></pre>`);
       }

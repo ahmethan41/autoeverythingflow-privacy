@@ -625,3 +625,4 @@ pre.code { background: var(--surface); border: 1px solid var(--line); border-rad
 .updates h2 { font-size: 1.05rem; margin: 0; }
 .updates ul { flex: 1 1 320px; margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; color: var(--muted); font-size: .92rem; }
 .updates li b { display: inline-block; margin-inline-end: 6px; padding: 1px 8px; border-radius: 7px; background: rgba(167, 139, 250, .18); color: var(--brand-3); font-size: .8rem; }
+.guide-body pre code { background: none; padding: 0; }
