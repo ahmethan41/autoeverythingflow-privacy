@@ -14,6 +14,10 @@ Fixing one detail in an AI image used to mean writing a new prompt and hoping th
 
 > **In short:** open an image, click **Edit**, and use **Select** to click an object. Flow names the object, and offers **Edit**, **Extract**, **Color** and **Remove** for it. Changes are queued, and **Apply** makes them all at once. Our text change took about half a minute, left the rest of the image as it was, and our credit balance did not move.
 
+:::cta
+**Ten pictures to make, not one to fix?** Paste the prompts into our free Chrome extension, one per line, and it sends them to Flow for you.
+:::
+
 ## What Google says it does
 
 Google's announcement describes the editor as web-only, with precise object selection and manipulation, native color and text controls, object extraction, and batch editing of up to five images. Google AI Pro and Ultra subscribers get more advanced capabilities.

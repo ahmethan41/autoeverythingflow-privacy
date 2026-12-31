@@ -2,7 +2,7 @@
 title: Google Flow MCP: How to Automate Images and Videos With ChatGPT
 description: What MCP is, how it lets ChatGPT run Google Flow for you, and a step-by-step first project: from one request to numbered images and videos.
 published: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-31
 checked: 2026-12-27
 tag: How-to
 image: /assets/img/news/google-flow-mcp-chatgpt-automate-images-videos-cover.webp
@@ -15,6 +15,10 @@ What if you could type “make a 10-scene video about a fox exploring a winter f
 This guide explains what MCP is, how it connects ChatGPT to Flow, and how to run your first automated project.
 
 *Full disclosure: we make Auto Everything Flow, a Chrome extension for Google Flow that is mentioned below. It is not a Google product. We explain how to do each step by hand first.*
+
+:::cta
+**Works with personal ChatGPT plans too.** Our free Chrome extension has a button for Codex, which is inside the ChatGPT app on your computer. The setup text is already written.
+:::
 
 ## What is MCP?
 
@@ -30,12 +34,12 @@ The usual setup has three parts:
 2. **A browser extension** that can drive Flow: submit prompts, switch between image and video mode, read progress and download files.
 3. **An MCP connection** between that extension and your AI assistant.
 
-Our extension, [Auto Everything Flow](https://chromewebstore.google.com/detail/pklocmmjbncflpkopogbfoimombnkbae), follows this pattern. Its “AI connection” works with ChatGPT (Business, Enterprise and Edu workspaces), Claude and Gemini. Your generations still run in your own Flow account and use your own credits.
+Our extension, [Auto Everything Flow](https://chromewebstore.google.com/detail/pklocmmjbncflpkopogbfoimombnkbae), follows this pattern. Its “AI connection” works with Codex, which is inside the ChatGPT app on every plan, with Claude and with Google’s Antigravity. ChatGPT in the browser can connect on Business, Enterprise and Edu workspaces. Your generations still run in your own Flow account and use your own credits.
 
 ## Step-by-step: your first ChatGPT-to-Flow project
 
-1. **Install and switch on the connection.** Install the extension, open it and turn on its AI connection, following the tool’s own instructions.
-2. **Add the connector in ChatGPT.** Add the tool as a connector in your ChatGPT workspace. OpenAI allows custom MCP connections on Business, Enterprise and Edu plans, and an admin may need to add or allow it first. On Free, Go, Plus or Pro, see [How to Connect Google Flow to ChatGPT](/guides/connect-google-flow-to-chatgpt.html) for the way that works on every plan.
+1. **Install and switch on the connection.** Install the extension, open its side panel and turn on the AI connection.
+2. **Connect Codex.** Press **Open in Codex**. The ChatGPT app opens with the setup text already written; send it and approve with an email code. Then start a new chat in Codex. In the browser, ChatGPT needs a Business, Enterprise or Edu workspace. [All the ways, step by step](/guides/connect-google-flow-to-chatgpt.html).
 3. **Open a Flow project.** Open an existing project or ask the assistant to create one.
 4. **Describe the outcome, not the prompts.** For example: “Create 10 vertical images for a short about a fox in a winter forest. Same fox in every scene, soft blue light, painterly style.”
 5. **Let the assistant plan.** A good assistant writes one prompt per scene and checks the available models, aspect ratios and credit costs before it starts.

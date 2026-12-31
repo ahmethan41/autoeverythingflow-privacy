@@ -21,6 +21,10 @@ There are four ways to go longer. Pick by how long your video should be:
 | The same scene, a bit longer | Extend | Yes |
 | 30 seconds to several minutes | Join clips in Scenebuilder or an editor | No |
 
+:::cta
+**Way 4 needs many clips.** Our free Chrome extension turns a whole row of pictures into clips in Flow and saves them in one folder, ready to join.
+:::
+
 ## Way 1: Change the model
 
 This is the quickest one, and many people miss it.

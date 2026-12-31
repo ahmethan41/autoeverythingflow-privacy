@@ -12,6 +12,10 @@ You made 40 images and a dozen videos in a Google Flow project, and now you want
 
 > **Quick answer:** for everything at once, open the **⋮** menu at the **top right** of the project and choose **Download project**. Flow saves the results as one ZIP file. For a single result, or a bigger upscaled size, open the **⋮** menu on that card, choose **Download** and pick a size.
 
+:::cta
+**Only some of the files, without a ZIP?** Our free Chrome extension finds the images or videos of the prompts you name and saves them straight into one folder.
+:::
+
 ## Download the whole project as a ZIP
 
 1. Open the project on flow.google.com.

@@ -3,8 +3,8 @@ title: How to Connect Claude to Google Flow, Step by Step (Free Plan Works)
 description: Add Google Flow to Claude as a connector in a few minutes, even on Claude's free plan. Every click, the first message to send, and fixes when it won't connect.
 category: AI and automation
 published: 2026-12-28
-updated: 2026-12-28
-verified: 2026-12-28
+updated: 2026-12-31
+verified: 2026-12-31
 verified_in: for accuracy
 related: connect-chatgpt-claude-gemini-to-google-flow, connect-google-flow-to-chatgpt, run-many-prompts-in-google-flow
 image: /assets/img/guides/covers/connect-claude-to-google-flow-cover.webp
@@ -13,7 +13,11 @@ show_cover: true
 ---
 Claude is very good at turning an idea into a list of scenes. Google Flow is very good at turning scenes into images and videos. Put the two together and you can write one sentence, "make 12 pictures for my bedtime story, same owl in every one", and watch Flow fill up while you do something else. This guide shows the whole setup, click by click.
 
-> **Quick answer:** install the free **Auto Everything Flow** extension and turn on **Allow AI to run jobs** in its **AI connection** menu. In Claude, go to **Customize › Connectors**, choose **Add custom connector** and paste the address from the extension. Click **Connect**, approve with the code we email you, and start asking. It works on every Claude plan, including free.
+> **Quick answer:** install the free **Auto Everything Flow** extension and turn on **Allow AI to run jobs** in its **AI connection** menu. Press **Add to Claude** there: Claude opens in your browser with the form already filled in. Click **Continue**, **Add** and **Connect**, approve with the code we email you, and start asking. It works on every Claude plan, including free.
+
+:::cta
+**Start here.** Add our free Chrome extension, press **Add to Claude** in its side panel and approve with an email code. It works on Claude's free plan too.
+:::
 
 ## Why Claude needs a connector
 
@@ -36,27 +40,24 @@ Remember which Google account you use here. You will need the same one in step 5
 
 ## Step 2: Switch on the AI connection
 
-In the side panel, open the **AI connection** menu and turn on **Allow AI to run jobs**. The menu shows your **connection address**. Copy it.
-
-> **Tip:** the address is the same for everyone, and it is also on our [AI connection page](/ai-connection.html) with a Copy button. What makes it yours is the sign-in in step 5.
+In the side panel, open the **AI connection** menu and turn on **Allow AI to run jobs**. The menu ticks off what is done and shows the next step. There is nothing to copy.
 
 ## Step 3: Add the connector in Claude
 
-1. In Claude, open **Customize › Connectors**.
-2. Click **Add custom connector**. In some layouts this sits behind a **+** or **Add** button first.
-3. Type a name you will recognise, for example **Auto Everything**.
-4. Paste the address into the server URL field. Leave the advanced settings as they are.
-5. Click **Add**.
+1. In the same menu, choose **Claude** and press **Add to Claude**. Claude opens in your browser with our name and address already filled in.
+2. Click **Continue**, then **Add**.
+
+> **By hand:** in Claude, open **Customize › Connectors**, click **+** or **Add custom connector**, type a name and paste the address from our [AI connection page](/ai-connection.html). The address is the same for everyone. What makes it yours is the sign-in in step 5.
 
 Claude shows a warning that custom connectors reach services Anthropic hasn't checked. That is normal for any connector you add by address. Our [AI connection page](/ai-connection.html) lists exactly what Claude can and can't see.
 
 ### On a Claude Team or Enterprise plan
 
-Members can't add custom connectors themselves. An owner opens **Organization settings › Connectors**, chooses **Add**, then **Custom**, pastes the same address and clicks **Add**. After that, each member finds it under **Customize › Connectors** with a **Custom** label and connects with their own account.
+Members can't add custom connectors themselves. An owner opens **Organization settings › Connectors**, chooses **Add**, then **Custom**, pastes the address from our [AI connection page](/ai-connection.html) and clicks **Add**. After that, each member finds it under **Customize › Connectors** with a **Custom** label and connects with their own account.
 
 ## Step 4: Click Connect
 
-Next to the new connector in **Customize › Connectors**, click **Connect**. Claude opens our sign-in page in a new tab.
+Next to the new connector, click **Connect**. Claude opens our sign-in page in a new tab.
 
 ## Step 5: Approve with the email code
 
@@ -108,15 +109,11 @@ Which prompts failed? Retry them, then download everything into a folder called 
 
 Claude reads the models, aspect ratios and lengths Flow offers you right now, so you don't have to remember them. More ideas are in [15 things you can tell Claude to do in Google Flow](/news/15-things-to-tell-claude-in-google-flow.html).
 
-:::cta
-**Connect Claude to Google Flow in a few minutes.** Install Auto Everything Flow, paste one address into Claude, and from then on just say what you want made. 3 AI jobs are free to try.
-:::
-
 ## Should Claude see the pictures?
 
-By default Claude gets only a short summary: how many images finished, which prompts failed, your project names. It does not see the images.
+Claude can judge the results itself ("redo the ones where the fox has two tails"). For that it gets small previews when it asks for them, while **Let my AI see the results** is on in the extension. The switch comes on together with the AI connection.
 
-If you want Claude to judge the results itself ("redo the ones where the fox has two tails"), turn on **Let my AI see the results** in the extension (version 9.5 or newer). A small preview then goes to Claude when it asks for one. It stays off until you turn it on.
+If you'd rather not share any pictures, switch it off. Claude then gets only a short summary: how many images finished, which prompts failed, your project names.
 
 ## If it doesn't connect
 
@@ -153,4 +150,4 @@ Up to 100 prompts per job. Jobs over 50 ask you once in the side panel before th
 
 ### Can I use ChatGPT or Gemini instead?
 
-Yes, on the plans that allow custom connections: ChatGPT Business, Enterprise and Edu, and Gemini on personal accounts in the US. See [how to connect ChatGPT](/guides/connect-google-flow-to-chatgpt.html) and our [comparison of all three](/guides/connect-chatgpt-claude-gemini-to-google-flow.html). Claude is the only one that works on its free plan.
+Yes. With ChatGPT, use Codex: it is inside the ChatGPT app on your computer and comes with every plan. Google's Antigravity app works too. See [how to connect ChatGPT](/guides/connect-google-flow-to-chatgpt.html) and our [comparison of all three](/guides/connect-chatgpt-claude-gemini-to-google-flow.html).

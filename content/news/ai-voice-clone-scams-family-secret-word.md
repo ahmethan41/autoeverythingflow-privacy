@@ -20,6 +20,10 @@ The FBI's Internet Crime Complaint Center counted **22,364 complaints** that men
 
 Those are only the cases people reported, and only the ones where they mentioned AI.
 
+:::cta
+**Something nicer to do with AI today:** connect Claude to our free Chrome extension, give it an idea for a story, and it makes the pictures in Google Flow.
+:::
+
 ## Choose a word that works
 
 The FBI suggests the word. The tips on choosing it are ours:

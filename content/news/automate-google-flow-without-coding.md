@@ -2,7 +2,7 @@
 title: How to Automate Google Flow Without Coding
 description: Three no-code ways to automate Google Flow: its own tools and Agent, a Chrome extension for prompt lists, and an AI assistant over MCP. Which one fits you.
 published: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-31
 checked: 2026-12-27
 tag: How-to
 image: /assets/img/news/automate-google-flow-without-coding-cover.webp
@@ -15,6 +15,10 @@ Google Flow has become one of the easiest places to make AI images and short vid
 The good news is that you do not need to write a single line of code to automate most of that work. This guide covers the three no-code routes that exist today and how to pick the right one.
 
 *Full disclosure: we make Auto Everything Flow, a Chrome extension for Google Flow that is mentioned below. It is not a Google product. We explain how to do each step by hand first.*
+
+:::cta
+**Option 2, ready to try.** Our free Chrome extension sends your whole prompt list to Flow, waits in between and downloads the results. No code.
+:::
 
 ## What “automation” means in Google Flow
 
@@ -51,7 +55,7 @@ This is the approach behind our own extension, [Auto Everything Flow](https://ch
 
 ## Option 3: Let an AI assistant run Flow
 
-The newest route is to connect an AI assistant to Flow through MCP (Model Context Protocol). Instead of writing prompts yourself, you tell ChatGPT, Claude or Gemini something like “make a 12-scene video about the history of coffee”. The assistant writes the scenes, sends them to Flow, checks progress and downloads the results. Our extension’s AI connection works with ChatGPT (Business, Enterprise and Edu workspaces), Claude and Gemini. We cover the setup step by step in [Google Flow MCP: How to Automate Images and Videos With ChatGPT](/news/google-flow-mcp-chatgpt-automate-images-videos.html).
+The newest route is to connect an AI assistant to Flow through MCP (Model Context Protocol). Instead of writing prompts yourself, you tell ChatGPT, Claude or Gemini something like “make a 12-scene video about the history of coffee”. The assistant writes the scenes, sends them to Flow, checks progress and downloads the results. Our extension’s AI connection works with Claude, with Codex in the ChatGPT app on every plan, and with Google’s Antigravity. We cover the setup step by step in [Google Flow MCP: How to Automate Images and Videos With ChatGPT](/news/google-flow-mcp-chatgpt-automate-images-videos.html).
 
 ## Which option should you choose?
 

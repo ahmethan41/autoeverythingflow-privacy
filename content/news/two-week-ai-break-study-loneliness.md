@@ -20,6 +20,10 @@ Researchers from Stanford, Carnegie Mellon and Oxford recruited **625 people in 
 
 It was not based on trust alone. A browser extension blocked 36 AI sites, and those who kept to the two-week break earned an $80 bonus.
 
+:::cta
+**Let AI do the waiting, and take the time back.** Our free Chrome extension sends your prompts to Google Flow while you do something else.
+:::
+
 ## What changed
 
 - **Loneliness** fell about half a point more than in the one-day group, on a scale from 0 to 18.

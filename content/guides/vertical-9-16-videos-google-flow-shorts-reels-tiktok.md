@@ -12,6 +12,10 @@ YouTube Shorts, Instagram Reels and TikTok are all watched on phones held uprigh
 
 > **Quick answer:** make a 9:16 image first (images cost 0 credits), then open the settings next to the prompt box, choose **Video**, **Frames** and **9:16**, put your image in **Start**, and describe the motion. Test at **360p** and a short length, then make the final at **720p**. Check the credit line before you press send.
 
+:::cta
+**Making a series?** Set Flow to 9:16 once and write one line per shot. Our free Chrome extension sends the list to your project and saves the clips in one folder.
+:::
+
 ## The workflow in one picture
 
 1. **9:16 image** with Nano Banana: 0 credits. Get the look and framing right here.
@@ -93,10 +97,6 @@ Clicking a video opens Flow's video view, with a player, a **timeline** and a bo
 ![The Google Flow video view with a vertical coffee clip, a 4-second timeline and a box to describe edits](/assets/img/guides/flow-video-editor-timeline.webp "The video view: player, timeline and an edit box.")
 
 To save the video, use the download icon at the top or the card's **⋮** menu. Flow offers a 1080p upscale in the download menu; Google's help page lists upscaling Omni clips of up to 10 seconds to 1080p at 0 credits. 1080×1920 is the common upload size for Shorts, Reels and TikTok. More in our [download guide](/guides/download-all-images-and-videos-from-google-flow.html).
-
-:::cta
-**Making a series?** Write one line per shot and send the whole list to Flow with Auto Everything Flow. It sends the prompts one after another and can download every result into one folder when they are done. Each prompt still uses your own Flow credits.
-:::
 
 ## Tips for vertical videos that work
 

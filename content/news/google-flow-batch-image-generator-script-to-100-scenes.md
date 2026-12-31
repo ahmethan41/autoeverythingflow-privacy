@@ -12,6 +12,10 @@ related: run-many-prompts-in-google-flow, generate-100-images-google-flow-withou
 ---
 A script is a list of moments. A video needs a picture for every one of them. Turning a 1,500-word script into 100 matching scenes in Google Flow is very doable, but only if you treat it as a production pipeline rather than a creative free-for-all. This guide takes you from finished script to 100 generated scenes, step by step.
 
+:::cta
+**Step 4 without the clicking.** Paste all scene prompts into our free Chrome extension and it sends the batch to Flow for you.
+:::
+
 ## Step 1: Break the script into scenes
 
 *Full disclosure: we make Auto Everything Flow, a Chrome extension for Google Flow that is mentioned below. It is not a Google product. We explain how to do each step by hand first.*

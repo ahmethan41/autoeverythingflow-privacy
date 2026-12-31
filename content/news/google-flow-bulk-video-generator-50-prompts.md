@@ -14,6 +14,10 @@ Fifty video prompts are ready, and Flow has one box. A bulk video generator send
 
 *Full disclosure: we make Auto Everything Flow, a Chrome extension that does the sending. It is not a Google product. The planning below helps you with any tool, or by hand.*
 
+:::cta
+**One paste instead of fifty.** Our free Chrome extension sends your video prompts to Flow one after another and saves the clips in one folder.
+:::
+
 ## First the price, then the button
 
 Images in Flow cost 0 credits. **Videos do not.** So look at this before anything else:

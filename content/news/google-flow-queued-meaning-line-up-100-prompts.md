@@ -12,6 +12,10 @@ related: google-flow-video-stuck-at-99, run-many-prompts-in-google-flow, google-
 ---
 People search for "Google Flow queue" for two opposite reasons. Some are **stuck in one**. Others **want one**, because they have a hundred prompts and Flow takes them one at a time. Here is the answer to both.
 
+:::cta
+**Want a real queue?** Paste your list into our free Chrome extension. It sends the next prompt by itself, so you don't have to sit there.
+:::
+
 ## Part 1: Your card says "Queued"
 
 **Queued means: Google has your request, but has not started it.** It is waiting for a free place on Google's computers. Your internet, your browser and your prompt have nothing to do with it at this point.

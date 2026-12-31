@@ -12,6 +12,10 @@ The most common complaint about AI video is that the main character looks like a
 
 > **Quick answer:** in your project, click **Characters** in the top bar, then **New character**. Describe the person, generate a portrait (and optionally a full-body image), give them a name and a voice, and click **Done**. In any prompt, type **@** and the name, and Flow uses that character as a reference.
 
+:::cta
+**The same face in every scene, without adding it each time.** Save the photo once in our free Chrome extension and it goes into every prompt. With your AI connected you also say who is in which scene.
+:::
+
 ## Why characters change between shots
 
 Each prompt in Flow is generated on its own. If you write "a woman with red hair" in one prompt and "a red-haired girl" in the next, the model makes two different people. Even the same words can give a different face each time. A saved character fixes this, because every prompt gets the same reference images instead of only a description.
@@ -83,10 +87,6 @@ Here are the two images Flow made from those prompts, on Nano Banana 2 Lite with
 ![Mira sitting by a café window holding a cup of coffee in warm afternoon light](/assets/img/guides/mira-cafe-scene.webp "Scene 2: daytime café. The face and outfit carry over.")
 
 Two images are not a scientific test, and results vary from prompt to prompt. But this is the difference a saved character makes compared with describing the person again every time.
-
-:::cta
-**Need the same character in 20 scenes?** Instead of adding them with @ before every prompt, paste all the scenes into Auto Everything Flow and give the character's name once. The extension attaches the character's reference image before each prompt and sends them to Flow one after another.
-:::
 
 ## Several characters, each in their own scenes
 

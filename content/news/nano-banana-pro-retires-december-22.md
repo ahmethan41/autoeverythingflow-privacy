@@ -14,6 +14,10 @@ Its desk is being cleared. On **December 22, 2026**, Google retires **Nano Banan
 
 > **In short:** only **Google AI Ultra** subscribers still have Nano Banana Pro in Flow, so most people will notice nothing. If you are one of them, save your prompts and reference images, and make one last batch before the 22nd. The natural next step is **Nano Banana 3**.
 
+:::cta
+**Many prompts to move to Nano Banana 3?** Paste them into our free Chrome extension, choose the new model in Flow and let it send them all.
+:::
+
 ## Are you affected?
 
 | Your plan | What changes |

@@ -16,6 +16,10 @@ The short answer: **it depends on which websites it asks for, and you can check 
 
 *Full disclosure: we make Auto Everything Flow, a Chrome extension for Google Flow. It is not a Google product. Use the same checks on ours as on any other.*
 
+:::cta
+**Put ours to the test.** Auto Everything Flow is free to try, never asks for your Google password and names every permission in its store description.
+:::
+
 ## The one line that matters most
 
 When you install an extension, Chrome shows a box with what it can do. Look for this sentence:

@@ -16,6 +16,10 @@ This guide shows how to go from a list of 100 prompts to 100 finished images in 
 
 *Full disclosure: we make Auto Everything Flow, a Chrome extension for Google Flow that is mentioned below. It is not a Google product. We explain how to do each step by hand first.*
 
+:::cta
+**Skip the copying and pasting.** Paste your list once into our free Chrome extension. It sends every prompt to Flow and waits in between.
+:::
+
 ## Step 1: Write all your prompts in one place
 
 Start outside Flow. Open a plain text file, a Google Doc or a spreadsheet and write one prompt per line. A few rules make a big difference at scale:

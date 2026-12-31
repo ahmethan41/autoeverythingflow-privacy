@@ -15,6 +15,10 @@ A text-only video prompt gives Flow a lot of freedom, and it doesn't always end 
 
 > **Quick answer:** in your Flow project, click the model name in the prompt box, choose **Video**, then **Frames**. Put your first image in **Start** and your last image in **End**, describe what happens in between, and send. **Veo 3.1 Lite** supports both a start and an end frame, at 4, 6 or 8 seconds.
 
+:::cta
+**More than one clip to make?** Tell Claude which pictures to start and end on. Through our free Chrome extension it sets up every Frames video in Flow for you.
+:::
+
 ## Which models can use an end frame
 
 Not every video model treats the end frame the same way. Here's where things stand:
@@ -110,10 +114,6 @@ Number the images in my open project. Then make videos with start and end frames
 ```
 
 The extension numbers the images in your gallery, switches Flow to **Video** with **Frames**, puts the right picture in **Start** and **End**, and starts each video in turn, up to 100 in one job. Your AI writes the motion prompt for each pair. It all runs in your own Flow account, with your own credits.
-
-:::cta
-**Storyboard in, clips out.** Tell Claude, ChatGPT or Gemini which images to start and end on, and Auto Everything Flow sets up every Frames video in Google Flow for you.
-:::
 
 ## Common questions
 

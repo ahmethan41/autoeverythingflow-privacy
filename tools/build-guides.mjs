@@ -304,16 +304,16 @@ const EXTENSION_BOX = `        <aside class="guide-cta" aria-label="About the ex
             <h2>Let a Chrome extension do the clicking</h2>
             <p>We make Auto Everything Flow, a Chrome extension that sends a whole list of prompts to Google Flow for you, downloads every result at once and can reuse a saved character in every prompt. With the AI connection, your AI app can run these jobs for you.</p>
             <ul class="guide-cta-plans">
-              <li><strong>Free:</strong> 10 generations and 10 downloads every 24 hours, plus 3 AI jobs to try.</li>
-              <li><strong>Pro, $5.99/month:</strong> no extension limits, the AI connection and auto character selection.</li>
+              <li><strong>Free:</strong> 10 generations and 10 downloads every 24 hours, by hand or through your AI. 3 AI jobs to try.</li>
+              <li><strong>Pro, $5.99/month:</strong> no extension limits on generations, downloads or AI jobs, and priority support.</li>
             </ul>
             <p class="fine">Both plans use your own Google Flow account and credits; the extension does not add Flow credits.</p>
           </div>
           <div class="guide-cta-actions">${storeButtons('guide-cta')}<a class="guide-cta-link" data-pro="guide-cta" href="/#pricing">Compare Free and Pro</a></div>
         </aside>`;
 
-// One short, topic-matched box inside a guide: a ":::cta" block in the Markdown.
-const inlineBox = text => `<aside class="guide-cta guide-cta-inline" aria-label="About the extension"><div>${text}</div><div class="guide-cta-actions">${storeButtons('guide-inline', 'Try it free')}</div></aside>`;
+// One short, topic-matched box near the top of an article: a ":::cta" block in the Markdown.
+const inlineBox = text => `<aside class="guide-cta guide-cta-inline" aria-label="About the extension"><div>${text}<p class="fine">Free plan: 10 generations and 10 downloads every 24 hours. For Chrome on a computer.</p></div><div class="guide-cta-actions">${storeButtons('article-top')}</div></aside>`;
 
 // ---------- build ----------
 function readDir(dir) {

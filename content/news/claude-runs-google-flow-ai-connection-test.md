@@ -2,7 +2,7 @@
 title: We Let Claude Run Google Flow for Us. We Didn't Touch the Page Once
 description: One request to Claude, four finished Google Flow images in about four minutes, 0 credits. How the AI connection works, what your AI can do in Flow, and who can use it.
 published: 2026-12-21
-updated: 2026-12-21
+updated: 2026-12-31
 tested: 2026-12-21
 tag: Hands-on
 image: /assets/img/news/ai-runs-google-flow-cover.webp
@@ -16,6 +16,10 @@ Making a set of images in Google Flow usually means a lot of small clicks: pick 
 *Full disclosure: the AI connection is part of Auto Everything Flow, the Chrome extension we make. This is a real test of our own product, with the numbers as they came out.*
 
 > **In short:** the AI connection links your AI app (Claude, ChatGPT or Gemini) to Google Flow in your own Chrome. You ask in plain words; the AI writes the prompts, picks Flow's settings and sends the job; the extension does the clicking. It uses your own Flow account and credits. Setup is one link, no code. Free accounts get **3 AI jobs** to try it.
+
+:::cta
+**Try it with your own project.** Our free Chrome extension connects Claude to Google Flow with one button. The first 3 AI jobs are free.
+:::
 
 ## What happened, step by step
 
@@ -117,8 +121,10 @@ Each AI company decides which of its plans may add a custom connection like this
 | AI app | Who can connect |
 |---|---|
 | Claude (recommended) | Every plan, including free (one custom connector on free) |
-| ChatGPT | Business, Enterprise and Edu workspaces; an admin or owner adds it |
-| Gemini | Personal Google accounts in the US, in English, 18+; Gemini asks you to confirm each action |
+| Codex, inside the ChatGPT app on your computer | Every ChatGPT plan |
+| Antigravity, Google's app with Gemini in it | Anyone with the app |
+| ChatGPT in the browser | Business, Enterprise and Edu workspaces; an admin or owner adds it |
+| Gemini in the browser | Personal Google accounts in the US, in English, 18+; Gemini asks you to confirm each action |
 
 ## What it costs
 

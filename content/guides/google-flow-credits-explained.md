@@ -22,6 +22,10 @@ Credits are what Google Flow charges when it makes a video. Everybody gets **50 
 
 The numbers come from Google's Flow help pages. Where we say "in our account", they come from the settings panel of our own Flow account in December 2026.
 
+:::cta
+**Images cost 0 credits, so test every shot as a picture first.** Our free Chrome extension sends a whole list of image prompts to Flow for you. Turn only the good ones into video.
+:::
+
 ## Where to see your credits
 
 Click your **profile picture** at the top right of Flow. The panel shows your remaining **Google Flow credits** and when they reset.
@@ -119,10 +123,6 @@ Credits are taken when a generation starts. Google says that if it **fails or hi
 7. **Save characters.** A saved character means fewer "wrong face" retries. See our [character guide](/guides/keep-the-same-character-in-google-flow.html).
 8. **Write better prompts.** A specific prompt fails less. Our [Veo prompt guide](/guides/how-to-write-veo-prompts-that-work.html) shows the structure.
 9. **Multiply before a batch.** Credits per send × number of prompts × outputs. Our [batch guide](/guides/run-many-prompts-in-google-flow.html) has a worked table.
-
-:::cta
-**Tip 1 at scale:** Auto Everything Flow sends a whole list of image prompts to Flow for you, so you can test every shot as a still (0 credits in our account) and animate only the winners. It does not add credits or change what Flow charges; it saves the clicking.
-:::
 
 ## Common questions
 

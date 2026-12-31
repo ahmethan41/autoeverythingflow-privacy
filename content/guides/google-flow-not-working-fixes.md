@@ -13,6 +13,10 @@ Google Flow is usually smooth, but when something goes wrong the messages can be
 
 > **Quick answer:** wait a minute and try again, turn off any VPN or proxy, check the notifications at the top right of Flow, and make sure your prompt doesn't involve real famous people. Credits for failed generations come back within an hour, according to Google.
 
+:::cta
+**A few prompts failed in a long list?** Connect your AI to our free Chrome extension. It finds the failed ones, changes the words and sends only those again.
+:::
+
 ## First, a 60-second checklist
 
 Before anything else, check these:

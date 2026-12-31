@@ -20,6 +20,10 @@ ChatGPT could already operate a computer, but slowly: take a screenshot, think, 
 
 OpenAI says it is more than ten times faster than its older computer control. In one test the company reports, tasks took about 2 minutes instead of 11. These are OpenAI's own numbers, and we have not tried Skydive ourselves.
 
+:::cta
+**An AI that works in Google Flow for you:** connect Claude or Codex to our free Chrome extension, and it makes the images and videos in your own Flow project.
+:::
+
 ## Who can use it
 
 | Plan | Access |

@@ -14,6 +14,10 @@ The number runs up quickly, reaches 99%, and then nothing happens. You are not t
 
 > **Quick answer:** wait a few minutes, then reload the page once. Do not press Create again before you know whether the first video failed, or you may pay for two. If the card shows an error, use **Reuse prompt** and change something small.
 
+:::cta
+**Stop watching the percentage.** Our free Chrome extension sends your next prompts while you do something else, and with your AI connected you can ask what has finished.
+:::
+
 ## What 99% really tells you
 
 Google does not explain how the number is counted. So do not read it as "one percent of the work is left". Think of it as "not finished yet".

@@ -18,6 +18,10 @@ Pip didn't exist this morning. For this test, Claude invented him, wrote a short
 
 > **In short:** Claude made page 1, then used that picture as the **reference** for the other pages. That is why Pip keeps his face and his yellow scarf. The pictures cost **0 credits** on our Flow plan.
 
+:::cta
+**Want a book like this for your own child?** Connect Claude to our free Chrome extension, copy the request from this page and change the animal.
+:::
+
 ## The book: Pip and the Big Dark
 
 ![A small brown owl with a yellow scarf on a branch at sunset, looking at a dark cloud](/assets/img/news/pip-book/page-1.webp)
@@ -111,6 +115,3 @@ Children's picture book illustration, soft watercolor and pencil on textured pap
 
 You need Chrome on a computer, a Google Flow account, the free extension and Claude (any plan, even the free one). The [setup page](/ai-connection.html) shows each step. Free accounts get **3 AI jobs**, and a book like this one takes two: page 1, then the rest.
 
-:::cta
-**Bedtime is in two hours?** Connect Claude, copy the request above and change the animal. No code, no prompt writing.
-:::

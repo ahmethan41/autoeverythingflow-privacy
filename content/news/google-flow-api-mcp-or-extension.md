@@ -2,7 +2,7 @@
 title: Google Flow API, MCP or Extension: Which One Do You Need?
 description: Is there a Google Flow API? What MCP and a Chrome extension do instead, what 100 images cost each way, and a simple test to pick the right one in a minute.
 published: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-31
 checked: 2026-12-29
 tag: Compared
 image: /assets/img/news/google-flow-api-mcp-or-extension-cover.webp
@@ -13,6 +13,10 @@ related: connect-google-flow-to-ai-with-mcp, automate-google-flow-without-coding
 You want Google Flow to work through a list without you. Search for it and you meet three words: API, MCP and extension. They sound like the same thing in three sizes. They are not.
 
 > **Quick answer:** we found no official API for Google Flow in Google's help pages. If you write software, use the **Gemini API**, which has similar models but is a different product with its own bill. If you want your **Flow account** to work faster, use an **extension**. If you want to **tell an AI** what to make in Flow, use **MCP**.
+
+:::cta
+**Two of the three in one.** Our free Chrome extension sends your list, and it has the MCP connection for Claude, Codex and Antigravity built in.
+:::
 
 ## The three in one table
 
@@ -70,7 +74,7 @@ Write 12 scenes about a baker who opens his shop at 4 in the morning. Make them 
 
 **Not good for:** exact work with a finished list. There a panel is quicker than a conversation.
 
-**Check first:** your AI app must allow such connections. Claude does so even in the free plan. In ChatGPT you need a Business, Enterprise or Edu workspace. In Gemini it is for personal accounts in the US, in English, from 18. The [setup page](/ai-connection.html) shows each one.
+**Check first:** your AI app must allow such connections. Claude does so even in the free plan, and so does Codex, which is inside the ChatGPT app on your computer. In the browser, ChatGPT needs a Business, Enterprise or Edu workspace, and Gemini is limited to personal accounts in the US, in English, from 18. The [setup page](/ai-connection.html) shows each one.
 
 We did not find an official MCP server for Flow from Google either. The ones that exist come from other makers, ours included.
 

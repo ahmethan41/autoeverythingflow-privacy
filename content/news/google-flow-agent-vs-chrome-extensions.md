@@ -2,7 +2,7 @@
 title: Google Flow Agent vs Chrome Extensions: Which Is Better?
 description: Google Flow's own Agent or a Chrome extension? What each one does, who can use it, a side-by-side table, and which fits your kind of work.
 published: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-31
 checked: 2026-12-27
 tag: How-to
 image: /assets/img/news/google-flow-agent-vs-chrome-extensions-cover.webp
@@ -11,6 +11,10 @@ time: 09:05
 related: google-flow-agent-turn-off-60-second-videos, claude-instead-of-google-flow-agent-7-reasons, run-many-prompts-in-google-flow
 ---
 There are now two very different ways to take the manual work out of Google Flow. Google’s own Flow Agent lets you describe what you want in a chat, and Flow plans and produces it. Chrome extensions take the opposite approach: they drive the normal Flow interface for you, submitting prompt lists, converting images to video and downloading results. Both save hours. Which one is better depends on what you make and which plan you pay for.
+
+:::cta
+**Try the extension side for free.** Ours sends whole lists, downloads the results into one folder and can be run by your own AI.
+:::
 
 ## What the Flow Agent does
 
@@ -36,7 +40,7 @@ Flow automation extensions work inside your normal Flow tab. Feature sets vary, 
 - **Character automation:** reuse a character photo across prompts.
 - **Bulk downloads:** save everything at once, often into a named folder.
 
-Our own extension, [Auto Everything Flow](https://chromewebstore.google.com/detail/pklocmmjbncflpkopogbfoimombnkbae), is one example. It covers all four of these and adds an AI connection for ChatGPT (Business, Enterprise and Edu workspaces), Claude and Gemini, so an assistant can run Flow for you through MCP.
+Our own extension, [Auto Everything Flow](https://chromewebstore.google.com/detail/pklocmmjbncflpkopogbfoimombnkbae), is one example. It covers all four of these and adds an AI connection for Claude, for Codex in the ChatGPT app and for Google’s Antigravity, so an assistant can run Flow for you through MCP.
 
 ## Side-by-side comparison
 

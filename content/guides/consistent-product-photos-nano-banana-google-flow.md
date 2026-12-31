@@ -12,6 +12,10 @@ Product photos only work if the product looks the same in every picture. If the 
 
 > **Quick answer:** first generate one clean studio shot of the product on a plain background. Then, for every new scene, type **@** in the prompt box, pick that studio shot and click **Add to prompt**, and describe only the new setting. End the prompt with "keep the product and label exactly the same".
 
+:::cta
+**One product, many scenes?** Save the product photo once in our free Chrome extension and paste one line per scene. It sends them to Flow one after another, with the same photo every time.
+:::
+
 ## What you need
 
 - A Google Flow project. Images cost **0 credits** in Flow, but each model has a daily limit (Nano Banana 3 at 1K: 20 a day without a plan, 150 on Plus and Pro). See our [credits guide](/guides/google-flow-credits-explained.html) for all limits.
@@ -95,10 +99,6 @@ Results vary from prompt to prompt, so always compare each new image with the ma
 - **Fix small errors with Edit.** Open an image and click **Edit**: you can describe a change in "What do you want to change?", use **Select** to pick an area, or **Crop**.
 - **Make variations cheaply.** Use x2–x4 outputs per prompt and keep the best one. Images are 0 credits; only the daily limit counts.
 - **Use a real photo for a real product.** If you sell an actual item, upload a clean photo and use it as the reference. Check the result carefully before using it in an ad, and don't show features the product doesn't have.
-
-:::cta
-**Need 20 scenes, not 2?** Write one line per scene and send the whole list with Auto Everything Flow. It sends the prompts to Flow one after another, and all the results can be downloaded into one folder when they are done.
-:::
 
 ## Turn a product photo into a video
 

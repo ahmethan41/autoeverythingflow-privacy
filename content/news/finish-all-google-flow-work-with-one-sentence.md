@@ -2,7 +2,7 @@
 title: Type One Sentence and Finish All Your Google Flow Work
 description: Tell Claude, ChatGPT or Gemini what you need in one sentence. It writes the prompts, runs Google Flow, makes the videos and saves the files. Here's how to set it up.
 published: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-31
 checked: 2026-12-26
 tag: How-to
 image: /assets/img/news/finish-all-google-flow-work-with-one-sentence.webp
@@ -23,9 +23,13 @@ That's one sentence, and it's the whole order. Your AI writes the scenes, Google
 
 *Full disclosure: we make Auto Everything Flow, the Chrome extension that connects your AI to Flow. It is not a Google product.*
 
-> **In short:** install the free extension, paste **one link** into **Claude, ChatGPT or Gemini**, and tell it what you need. It can write the prompts, make the images, turn them into videos, retry what failed and download everything. **Your first 3 AI jobs are free.**
+> **In short:** install the free extension, connect **Claude, Codex or Antigravity** with it, and tell your AI what you need. It can write the prompts, make the images, turn them into videos, retry what failed and download everything. **Your first 3 AI jobs are free.**
 
 [Add Auto Everything Flow to Chrome, free](https://chromewebstore.google.com/detail/auto-everything-flow-auto/pklocmmjbncflpkopogbfoimombnkbae?utm_source=autoeverythingflow.com&utm_medium=site&utm_campaign=news-one-sentence)
+
+:::cta
+**Your next project is one sentence away.** Add our free Chrome extension, connect your AI with one button and send your first request.
+:::
 
 ## What happens after you press Enter
 
@@ -87,23 +91,23 @@ Want more? Here are [15 more requests to copy](/news/15-things-to-tell-claude-in
 You need Chrome on a computer and a Google Flow account. No code.
 
 1. **Install the extension.** [Add it to Chrome](https://chromewebstore.google.com/detail/auto-everything-flow-auto/pklocmmjbncflpkopogbfoimombnkbae?utm_source=autoeverythingflow.com&utm_medium=site&utm_campaign=news-one-sentence), open Google Flow, click the extension icon and sign in.
-2. **Switch it on.** In the side panel, open **AI connection**, turn on **Allow AI to run jobs** and copy the link.
-3. **Paste the link into your AI app.** The [setup page](/ai-connection.html) shows where, with a button for each app.
+2. **Switch it on.** In the side panel, open **AI connection**, turn on **Allow AI to run jobs**.
+3. **Choose your AI app and press its button.** Claude opens with the form filled in, Codex with the setup text already written. The [setup page](/ai-connection.html) shows every step.
 4. **Approve it.** Sign in with the same account you use in the extension and click **Approve**.
 
 From then on, one sentence is enough.
 
 ## Which AI can you use?
 
-The link and the sentences are the same for all three. Only the plan rules differ:
+The sentences are the same everywhere. Only the way in differs:
 
 | Your AI app | Who can connect |
 |---|---|
 | **Claude** | Everyone, even on the free plan (one connection) |
-| **ChatGPT** | Business, Enterprise and Edu workspaces, on the web |
-| **Gemini** | Personal accounts in the US, in English, 18 and over |
-
-Not on the list? A free Claude account is the quickest way in.
+| **Codex**, in the ChatGPT app on your computer | Every ChatGPT plan |
+| **Antigravity**, Google's app with Gemini in it | Anyone with the app |
+| **ChatGPT** in the browser | Business, Enterprise and Edu workspaces |
+| **Gemini** in the browser | Personal accounts in the US, in English, 18 and over |
 
 ## What one sentence can't do
 
@@ -120,6 +124,3 @@ Your **first 3 AI jobs are free**, no card needed. A good first try is a short s
 
 Like it? **Pro** ($5.99 a month) takes the extension's limits away, so your AI can make 20, 40 or 100 scenes from one sentence, as often as you want. Flow's own credits and limits always apply. [All details on the AI connection](/ai-connection.html#limits).
 
-:::cta
-**Your next project is one sentence away.** Add the free extension to Chrome, connect your AI and send your first request.
-:::

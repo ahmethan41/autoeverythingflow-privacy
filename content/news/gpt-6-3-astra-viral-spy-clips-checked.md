@@ -23,6 +23,10 @@ A page goes through the shredder. Someone photographs the scraps. An AI puts the
 | Reads handwriting from pen movement | **Worked**, word for word, more than once |
 | Rebuilds shredded documents | **Unconfirmed**, and much slower than it looks |
 
+:::cta
+**Rather make clips than check them?** Our free Chrome extension sends your prompts to Google Flow and saves the videos in one folder.
+:::
+
 ## The one that worked
 
 Reporter Robert Hart filmed himself writing short sentences without showing the page. According to two reports on the test, the model read them back word for word. It needed a high reasoning setting to do it; at medium it failed.

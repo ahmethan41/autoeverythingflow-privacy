@@ -13,6 +13,10 @@ Ask an AI for a glass of wine filled to the brim, and for years you got a polite
 
 > **In short:** on the first try, Nano Banana 3 passed **8 of 10** tests and Nano Banana 2 Lite passed **5 of 10**. The full wine glass, the clock and the chessboard are no longer a problem for the new model. What beat it was a left-handed writer and a pizza cut into seven slices. Adding seven olives to the prompt fixed the pizza in 4 out of 4 tries.
 
+:::cta
+**Run your own test.** Paste your prompts into our free Chrome extension, one per line, and it sends them to Google Flow one after another.
+:::
+
 ## The scoreboard
 
 | Test | Nano Banana 3 | Nano Banana 2 Lite |

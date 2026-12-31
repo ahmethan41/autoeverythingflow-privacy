@@ -18,6 +18,10 @@ Can a court press pause on AI? Four US states are about to find out. This week t
 
 Nine companies: **OpenAI, Anthropic, Google** (with its parent Alphabet), **Meta, SpaceX**, and the Chinese developers **Alibaba, DeepSeek, Moonshot AI and Z.ai**. The case was filed in the federal court in Rhode Island, by attorneys general from both parties.
 
+:::cta
+**Your AI apps keep working today, so let them do more.** Through our free Chrome extension, Claude can make images and videos for you in Google Flow.
+:::
+
 ## The idea behind the lawsuit
 
 Some activities are so dangerous that the law treats them differently. Blasting with explosives is the classic example: if it goes wrong, having been careful may not be a good enough excuse.

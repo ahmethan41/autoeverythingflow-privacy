@@ -14,6 +14,10 @@ With many AI video tools, you get a few seconds and have to stitch the rest toge
 
 > **In short:** clips of 4 to 30 seconds, with sound that matches the picture, in the **Muse app** and for developers. Developers pay **$0.08 per second**, so a 30-second clip costs $2.40. Through Meta's developer service, the only resolution is **720p**.
 
+:::cta
+**Making your videos in Google Flow?** Our free Chrome extension sends a whole list of video prompts for you and saves the clips in one folder.
+:::
+
 ## The numbers
 
 These come from Meta's developer pages:

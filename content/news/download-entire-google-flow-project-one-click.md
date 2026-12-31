@@ -12,6 +12,10 @@ related: download-all-images-and-videos-from-google-flow, google-flow-tutorial-f
 ---
 After a long session in Google Flow, your project can hold dozens or hundreds of images and videos. Saving them one at a time, hover, More, Download, pick a format, is slow and easy to get wrong. The good news is that Flow has a built-in way to download a whole project at once, plus a few tricks for downloading exactly the part you need.
 
+:::cta
+**Straight into one folder, nothing to unzip.** Our free Chrome extension finds the images or videos in your project, all of them or only the prompts you name, and saves them.
+:::
+
 ## Method 1: Use Flow’s “Download project” option
 
 *Full disclosure: we make Auto Everything Flow, a Chrome extension for Google Flow that is mentioned below. It is not a Google product. We explain how to do each step by hand first.*

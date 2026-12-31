@@ -16,6 +16,10 @@ This guide walks through a complete workflow, from niche to upload, with Google 
 
 *Full disclosure: we make Auto Everything Flow, a Chrome extension for Google Flow that is mentioned below. It is not a Google product. We explain how to do each step by hand first.*
 
+:::cta
+**One video needs dozens of scenes.** Paste the scene prompts into our free Chrome extension, let it send them to Flow, and get the files back in one folder.
+:::
+
 ## Step 1: Pick a niche that suits AI visuals
 
 Some topics work much better than others with AI imagery:

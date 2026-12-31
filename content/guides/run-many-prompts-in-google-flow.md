@@ -12,6 +12,10 @@ Making a whole story, a product catalog or a month of Shorts in Google Flow mean
 
 > **Quick answer:** write all your prompts in a list first, set the model, aspect ratio and number of outputs once, then send them one by one. To send a whole list without clicking, use a batch tool such as a Chrome extension.
 
+:::cta
+**Rather paste the list once?** Our free Chrome extension sends every line to Flow, one after another, with the pause you choose.
+:::
+
 ## Step 1: Write the whole list first
 
 Don't write prompts one by one inside Flow. Write the full list in a document first:

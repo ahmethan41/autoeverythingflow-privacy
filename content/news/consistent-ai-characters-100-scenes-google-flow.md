@@ -12,6 +12,10 @@ related: keep-the-same-character-in-google-flow, consistent-product-photos-nano-
 ---
 The fastest way to break an AI video is a character who changes face, hair or clothes from one scene to the next. Viewers notice immediately, and the story falls apart. Keeping one character steady across 100 scenes in Google Flow is very achievable today, thanks to reference images and a disciplined workflow. Here is how to do it.
 
+:::cta
+**Attach the same photo 100 times?** Save it once in our free Chrome extension and it goes into every prompt you send.
+:::
+
 ## Why characters drift
 
 *Full disclosure: we make Auto Everything Flow, a Chrome extension for Google Flow that is mentioned below. It is not a Google product. We explain how to do each step by hand first.*

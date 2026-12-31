@@ -13,6 +13,10 @@ You press send and Flow answers: **"You're requesting generations too quickly. P
 
 > **Quick answer:** stop sending, wait a few minutes, then send **one** prompt. If it works, continue with a longer pause between prompts. If you have already made a lot today, expect a slower pace for the rest of the day.
 
+:::cta
+**Set the pause once.** Our free Chrome extension sends your list one prompt at a time and waits in between, for as long as you choose. It can't lift Google's limit, but you don't have to count the seconds.
+:::
+
 ## What Google says about it
 
 Google's help page explains three things:
@@ -62,10 +66,6 @@ Posting in that forum won't unlock it either. The answer there is that the forum
 - **Split big lists.** Two lists of 25, a few hours apart, are easier on the limit than 50 in one go.
 - **Use x1.** Ask for more versions only of the shots you like.
 - **One place at a time.** Don't run a batch in one tab and work by hand in another.
-
-:::cta
-**Set the pause once.** Auto Everything Flow sends your list one prompt at a time and waits in between. It can't lift Google's limit. If you see this message, stop the list, raise the wait and continue later.
-:::
 
 ## Common questions
 

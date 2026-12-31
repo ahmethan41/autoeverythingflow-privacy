@@ -2,7 +2,7 @@
 title: We Connected Google Flow to AI With MCP. Here's How You Can Do It Too
 description: Tell Claude, ChatGPT or Gemini what you want, and Google Flow makes it. What MCP is in plain words, who can connect, and the setup in 4 steps without code.
 published: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-31
 checked: 2026-12-25
 tag: How-to
 image: /assets/img/news/google-flow-mcp-cover.webp
@@ -23,7 +23,11 @@ That is what we built, and it runs on something called **MCP**. You can set it u
 
 *Full disclosure: we make Auto Everything Flow, the Chrome extension that does this. It is not a Google product.*
 
-> **In short:** MCP is a standard plug between AI apps and other programs. Our extension puts that plug on Google Flow. You paste **one link** into Claude, ChatGPT or Gemini, approve it, and tell your AI what to make. **3 AI jobs are free.**
+> **In short:** MCP is a standard plug between AI apps and other programs. Our extension puts that plug on Google Flow. You connect Claude, Codex (it is inside the ChatGPT app) or Google's Antigravity, approve it, and tell your AI what to make. **3 AI jobs are free.**
+
+:::cta
+**Your AI already writes the prompts. Let it press the buttons too.** Add our free Chrome extension and connect Claude or Codex with one button.
+:::
 
 ## What is MCP, in plain words?
 
@@ -40,7 +44,7 @@ Google doesn't offer a plug for Flow, so we made one. The extension works in **y
 | You say | What happens in Flow |
 |---|---|
 | "Make 20 images from this script" | The prompts are written and sent, one after another |
-| "Use my character Mia in every scene" | Your saved character is added to each prompt (Pro) |
+| "Use my character Mia in every scene" | Your saved character is added to each prompt |
 | "Turn images 1 to 4 into videos" | Each image is picked and animated |
 | "Which ones failed? Try again" | Only the failed prompts are sent again |
 | "Save everything in a folder" | The finished files are downloaded, numbered for a story |
@@ -49,15 +53,15 @@ We used it this morning to make [a whole picture book](/news/claude-makes-a-pict
 
 ## Claude, ChatGPT or Gemini: pick yours
 
-You can connect from **Claude**, from **ChatGPT** and from **Gemini**. The link is the same for all three, and so is what you can ask for. Just check that your plan allows it:
+You can connect from **Claude**, from **ChatGPT** and from **Gemini**. What you can ask for is the same everywhere. Only the way in is different:
 
 | Your AI app | Who can connect |
 |---|---|
 | **Claude** | Everyone, even on the free plan (one connection) |
-| **ChatGPT** | Business, Enterprise and Edu workspaces, on the web |
-| **Gemini** | Personal accounts in the US, in English, 18 and over |
-
-Your plan isn't in the list? A free Claude account is the quickest way in.
+| **Codex**, in the ChatGPT app on your computer | Every ChatGPT plan |
+| **Antigravity**, Google's app with Gemini in it | Anyone with the app |
+| **ChatGPT** in the browser | Business, Enterprise and Edu workspaces |
+| **Gemini** in the browser | Personal accounts in the US, in English, 18 and over |
 
 ## How to set it up
 
@@ -65,17 +69,18 @@ You need Chrome on a computer and a Google Flow account.
 
 **1. Install the extension.** [Add Auto Everything Flow to Chrome](https://chromewebstore.google.com/detail/auto-everything-flow-auto/pklocmmjbncflpkopogbfoimombnkbae?utm_source=autoeverythingflow.com&utm_medium=site&utm_campaign=news-mcp), open Google Flow, click the extension icon and sign in.
 
-**2. Turn on the AI connection.** In the side panel, open **AI connection** and switch on **Allow AI to run jobs**. Copy the link you see there. It is the same for everybody:
+**2. Turn on the AI connection.** In the side panel, open **AI connection** and switch on **Allow AI to run jobs**.
+
+**3. Choose your AI app there and press its button.**
+
+- **Claude:** **Add to Claude** opens the form in your browser, already filled in. Click Continue, Add and Connect.
+- **Codex:** **Open in Codex** opens the ChatGPT app with the setup text already written. Press send, and start a new chat afterwards.
+- **Antigravity:** copy the setup text, paste it into a new conversation, then follow the three short steps in the panel.
+- **ChatGPT or Gemini in the browser:** you add our link by hand. It is the same for everybody:
 
 ```prompt
 https://kjgskmhpqqrsejxhbofn.supabase.co/functions/v1/mcp
 ```
-
-**3. Paste the link into your AI app.**
-
-- **Claude:** Customize › Connectors › **Add** › Add custom connector. Give it a name and paste the link.
-- **ChatGPT:** Plugins › **+** › Add custom MCP server. Paste the link and choose OAuth. In a workspace, an admin or owner does this.
-- **Gemini:** on gemini.google.com, Settings › Connected Apps › **Add a custom app**. Paste the link. Your Gemini history has to be on.
 
 **4. Approve it.** Our page opens. Type the email you use in the extension, enter the code we send you, and click **Approve**. Use the same account in both places, or the jobs can't find your Chrome.
 
@@ -89,12 +94,12 @@ Start with something small:
 Check my Google Flow connection. If everything is ready, make 4 images of a cozy cabin in the snow, 16:9, and tell me when they are finished.
 ```
 
-If that works, try our [15 ready-made requests](/news/15-things-to-tell-claude-in-google-flow.html). They are plain sentences, so you can use them in Claude, ChatGPT and Gemini.
+If that works, try our [15 ready-made requests](/news/15-things-to-tell-claude-in-google-flow.html). They are plain sentences, so they work in every one of these apps.
 
 ## Is it safe?
 
 - **Your AI doesn't get your password,** your payment details or any page outside Flow.
-- **It doesn't see your pictures** unless you switch that on in the extension.
+- **It sees small previews of your pictures** only while you allow it. One switch in the extension turns that off.
 - **You can watch and stop** every job in the side panel, and turn the whole connection off with one switch.
 - **Up to 100 prompts per job.** That is our own limit, so that a misunderstanding can't empty your credits.
 - **Gemini asks you first** before each action. Claude can ask too, until you allow it.
@@ -105,6 +110,3 @@ One more thing to know: videos cost Flow credits, just as when you click yoursel
 
 The extension is free, and free accounts get **3 AI jobs** to try the connection. Pro costs **$5.99 a month** and has no extension limit on AI jobs. Flow's own credits and limits always apply.
 
-:::cta
-**Your AI already writes the prompts. Let it press the buttons too.** Install the free extension, paste one link, and send your first request.
-:::

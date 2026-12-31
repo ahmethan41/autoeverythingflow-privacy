@@ -25,6 +25,10 @@ These are the steps on Google's help page:
 
 In older versions of the app, look under Controls, then **Content restrictions**. Google says access for children is being rolled out gradually, and that it is not available in the EEA, Switzerland or the UK, so you may not see the setting.
 
+:::cta
+**Making something for your child yourself?** With Claude and our free Chrome extension, a bedtime story becomes a picture book in Google Flow.
+:::
+
 ## What Google is accused of
 
 The FTC's complaint says Google:

@@ -12,6 +12,10 @@ Google Flow is Google's AI studio for making images and short videos. You type w
 
 > **Quick answer:** open Google Flow in Chrome or Edge, click **New project**, type your idea in **What do you want to create?**, check the settings chip next to the prompt box (it shows the model and the credit cost), and press the arrow to send. Start with an image: in our account images cost 0 credits.
 
+:::cta
+**Making more than a few?** Our free Chrome extension sends a whole list of prompts to Google Flow, one after another. When they are done, it saves all results in one folder.
+:::
+
 ## What you need before you start
 
 According to Google's Flow help pages, you need:
@@ -93,10 +97,6 @@ Video takes longer than an image. While it renders, the card shows its progress.
 ## Step 6: Save your work
 
 To save a single result, hover over the card, open the **⋮** menu and choose **Download**. Images come in 1K, with 2K and 4K upscales depending on your plan; videos come as 720p, a 1080p upscale, or a 270p animated GIF. To save everything at once, open the **⋮** menu at the top right of the project and choose **Download project**: Flow saves the results as one ZIP file. More in our guide on [downloading everything from a project](/guides/download-all-images-and-videos-from-google-flow.html).
-
-:::cta
-**Making more than a few at a time?** Our Chrome extension, Auto Everything Flow, sends a whole list of prompts to Flow for you, one after another, and saves every result into one folder on your computer. The free plan covers 10 prompts and 10 downloads every 24 hours.
-:::
 
 ## Useful settings and shortcuts
 

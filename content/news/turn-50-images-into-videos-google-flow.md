@@ -12,6 +12,10 @@ related: vertical-9-16-videos-google-flow-shorts-reels-tiktok, how-to-write-veo-
 ---
 You have 50 great images in Google Flow: storyboard frames, product shots or scenes for a YouTube video. Now you want each one to move. Doing that by hand means opening every image, choosing a video mode, writing a motion prompt, waiting, and repeating 49 more times. This guide shows how to plan the job once and let it run.
 
+:::cta
+**All movements in one go.** Our free Chrome extension lists the pictures of your Flow project, takes one movement for each and starts the videos for you.
+:::
+
 ## How image-to-video works in Flow
 
 *Full disclosure: we make Auto Everything Flow, a Chrome extension for Google Flow that is mentioned below. It is not a Google product. We explain how to do each step by hand first.*

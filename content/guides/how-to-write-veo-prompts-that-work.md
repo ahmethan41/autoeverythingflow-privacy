@@ -12,6 +12,10 @@ A vague prompt gives you a vague video, and in Google Flow every retry costs cre
 
 > **Quick answer:** write one or two sentences in this order: **camera** (shot and movement) + **subject** (who or what, in detail) + **action** (what happens) + **setting** (where and when) + **style and light** (the look). Describe sound in a separate sentence. Keep one idea per clip.
 
+:::cta
+**Try several of these at once.** Paste them into our free Chrome extension, one per line, and press Start. It sends them to Flow one after another while you do something else.
+:::
+
 ## The five-part formula
 
 Google's Veo 3.1 prompting guide on Google Cloud suggests building a prompt from cinematography, subject, action, context, and style and ambiance. In plain words:
@@ -161,10 +165,6 @@ Orbit shot around a sneaker floating in mid-air, laces gently moving, bold paste
 ```prompt
 Handheld close-up of a street musician playing violin under a bridge, rain falling behind him, warm streetlight, emotional and intimate. Sound: the violin melody and soft rain.
 ```
-
-:::cta
-**Want to run all 12 at once?** Paste them into Auto Everything Flow, one per line, and press Start. The extension sends them to Flow one after another with a short wait between each, and can download every result when they are done. Each prompt still uses your own Flow credits.
-:::
 
 ## A short checklist before you press send
 

@@ -12,6 +12,10 @@ Most prompt lists online show a prompt and a perfect picture, but you never know
 
 > **Quick answer:** in Google Flow, open the settings chip next to the prompt box, choose **Image**, **16:9** and **Nano Banana 3**, then paste any prompt below. Images cost **0 credits**. The best prompts name the subject, the place, the light and the camera angle, and put any text you want in the image in CAPITALS.
 
+:::cta
+**Copy the ones you like and run them together.** Paste them into our free Chrome extension, one prompt per line, and it sends them to Flow for you.
+:::
+
 ## How we tested
 
 - **Tool:** Google Flow, one new project, on 18 December 2026.
@@ -295,10 +299,6 @@ Paper-cut layered art of a mountain landscape under a full moon, deep blue and t
 ```
 
 ![Layered paper-cut art of mountains, pine trees and a lake under a full moon in blue and teal](/assets/img/guides/prompts/papercut.webp "Real depth between the layers. Flow put it inside a dark frame, like a shadow box.")
-
-:::cta
-**Want to test 30 prompts like we did?** Write one prompt per line and send the whole list with Auto Everything Flow. It sends the prompts to Flow one after another, and all the results can be downloaded into one folder when they are done.
-:::
 
 ## Bonus: from picture to video
 

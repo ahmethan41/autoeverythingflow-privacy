@@ -15,6 +15,10 @@ You send a prompt and the card comes back red with a line like **"This prompt mi
 
 > **Quick answer:** remove any real person's name, a "looks like" comparison and any uploaded photo of a real person. Describe an invented character in your own words instead, then press **Reuse prompt** and send it again. Credits for a blocked generation come back **within an hour**.
 
+:::cta
+**Fix the few, keep the rest.** With our free Chrome extension your AI finds the blocked prompts in a long list, rewrites them and sends only those again.
+:::
+
 ## Is it a policy block or something else?
 
 Flow shows several kinds of red cards, and they need different fixes. Read the words on the card first:
@@ -93,10 +97,6 @@ Which prompts failed in my open Flow project? Show me the reason for each, rewri
 ```
 
 The extension reads Flow's own list of finished and failed items and tells your AI which ones failed. Your AI rewrites them and resends only those. It does not get around Flow's filters: a prompt that breaks Google's rules stays blocked, whoever sends it.
-
-:::cta
-**Fix the few, keep the rest.** With Auto Everything Flow, your AI finds the failed prompts in a big batch, rewrites them and sends them again, while the finished ones stay as they are.
-:::
 
 ## Common questions
 

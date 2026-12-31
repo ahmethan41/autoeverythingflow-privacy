@@ -16,6 +16,10 @@ So do not guess. **Test.** The seven steps below are sorted so that each one rul
 
 > **Quick answer:** reload the page before you delete anything. Then send one very easy prompt. If the easy one works, the problem is in your prompt or your images. If it fails too, it is your account or Google.
 
+:::cta
+**Which ones failed?** Connect your AI to our free Chrome extension and ask. It finds the failed prompts and sends only those again.
+:::
+
 ## 1. Reload before you delete
 
 This comes first for a reason. In Google's forum, one user points out that a card with this error **and a reload button** had in fact been finished. The page only failed to show it. They reloaded and the picture was there.

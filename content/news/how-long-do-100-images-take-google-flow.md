@@ -14,6 +14,10 @@ We needed fifty cover pictures for this website, so we made them in Google Flow 
 
 > **Quick answer:** at the same speed, 100 images take about 21 minutes. With a careful pause of 45 seconds between prompts it is closer to an hour and a half. The model is not the slow part. The pause between the prompts is.
 
+:::cta
+**You don't have to sit there for it.** Our free Chrome extension sends the whole list with the pause you choose. Press Start and do something else.
+:::
+
 ## The test
 
 | | |

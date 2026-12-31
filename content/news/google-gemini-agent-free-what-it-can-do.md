@@ -21,6 +21,10 @@ An AI that runs your errands sounds like something with a monthly bill. On Decem
 - **Phone calls.** In the US it can call local businesses for you. It says that it is an AI, lets you review the plan before it calls, and gives you a transcript afterwards.
 - **Payments.** In the US it can pay with Google Pay. Google says no purchase is made without your approval.
 
+:::cta
+**Want an AI that gets work done today?** Connect Claude to our free Chrome extension, and it makes images and videos for you in your own Google Flow project.
+:::
+
 ## Who gets it
 
 | What | Details |

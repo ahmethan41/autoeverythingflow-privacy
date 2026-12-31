@@ -13,6 +13,10 @@ A card in Flow turns red: **"Failed. We noticed some unusual activity. Please vi
 
 > **Quick answer:** Google names two fixes: **try again after a couple of minutes** and **turn off your VPN or proxy**. If that doesn't help, check your browser extensions, send one prompt at a time, and then report it from inside Flow.
 
+:::cta
+**Do you send many prompts in a row?** Our free Chrome extension waits between them for as long as you set. No extension, ours included, can switch this message off.
+:::
+
 ## What the message means
 
 Google's [help page](https://support.google.com/flow/answer/16353333) does not explain what counts as "unusual". It only gives the two fixes above. On its page about images, Google adds that it may set extra limits on [suspicious activity or very rapid generations](https://support.google.com/flow/answer/16729550).
@@ -41,10 +45,6 @@ Fast sending is the part you control. After this message:
 - don't run a batch in one tab while you work in another
 
 A separate message, ["You're requesting generations too quickly"](/guides/google-flow-requesting-generations-too-quickly.html), is about speed only and has its own guide.
-
-:::cta
-**Using Auto Everything Flow?** Raise the wait between prompts in the Generator, or stop the list for today. No extension, ours included, can switch this check off.
-:::
 
 ## When it keeps coming back
 

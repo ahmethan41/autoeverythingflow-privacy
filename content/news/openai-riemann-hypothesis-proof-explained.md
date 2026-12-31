@@ -20,6 +20,10 @@ Prime numbers, such as 2, 3, 5, 7 and 11, look as if they are scattered at rando
 
 Nobody has had an accepted proof since. OpenAI's paper claims the **extended** version, which covers a whole family of similar formulas and includes Riemann's original guess as one case.
 
+:::cta
+**A smaller job AI can do for you today:** connect Claude to our free Chrome extension, say what you want to see, and it makes the images and videos in Google Flow.
+:::
+
 ## What a computer check does, and does not, tell you
 
 The proof comes with a version written in **Lean**, a language in which a computer checks every step. MIT mathematician Andrew Sutherland tested it, and it passed everything he tried.

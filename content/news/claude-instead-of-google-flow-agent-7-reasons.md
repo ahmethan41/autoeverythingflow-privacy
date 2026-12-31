@@ -2,7 +2,7 @@
 title: Google Flow Has Its Own Agent. 7 Reasons to Use Claude Instead
 description: Flow's Agent is good at planning one video. For long lists, exact settings and files in a folder, your own AI does more. 7 reasons, and when Flow's Agent wins.
 published: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-31
 checked: 2026-12-25
 tag: Hands-on
 image: /assets/img/news/claude-or-flow-agent-cover.webp
@@ -17,6 +17,10 @@ Because they are good at different jobs. Flow's Agent is a helper **inside one p
 *Full disclosure: we make Auto Everything Flow, the Chrome extension behind this connection. That is why there is also a section below on when Flow's Agent is the better choice.*
 
 > **In short:** use Flow's Agent to plan one video from a loose idea. Use Claude when you have **many pictures to make**, want **the same settings every time**, or want the results **saved in a folder in the right order**. You can use both in the same project.
+
+:::cta
+**Give Claude a pair of hands in Flow.** Add our free Chrome extension, press **Add to Claude**, approve with an email code and say what you want.
+:::
 
 ## 1. Your AI already knows your story
 
@@ -80,8 +84,5 @@ Two other limits still count: your Flow credits, and the message limit of your o
 
 The extension is free, and free accounts get **3 AI jobs** to test the connection. **Pro** is $5.99 a month and has no extension limit on AI jobs. Everything runs in your own Flow account, so Flow's credits apply as usual.
 
-Claude works on **every plan, even the free one**. ChatGPT needs a Business, Enterprise or Edu workspace. Gemini works for personal accounts in the US, in English, for adults.
+Claude works on **every plan, even the free one**. If you use ChatGPT, take Codex: it is inside the ChatGPT app on your computer, on every plan. Google's Antigravity app works too.
 
-:::cta
-**Give your AI a pair of hands.** Install the free extension, paste one link into Claude, approve it, and say what you want. No code. The [setup page](/ai-connection.html) shows every click.
-:::

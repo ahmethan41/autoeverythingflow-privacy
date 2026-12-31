@@ -16,6 +16,10 @@ We checked both in a real Flow account today. Here is what each one is, how to t
 
 > **In short:** the switch with the sparkle icon, at the right end of the prompt box, turns the Agent on and off. Its tooltip reads **"Turn off Flow Agent"** while it is on. Turn it off and the normal prompt box, with the model picker, comes back. The new 60-second agent is only in early access for **Google AI Ultra** subscribers; Google says they can switch back to classic Flow at any time in **Settings**.
 
+:::cta
+**Rather give the orders yourself?** Our free Chrome extension sends your own list to Flow, exactly as you wrote it, one prompt after another.
+:::
+
 ## Two things called "agent"
 
 | | Flow Agent | The new agent (early access) |

@@ -14,6 +14,10 @@ Google brought **Nano Banana 3**, its newest image model, to Google Flow on Dece
 
 > **In short:** Nano Banana 3 is now the newest image model in Flow's model list, next to Nano Banana 2 Lite and Nano Banana 2.1. In our Pro-plan account all three cost **0 credits** per image; each has a daily limit instead. In our one-prompt test, Nano Banana 3 and 2.1 wrote exactly the sign text we asked for, while 2 Lite added a shop name and extra words we never asked for.
 
+:::cta
+**Compare the models with your own prompts.** Paste them into our free Chrome extension, choose the model in Flow and let it send them all.
+:::
+
 ## What Google announced
 
 According to Google's announcement on December 8, Nano Banana 3 brings:

@@ -2,7 +2,7 @@
 title: 15 Things You Can Tell Claude to Do in Google Flow (Copy and Paste)
 description: Copy a sentence, paste it into Claude, and Google Flow starts working: story scenes, product photos, the same character, videos, retries and downloads.
 published: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-31
 checked: 2026-12-25
 tag: How-to
 image: /assets/img/news/15-things-claude-flow-cover.webp
@@ -14,7 +14,11 @@ Connecting Claude to Google Flow takes a few minutes. Then comes the question ev
 
 Here are 15 requests to start from. Copy one, change the words to fit your project, and paste it into Claude. The [Auto Everything Flow](/ai-connection.html) extension, which we make, does the clicking in your own Chrome.
 
-> **Not connected yet?** Follow the [setup page](/ai-connection.html) first: install the free extension, paste one link into Claude, approve. Every Claude plan works, even the free one, and you get **3 free AI jobs** to try.
+> **Not connected yet?** Follow the [setup page](/ai-connection.html) first: install the free extension, press **Add to Claude**, approve. Every Claude plan works, even the free one, and you get **3 free AI jobs** to try.
+
+:::cta
+**All of these work through our free Chrome extension.** Connect Claude once with one button, then copy a sentence from this page. The first 3 AI jobs are free.
+:::
 
 ## Start here
 
@@ -131,8 +135,5 @@ Create a Google Flow project called Fox Story. Write 10 scenes about a fox who l
 
 One job can hold up to 100 prompts, and jobs run one at a time. Keep the computer awake and Chrome open; the side panel can stay closed. On the free plan, AI jobs count toward your 10 generations and 10 downloads a day. **Pro** ($5.99 a month) has no extension limits; Flow's own credits and limits always apply.
 
-The same sentences work in ChatGPT (Business, Enterprise and Edu workspaces) and in Gemini (personal accounts in the US, in English, 18+).
+The same sentences work in Codex, which is inside the ChatGPT app on your computer, and in Google's Antigravity.
 
-:::cta
-**Try number 4 first.** It is the quickest way to see what this can do: one sentence, a whole set of pictures. Free accounts get 3 AI jobs.
-:::
