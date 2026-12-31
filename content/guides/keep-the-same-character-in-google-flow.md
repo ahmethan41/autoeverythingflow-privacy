@@ -3,7 +3,7 @@ title: How to Keep the Same Character in Every Google Flow Scene
 description: Stop your hero changing face between shots. Build a reusable character in Google Flow, add a voice, and call it into any prompt with @. Tested step by step.
 category: Prompt writing
 published: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-31
 verified: 2026-12-15
 related: google-flow-tutorial-for-beginners, how-to-write-veo-prompts-that-work, run-many-prompts-in-google-flow
 image: /assets/img/guides/covers/keep-the-same-character-in-google-flow.webp
@@ -87,6 +87,18 @@ Two images are not a scientific test, and results vary from prompt to prompt. Bu
 :::cta
 **Need the same character in 20 scenes?** Instead of adding them with @ before every prompt, paste all the scenes into Auto Everything Flow and give the character's name once. The extension attaches the character's reference image before each prompt and sends them to Flow one after another.
 :::
+
+## Several characters, each in their own scenes
+
+In Flow you add every character with **@**, prompt by prompt. If you have connected Claude, Codex or Antigravity to our extension, one message is enough:
+
+```prompt
+Three scenes with my characters: 1. Mia swims in the sea, 2. Ali reads under a tree, 3. Mia and Ali play chess.
+```
+
+Scene 1 gets only Mia's photo, scene 2 only Ali's, scene 3 both. You add a photo and a name for each character once in the side panel, up to 24 of them. One picture can have up to five characters, one video up to three. This works from version 10.3 of the extension on; the steps are in [Give your AI your characters](/ai-connection.html#character).
+
+![Two characters in three scenes: a blue robot waters tulips, a man in a yellow raincoat reads a map at a train station, and both stand under one umbrella on a rainy street at night](/assets/img/google-flow-two-characters-three-scenes.webp "Our test on 30 December 2026: one picture of each character, three scenes in one message. The man is AI-made, the robot is our own drawing.")
 
 ## Using characters in videos
 
