@@ -34,11 +34,11 @@ const CHECK = process.argv.includes('--check');
 
 // Pages that exist outside this generator, kept in the sitemap as they are.
 const STATIC_URLS = [
-  { loc: '/', lastmod: '2026-12-14', changefreq: 'weekly', priority: '1.0' },
-  { loc: '/ai-connection.html', lastmod: '2026-12-04', changefreq: 'monthly', priority: '0.9' },
-  { loc: '/whats-new.html', lastmod: '2026-12-29', changefreq: 'weekly', priority: '0.6' },
-  { loc: '/help.html', lastmod: '2026-12-04', changefreq: 'monthly', priority: '0.7' },
-  { loc: '/privacy-policy.html', lastmod: '2026-12-05', changefreq: 'yearly', priority: '0.5' },
+  { loc: '/', lastmod: '2026-12-31', changefreq: 'weekly', priority: '1.0' },
+  { loc: '/ai-connection.html', lastmod: '2026-12-31', changefreq: 'monthly', priority: '0.9' },
+  { loc: '/whats-new.html', lastmod: '2026-12-31', changefreq: 'weekly', priority: '0.6' },
+  { loc: '/help.html', lastmod: '2026-12-31', changefreq: 'monthly', priority: '0.7' },
+  { loc: '/privacy-policy.html', lastmod: '2026-12-31', changefreq: 'yearly', priority: '0.5' },
   { loc: '/terms-of-service.html', lastmod: '2026-12-04', changefreq: 'yearly', priority: '0.5' },
 ];
 

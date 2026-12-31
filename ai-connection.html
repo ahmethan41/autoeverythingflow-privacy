@@ -72,13 +72,14 @@
   <main id="main">
     <section class="guide-hero glow center">
       <div class="wrap-narrow">
-        <p class="eyebrow">AI connection · Version 10.2</p>
+        <p class="eyebrow">AI connection · Version 10.3</p>
         <h1 style="font-size:clamp(2rem,4.4vw,3rem)">Connect your AI to Google Flow — no code</h1>
         <p class="lead">Claude, Codex (ChatGPT) or Antigravity (Gemini): press one button, approve with an email code, and from then on just tell your AI what to make. The extension does the clicking in your own Chrome.</p>
         <nav class="toc" aria-label="On this page">
           <a href="#setup">Setup</a>
           <a href="#say">What to say</a>
-          <a href="#character">Your character</a>
+          <a href="#character">Your characters</a>
+          <a href="#sizes">2K and 4K</a>
           <a href="#limits">Limits</a>
           <a href="#trouble">Troubleshooting</a>
           <a href="#plans">Which plans</a>
@@ -182,10 +183,10 @@
         <p>Talk normally. A few ideas:</p>
         <div class="grid-2">
           <div class="bubble me" style="max-width:none">Write 20 scenes for a story about a fox who learns to swim, one image each, 16:9.</div>
-          <div class="bubble me" style="max-width:none">Make 10 scenes with my character Mia: her day in Paris.</div>
+          <div class="bubble me" style="max-width:none">Three scenes with my characters: 1. Mia swims in the sea, 2. Ali reads under a tree, 3. Mia and Ali play chess.</div>
           <div class="bubble me" style="max-width:none">Turn images 1 to 4 into 8-second videos with slow camera moves.</div>
           <div class="bubble me" style="max-width:none">Make a video that starts on image 2 and ends on image 5.</div>
-          <div class="bubble me" style="max-width:none">Which prompts failed? Retry them, then download everything into a folder called Fox story.</div>
+          <div class="bubble me" style="max-width:none">Which prompts failed? Retry them, then download everything in 2K into a folder called Fox story.</div>
           <div class="bubble me" style="max-width:none">Open my project called Winter ad and show me which Flow models I can use.</div>
         </div>
       </div>
@@ -193,16 +194,16 @@
 
     <section class="section prose" id="character">
       <div class="wrap-narrow">
-        <h2>Give your AI your character</h2>
-        <p>Your own face, your pet, a hero you drew: one photo is enough for all your scenes.</p>
+        <h2>Give your AI your characters</h2>
+        <p>Your own face, your pet, a hero you drew: one photo of each is enough for all your scenes.</p>
         <ol class="steps-list">
-          <li>In the side panel, open the <strong>AI connection</strong> menu. You find <strong>Give your AI your character</strong> there once your AI is connected. Without an AI: <strong>Generator</strong> › <strong>🎭 Character Image</strong>.</li>
-          <li>Press <strong>📷 Add a character photo</strong>, choose the photo and give it a name, for example <em>Mia</em>. You do this once; it works in all your Flow projects.</li>
-          <li>Tell your AI: <em>Make 10 scenes with my character Mia.</em> The extension puts the photo into every prompt.</li>
+          <li>In the side panel, open the <strong>AI connection</strong> menu. You find <strong>Give your AI your characters</strong> there once your AI is connected. Without an AI: <strong>Generator</strong> › <strong>🎭 Character Image</strong>.</li>
+          <li>Press <strong>📷 Add a character photo</strong>, choose the photo and give it a name, for example <em>Mia</em>. Do the same for every other character. You do this once; it works in all your Flow projects.</li>
+          <li>Tell your AI who is in which scene: <em>1. Mia, 2. Ali, 3. Mia and Ali together.</em> Each scene gets exactly its own photos, in images and in videos (up to five characters in an image, three in a video; from version 10.3 on).</li>
         </ol>
         <p><strong>Not in the chat:</strong> AI apps can't pass a photo from the chat on to Google Flow, so add it in the side panel. Use only photos you have permission for.</p>
-        <figure style="margin:20px 0 0"><img style="width:100%;height:auto;border-radius:16px" src="/assets/img/one-character-three-scenes.webp" alt="One character, three scenes: a portrait of a man in a yellow raincoat, and the same man reading in a library, on a pier with seagulls and cooking in a kitchen" width="960" height="600" loading="lazy" decoding="async">
-          <figcaption class="fine" style="margin-top:8px">Our test in Google Flow, 30 December 2026: we gave only the picture and the three places, not the looks. The man is AI-made.</figcaption></figure>
+        <figure style="margin:20px 0 0"><img style="width:100%;height:auto;border-radius:16px" src="/assets/img/google-flow-two-characters-three-scenes.webp" alt="Two characters, three scenes: a blue robot waters tulips, a man in a yellow raincoat reads a map at a train station, and both stand under one umbrella on a rainy street at night" width="960" height="576" loading="lazy" decoding="async">
+          <figcaption class="fine" style="margin-top:8px">Our test in Google Flow, 30 December 2026. We gave one picture of each character and the three scenes, no words about their looks. The man is AI-made, the robot is our own drawing.</figcaption></figure>
       </div>
     </section>
 
@@ -210,7 +211,7 @@
       <div class="wrap-narrow">
         <h2>Limits and good to know</h2>
         <ul>
-          <li><strong>Free accounts:</strong> 3 AI jobs to try it. AI jobs (including gallery scans and downloads) also count toward the free daily limits of 10 generations and 10 downloads.</li>
+          <li><strong>Free accounts:</strong> 3 AI jobs to try it; a gallery scan does not count as one. AI jobs also count toward the free daily limits of 10 generations and 10 downloads.</li>
           <li><strong>Pro:</strong> no extension limits on generations, downloads or AI jobs. Google Flow's own credits and limits still apply.</li>
           <li><strong>Job size:</strong> up to 100 prompts per job. Jobs over 50 prompts ask you once in the panel before they start.</li>
           <li><strong>One job at a time</strong> per account, and a few requests per minute, to keep Flow and your account safe.</li>
@@ -288,6 +289,20 @@
       </div>
     </section>
 
+    <section class="section prose" id="sizes">
+      <div class="wrap-narrow">
+        <h2>Download in 2K, 1080p or 4K</h2>
+        <p>Just say it: <em>Download everything in 2K into the folder Fox story.</em> Google Flow makes the larger file (about ten seconds for an image, up to some minutes for a video), and the extension saves it in your folder under the name of its scene.</p>
+        <p>What you can get depends on your <strong>Google</strong> plan, not on Auto Everything Flow Pro. As Google describes its plans in December 2026:</p>
+        <ul>
+          <li><strong>Images in 2K:</strong> every plan, also the free one. <strong>4K and 8K:</strong> Google AI Ultra.</li>
+          <li><strong>Videos in 1080p:</strong> Google AI Plus, Pro and Ultra. <strong>4K:</strong> Google AI Ultra, and it costs Flow credits.</li>
+        </ul>
+        <p>Your AI sees in Flow what your account has and tells you. If a larger file costs Flow credits, it asks you first. Pictures you uploaded yourself can't be made larger; they are saved as they are.</p>
+        <p class="fine">This needs version 10.3 of the extension. Chrome updates it by itself.</p>
+      </div>
+    </section>
+
     <section class="section prose" id="tools">
       <div class="wrap-narrow">
         <h2>Tools the AI can use</h2>
@@ -295,15 +310,15 @@
         <div class="tools">
           <div><code>get_status</code><span>Is everything ready? Plan, extension, open project.</span></div>
           <div><code>list_characters</code><span>The characters you saved with a photo and a name.</span></div>
-          <div><code>get_flow_settings</code><span>Models, aspect ratios, lengths and credit cost Flow offers.</span></div>
-          <div><code>generate_images</code><span>Send image prompts to the open project.</span></div>
-          <div><code>generate_videos</code><span>Send text-to-video prompts.</span></div>
+          <div><code>get_flow_settings</code><span>Models, aspect ratios, sizes, lengths and credit cost Flow offers.</span></div>
+          <div><code>generate_images</code><span>Send image prompts to the open project, each with its own characters.</span></div>
+          <div><code>generate_videos</code><span>Send video prompts, with or without your characters.</span></div>
           <div><code>scan_gallery</code><span>Number the images in the gallery.</span></div>
           <div><code>images_to_video</code><span>Animate images, alone or combined.</span></div>
           <div><code>frames_to_video</code><span>Videos from start and end frames.</span></div>
           <div><code>get_results</code><span>What finished, failed or is still rendering.</span></div>
           <div><code>view_results</code><span>A small preview of the results, while you allow it.</span></div>
-          <div><code>download_results</code><span>Download images or videos into a folder.</span></div>
+          <div><code>download_results</code><span>Download images or videos into a folder, also in 2K, 1080p or 4K.</span></div>
           <div><code>list_projects</code><span>Your Flow projects.</span></div>
           <div><code>open_project</code><span>Open a project by name or id.</span></div>
           <div><code>create_project</code><span>Create and open a new project.</span></div>
@@ -320,7 +335,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <div class="row" style="justify-content:space-between">
-        <a class="brand" href="/"><img src="/logo.png" alt="" width="30" height="30">Auto Everything Flow <span class="faint" style="font-weight:500">v10.2</span></a>
+        <a class="brand" href="/"><img src="/logo.png" alt="" width="30" height="30">Auto Everything Flow <span class="faint" style="font-weight:500">v10.3</span></a>
         <nav class="foot-links" aria-label="Footer">
           <a href="/guides/">Guides</a>
           <a href="/news/">News</a>

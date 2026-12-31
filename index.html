@@ -30,7 +30,7 @@
     "name": "Auto Everything Flow",
     "applicationCategory": "BrowserApplication",
     "operatingSystem": "Chrome",
-    "softwareVersion": "10.2",
+    "softwareVersion": "10.3",
     "url": "https://www.autoeverythingflow.com/",
     "downloadUrl": "https://chromewebstore.google.com/detail/auto-everything-flow-auto/pklocmmjbncflpkopogbfoimombnkbae",
     "description": "Chrome extension for Google Flow: let your AI app run image, video and download jobs, or paste prompts in batches yourself.",
@@ -205,7 +205,7 @@
         <div class="say reveal" data-tabs>
           <div class="say-list" role="tablist" aria-label="Examples">
             <button role="tab" id="t-batch" aria-controls="p-batch" aria-selected="true">🖼️ A batch of images</button>
-            <button role="tab" id="t-char" aria-controls="p-char" aria-selected="false" tabindex="-1">🎭 Your own character</button>
+            <button role="tab" id="t-char" aria-controls="p-char" aria-selected="false" tabindex="-1">🎭 Your own characters</button>
             <button role="tab" id="t-video" aria-controls="p-video" aria-selected="false" tabindex="-1">🎬 Images into videos</button>
             <button role="tab" id="t-frames" aria-controls="p-frames" aria-selected="false" tabindex="-1">🎞️ Start and end frames</button>
             <button role="tab" id="t-dl" aria-controls="p-dl" aria-selected="false" tabindex="-1">📥 Check, retry, download</button>
@@ -221,11 +221,11 @@
               </ol>
             </div>
             <div role="tabpanel" id="p-char" aria-labelledby="t-char" hidden>
-              <div class="bubble me">Make 10 scenes with my character Mia: her day in Paris.</div>
+              <div class="bubble me">Three scenes with my characters: 1. Mia swims in the sea, 2. Ali reads under a tree, 3. Mia and Ali play chess.</div>
               <ol>
-                <li>You add Mia's photo once in the side panel and give it a name.</li>
-                <li>Your AI writes 10 scenes with her.</li>
-                <li>The extension puts her photo into every prompt, so she is the same in each scene.</li>
+                <li>You add a photo and a name for each character once in the side panel.</li>
+                <li>Your AI writes the scenes and says who is in which one.</li>
+                <li>The extension puts exactly those photos into each prompt: Mia, Ali, then both.</li>
               </ol>
             </div>
             <div role="tabpanel" id="p-video" aria-labelledby="t-video" hidden>
@@ -264,9 +264,9 @@
         <div class="card updates">
           <h2 id="updates-title">Latest updates</h2>
           <ul>
+            <li><b>10.3</b> Your characters in the scenes you choose, downloads in 2K and 4K</li>
             <li><b>10.2</b> Connect your AI in three steps</li>
             <li><b>10.1</b> Characters are added on every screen size</li>
-            <li><b>10.0</b> Faster sign-in, a tidier side panel</li>
           </ul>
           <a class="btn btn-sm" href="/whats-new.html">See what's new</a>
         </div>
@@ -364,11 +364,11 @@
 
         <div class="feature reveal">
           <div>
-            <h3 style="font-size:1.4rem">Give your AI your character</h3>
-            <p>Add a photo once in the side panel and give it a name. Then tell your AI "Make 10 scenes with my character Mia". The extension puts the photo into every prompt, so the same person, animal or figure is in every scene. It works without an AI too.</p>
-            <p class="fine" style="margin-top:10px">Our test in Google Flow: we gave only the picture and the three places, not the looks. The man is AI-made. Results depend on Google Flow.</p>
+            <h3 style="font-size:1.4rem">Give your AI your characters</h3>
+            <p>Add a photo and a name for each character once in the side panel. Then tell your AI who is in which scene: "1. Mia, 2. Ali, 3. Mia and Ali together". The extension puts exactly those photos into each prompt. Without an AI, one character goes into every prompt.</p>
+            <p class="fine" style="margin-top:10px">Our test in Google Flow. We gave one picture of each character and the three scenes, no words about their looks. The man is AI-made, the robot is our own drawing. Results depend on Google Flow.</p>
           </div>
-          <figure class="feature-media" style="margin:0"><img src="/assets/img/one-character-three-scenes.webp" alt="One character, three scenes: a portrait of a man in a yellow raincoat, and the same man reading in a library, on a pier with seagulls and cooking in a kitchen" width="960" height="600" loading="lazy" decoding="async"></figure>
+          <figure class="feature-media" style="margin:0"><img src="/assets/img/google-flow-two-characters-three-scenes.webp" alt="Two characters, three scenes: a blue robot waters tulips, a man in a yellow raincoat reads a map at a train station, and both stand under one umbrella on a rainy street at night" width="960" height="576" loading="lazy" decoding="async"></figure>
         </div>
 
         <div class="feature reveal">
@@ -491,7 +491,7 @@
           </details>
           <details>
             <summary>What exactly is free?</summary>
-            <div class="answer"><p>Every 24 hours: 10 prompt generations and 10 downloads. On top of that, signed-in accounts get 3 AI jobs to try the AI connection. AI jobs (including gallery scans and downloads) also count toward the daily limits. No card needed.</p></div>
+            <div class="answer"><p>Every 24 hours: 10 prompt generations and 10 downloads. On top of that, signed-in accounts get 3 AI jobs to try the AI connection; a gallery scan does not count as one. AI jobs also count toward the daily limits. No card needed.</p></div>
           </details>
           <details>
             <summary>Do I need to keep the panel open or stay at my computer?</summary>
@@ -549,7 +549,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <div class="row" style="justify-content:space-between">
-        <a class="brand" href="/"><img src="/logo.png" alt="" width="30" height="30">Auto Everything Flow <span class="faint" style="font-weight:500">v10.2</span></a>
+        <a class="brand" href="/"><img src="/logo.png" alt="" width="30" height="30">Auto Everything Flow <span class="faint" style="font-weight:500">v10.3</span></a>
         <nav class="foot-links" aria-label="Footer">
           <a href="/guides/">Guides</a>
           <a href="/news/">News</a>
