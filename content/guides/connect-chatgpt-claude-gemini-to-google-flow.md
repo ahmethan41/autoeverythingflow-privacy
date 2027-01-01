@@ -3,9 +3,9 @@ title: Can ChatGPT, Claude or Gemini Control Google Flow?
 description: There is no public Google Flow API, but your AI app can still run Flow jobs. Compare the three real options, which plans allow them, and how to set one up.
 category: AI and automation
 published: 2026-12-14
-updated: 2026-12-31
+updated: 2027-01-01
 verified: 2026-12-14
-related: connect-google-flow-to-chatgpt, run-many-prompts-in-google-flow, download-all-images-and-videos-from-google-flow
+related: connect-google-flow-to-claude, connect-google-flow-to-chatgpt, connect-google-flow-to-antigravity, run-many-prompts-in-google-flow
 image: /assets/img/guides/covers/connect-chatgpt-claude-gemini-to-google-flow.webp
 ---
 "Make 20 images for my story, turn the best four into videos and download everything." Typing that into ChatGPT, Claude or Gemini and having it happen in your Google Flow project sounds ideal. Can you actually do it? Yes, but not in the way most people expect. This guide explains the three real options, what each one can and cannot do, and which AI plans allow them.
@@ -48,7 +48,11 @@ Each AI company decides which of its plans may add custom connectors. As of Dece
 | ChatGPT in the browser | Business, Enterprise and Edu workspaces; an admin or owner adds it as a custom app |
 | Gemini in the browser | Personal Google accounts in the US, in English, 18+; Gemini asks you to confirm each action |
 
-These rules belong to Anthropic, OpenAI and Google and can change. Claude is the easiest place to start: one button opens its form, already filled in. If you use ChatGPT, take Codex: [all three ways for ChatGPT, step by step](/guides/connect-google-flow-to-chatgpt.html).
+These rules belong to Anthropic, OpenAI and Google and can change. Each app has its own page with every step and pictures:
+
+- [Connect Google Flow to Claude](/news/connect-google-flow-to-claude.html), the easiest place to start: one button opens the form, already filled in.
+- [Connect Google Flow to ChatGPT](/guides/connect-google-flow-to-chatgpt.html), with Codex on every plan.
+- [Connect Google Flow to Antigravity and Gemini](/news/connect-google-flow-to-antigravity.html).
 
 ### How setup works
 

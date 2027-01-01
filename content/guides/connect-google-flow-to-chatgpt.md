@@ -3,7 +3,7 @@ title: How to Connect Google Flow to ChatGPT: 3 Ways, for Every Plan
 description: Any ChatGPT plan, even free: Codex in the ChatGPT app can run Google Flow for you. Or let ChatGPT write the list and send it in one go. Every step, tested.
 category: AI and automation
 published: 2026-12-25
-updated: 2026-12-31
+updated: 2027-01-01
 verified: 2026-12-31
 verified_in: against OpenAI's and Google's help pages
 related: connect-chatgpt-claude-gemini-to-google-flow, run-many-prompts-in-google-flow, how-to-write-veo-prompts-that-work
@@ -106,7 +106,7 @@ The first request from way 1 is a good test here too. ChatGPT may ask you to con
 
 ## Would another AI be easier?
 
-If you'd rather stay in the browser with a personal account, **Claude** can add one custom connection even on its free plan. Google's **Antigravity** app works as well. Our [comparison of ChatGPT, Claude and Gemini](/guides/connect-chatgpt-claude-gemini-to-google-flow.html) explains the differences.
+If you'd rather stay in the browser with a personal account, [Claude](/news/connect-google-flow-to-claude.html) can add one custom connection even on its free plan. Google's [Antigravity](/news/connect-google-flow-to-antigravity.html) app works as well. Our [comparison of ChatGPT, Claude and Gemini](/guides/connect-chatgpt-claude-gemini-to-google-flow.html) explains the differences.
 
 ## Common questions
 

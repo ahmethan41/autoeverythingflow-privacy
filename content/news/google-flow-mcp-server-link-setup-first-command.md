@@ -2,7 +2,7 @@
 title: Google Flow MCP Server: The Link, the Setup, the First Command
 description: The address of a working MCP server for Google Flow, how to add it to Claude, Codex and Antigravity, the 18 tools it brings, and the first message to send.
 published: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-01
 checked: 2026-12-31
 tag: MCP
 image: /assets/img/news/google-flow-mcp-server-link-setup-first-command-cover.webp
@@ -41,7 +41,7 @@ The address is the same for everybody. What makes the connection yours is the ap
 
 ### Claude
 
-Press **Add to Claude** in the extension. The form opens with the name and the address already filled in. Click **Continue**, **Add** and **Connect**.
+Press **Add to Claude** in the extension. The form opens with the name and the address already filled in. Click **Continue**, **Add** and **Connect**. [Every step with pictures](/news/connect-google-flow-to-claude.html).
 
 ### Codex
 
@@ -67,7 +67,7 @@ Add this to the file `~/.gemini/config/mcp_config.json`:
 }
 ```
 
-Two things people trip over: the word is **serverUrl**, not url, and Antigravity reads the file only after you have **closed it completely** and opened it again. Then go to **Plugins › Installed › MCP Servers** and click **Authenticate**. After you approve, a second, long code appears. Paste it there.
+Two things people trip over: the word is **serverUrl**, not url, and Antigravity reads the file only after you have **closed it completely** and opened it again. Then go to **Plugins › Installed › MCP Servers** and click **Authenticate**. After you approve, a second, long code appears. Paste it there. [All 5 steps, and where we got stuck](/news/connect-google-flow-to-antigravity.html).
 
 ### Another app
 

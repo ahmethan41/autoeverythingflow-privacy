@@ -2,7 +2,7 @@
 title: 15 Things You Can Tell Claude to Do in Google Flow (Copy and Paste)
 description: Copy a sentence, paste it into Claude, and Google Flow starts working: story scenes, product photos, the same character, videos, retries and downloads.
 published: 2026-12-25
-updated: 2026-12-31
+updated: 2027-01-01
 checked: 2026-12-25
 tag: How-to
 image: /assets/img/news/15-things-claude-flow-cover.webp
@@ -14,7 +14,7 @@ Connecting Claude to Google Flow takes a few minutes. Then comes the question ev
 
 Here are 15 requests to start from. Copy one, change the words to fit your project, and paste it into Claude. The [Auto Everything Flow](/ai-connection.html) extension, which we make, does the clicking in your own Chrome.
 
-> **Not connected yet?** Follow the [setup page](/ai-connection.html) first: install the free extension, press **Add to Claude**, approve. Every Claude plan works, even the free one, and you get **3 free AI jobs** to try.
+> **Not connected yet?** Follow [these 3 steps](/news/connect-google-flow-to-claude.html) first: install the free extension, press **Add to Claude**, approve. Every Claude plan works, even the free one, and you get **3 free AI jobs** to try.
 
 :::cta
 **All of these work through our free Chrome extension.** Connect Claude once with one button, then copy a sentence from this page. The first 3 AI jobs are free.

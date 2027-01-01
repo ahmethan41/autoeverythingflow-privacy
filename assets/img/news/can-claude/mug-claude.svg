@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1344 756" width="1344" height="756">
+<title>A matte black coffee mug on an oak table. Drawn by Claude in SVG code.</title>
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8cec0"/><stop offset=".55" stop-color="#e9e1d5"/><stop offset="1" stop-color="#c9bda9"/></linearGradient>
+<linearGradient id="oak" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6bf8a"/><stop offset=".5" stop-color="#d2a268"/><stop offset="1" stop-color="#b98348"/></linearGradient>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4b4b4d"/><stop offset=".22" stop-color="#37373a"/><stop offset=".7" stop-color="#1f1f21"/><stop offset="1" stop-color="#121213"/></linearGradient>
+<linearGradient id="inside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f0f10"/><stop offset="1" stop-color="#2c2c2e"/></linearGradient>
+<linearGradient id="linen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0e7d8"/><stop offset="1" stop-color="#c7b79c"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0" stop-opacity=".75"/><stop offset="1" stop-color="#fffaf0" stop-opacity="0"/></linearGradient>
+<linearGradient id="win" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e7dfd2"/></linearGradient>
+<radialGradient id="shadow"><stop offset="0" stop-color="#3b2410" stop-opacity=".62"/><stop offset="1" stop-color="#3b2410" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1344" height="756" fill="url(#wall)"/>
+<path d="M270 0H820L1344 330V520L560 0Z" fill="url(#beam)"/><path d="M930 0H1180L1344 110V250Z" fill="url(#beam)"/>
+<!-- window -->
+<rect width="118" height="400" fill="url(#win)"/><rect x="118" width="150" height="450" fill="#cdbfa9" opacity=".6"/>
+<path d="M0 392L160 378V420L0 482Z" fill="#fffaf0"/><path d="M0 482L160 420V446L0 520Z" fill="#b9a98f"/>
+<!-- table -->
+<path d="M0 522L500 330L1344 372V756H0Z" fill="url(#oak)"/>
+<g fill="none" stroke="#a87440" stroke-width="3" opacity=".5"><path d="M0 566Q420 430 1344 420"/><path d="M0 610Q480 500 1344 486"/><path d="M0 650Q520 590 1344 560"/><path d="M0 700Q620 650 1344 640"/><path d="M120 756Q700 700 1344 716"/><path d="M160 470Q300 420 480 400"/><path d="M60 590Q200 560 330 560Q200 590 60 590Z"/></g>
+<path d="M0 522L500 330L1344 372" fill="none" stroke="#f3d8ad" stroke-width="5"/>
+<!-- napkin -->
+<path d="M832 440L1084 378L1128 400L1344 492V626L1172 668L1140 660L838 536Z" fill="url(#linen)"/>
+<path d="M838 536L1140 660L1172 668L1344 626V592L1160 634L846 506Z" fill="#b8a78a"/><path d="M842 512L1156 642L1344 600" fill="none" stroke="#f6eee0" stroke-width="6"/>
+<path d="M870 438L1180 566M940 420L1240 540M1010 404L1300 516" fill="none" stroke="#cdbd9f" stroke-width="3" opacity=".8"/>
+<path d="M1100 392Q1180 470 1160 634" fill="none" stroke="#a89674" stroke-width="5" opacity=".7"/>
+<!-- shadow, handle, mug -->
+<ellipse cx="770" cy="602" rx="300" ry="52" fill="url(#shadow)"/>
+<path d="M826 318Q950 284 952 384Q950 482 822 512" fill="none" stroke="#1b1b1d" stroke-width="36" stroke-linecap="round"/><path d="M834 306Q944 284 946 372" fill="none" stroke="#4d4d50" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+<path d="M503 272L526 560Q534 606 580 616Q670 634 760 616Q806 606 812 560L839 272Z" fill="url(#body)"/>
+<path d="M530 320L548 556" stroke="#6a6a6e" stroke-width="12" stroke-linecap="round" opacity=".55"/>
+<ellipse cx="671" cy="272" rx="168" ry="47" fill="#2f2f32"/><ellipse cx="671" cy="274" rx="153" ry="39" fill="url(#inside)"/>
+<path d="M548 288Q671 244 794 288Q740 312 671 313Q602 312 548 288Z" fill="#2d1509"/><path d="M548 288Q671 244 794 288" fill="none" stroke="#b47a42" stroke-width="5"/>
+<path d="M503 272Q520 226 671 225Q822 226 839 272" fill="none" stroke="#5b5b5f" stroke-width="5"/>
+<!-- beans -->
+<g stroke="#2a1207" stroke-width="3"><ellipse cx="830" cy="648" rx="25" ry="16" fill="#6b3517" transform="rotate(-14 830 648)"/><ellipse cx="887" cy="625" rx="25" ry="15" fill="#713a1a" transform="rotate(6 887 625)"/><ellipse cx="915" cy="665" rx="25" ry="16" fill="#7a3f1d" transform="rotate(12 915 665)"/><path d="M808 654Q830 640 852 642M864 622Q886 632 910 628M892 660Q914 672 938 670" fill="none"/></g>
+<!-- steam -->
+<g fill="none" stroke="#fff" stroke-linecap="round"><path d="M640 236Q600 180 640 130Q676 84 640 34" stroke-width="16" opacity=".4"/><path d="M700 232Q738 180 704 134Q670 92 706 44" stroke-width="13" opacity=".34"/><path d="M748 236Q780 200 762 160Q744 124 770 92" stroke-width="9" opacity=".28"/></g>
+</svg>

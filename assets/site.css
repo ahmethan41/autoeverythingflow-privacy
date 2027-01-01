@@ -469,6 +469,7 @@ kbd {
 .guide-body h3 { margin-top: 1.6em; }
 .guide-body p, .guide-body li { font-size: 1.03rem; line-height: 1.75; }
 .guide-body a { color: var(--brand-3); }
+.guide-body a.btn-primary { color: #fff; }
 .guide-body code { background: var(--surface-2); padding: 1px 6px; border-radius: 6px; font-size: .92em; }
 .guide-body .note { margin: 18px 0; }
 .guide-body .table-scroll { margin: 18px 0; }

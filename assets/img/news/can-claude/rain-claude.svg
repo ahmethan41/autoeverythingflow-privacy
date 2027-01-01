@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1344 756" width="1344" height="756" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title>How rain forms, in four steps. Drawn by Claude in SVG code.</title>
+<defs>
+<marker id="a" viewBox="0 0 12 12" refX="7" refY="6" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#1f6fb2"/></marker>
+<linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fc3e4"/><stop offset="1" stop-color="#1f6fb2"/></linearGradient>
+<linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe5f3"/></linearGradient>
+<linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d9bb0"/><stop offset="1" stop-color="#4e6f87"/></linearGradient>
+</defs>
+<rect width="1344" height="756" fill="#fff"/>
+<text x="672" y="92" text-anchor="middle" font-size="52" font-weight="800" fill="#12202c">How rain forms</text>
+<text x="672" y="132" text-anchor="middle" font-size="25" fill="#4b5c69">The same water goes round and round</text>
+<!-- arrows -->
+<g fill="none" stroke="#1f6fb2" stroke-width="11" stroke-linecap="round" marker-end="url(#a)"><path d="M440 500Q412 440 436 384"/><path d="M590 226Q672 190 752 224"/><path d="M906 388Q930 440 908 488"/><path d="M752 664Q672 694 594 666"/></g>
+<!-- 1 sea and sun -->
+<circle cx="560" cy="516" r="30" fill="#ffc83d"/><g stroke="#ffc83d" stroke-width="6" stroke-linecap="round"><path d="M560 470V458M560 574V562M606 516H618M592 484L600 476M592 548L600 556M528 484L520 476"/></g>
+<path d="M392 596Q416 580 440 596T488 596T536 596T588 596Q586 684 490 684Q394 684 392 596Z" fill="url(#w)"/><path d="M424 624Q440 614 456 624T488 624M500 646Q516 636 532 646T564 646" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+<g fill="none" stroke="#2a9fd0" stroke-width="6" stroke-linecap="round"><path d="M436 572Q424 556 436 542T436 512"/><path d="M476 572Q464 556 476 542T476 506"/><path d="M514 572Q502 558 514 546T514 526"/></g>
+<!-- 2 cloud -->
+<path d="M430 332Q394 330 396 296Q400 266 434 268Q444 226 488 230Q524 236 532 266Q580 262 586 298Q586 332 550 332Z" fill="url(#c)" stroke="#1f6fb2" stroke-width="6" stroke-linejoin="round"/><g fill="#2a9fd0"><circle cx="456" cy="300" r="6"/><circle cx="484" cy="284" r="6"/><circle cx="512" cy="302" r="6"/><circle cx="538" cy="290" r="6"/></g>
+<!-- 3 rain over mountains -->
+<path d="M800 268Q768 266 770 236Q774 210 804 212Q814 176 852 180Q884 186 890 212Q930 210 934 240Q934 268 904 268Z" fill="#a9c3d4" stroke="#355e78" stroke-width="6" stroke-linejoin="round"/>
+<g stroke="#2a9fd0" stroke-width="6" stroke-linecap="round"><path d="M806 284L796 308M838 284L828 312M870 284L860 308M902 284L892 308"/></g>
+<path d="M750 374L814 316L848 350L884 302L950 374Z" fill="url(#m)"/><path d="M884 302L904 324L886 332L872 318Z" fill="#fff"/>
+<!-- 4 river -->
+<path d="M756 556L808 510L842 540L880 502L946 556Z" fill="url(#m)"/><path d="M880 502L896 516L882 526L868 514Z" fill="#fff"/>
+<path d="M842 556Q880 574 838 590Q800 608 850 622Q890 634 924 652Q890 684 846 682Q790 680 764 628Q810 622 806 606Q790 582 842 556Z" fill="url(#w)"/><path d="M806 652Q822 642 838 652T870 652" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+<!-- labels: real text, so every word can still be changed -->
+<g font-weight="800" font-size="24" fill="#fff" text-anchor="middle"><g fill="#1f6fb2"><circle cx="342" cy="540" r="25"/><circle cx="342" cy="226" r="25"/><circle cx="1000" cy="226" r="25"/><circle cx="1000" cy="540" r="25"/></g><text x="342" y="549">1</text><text x="342" y="235">2</text><text x="1000" y="235">3</text><text x="1000" y="549">4</text></g>
+<g fill="#12202c" font-size="28" font-weight="800"><text x="368" y="604" text-anchor="end">Evaporation</text><text x="368" y="290" text-anchor="end">Condensation</text><text x="974" y="290">Rain</text><text x="974" y="604">Rivers</text></g>
+<g fill="#4b5c69" font-size="22"><text x="368" y="636" text-anchor="end">The sun warms the sea,</text><text x="368" y="664" text-anchor="end">water rises as vapor.</text><text x="368" y="322" text-anchor="end">High up it cools down</text><text x="368" y="350" text-anchor="end">and becomes a cloud.</text><text x="974" y="322">The drops get heavy</text><text x="974" y="350">and fall on the mountains.</text><text x="974" y="636">Streams carry the water</text><text x="974" y="664">back to the sea.</text></g>
+</svg>

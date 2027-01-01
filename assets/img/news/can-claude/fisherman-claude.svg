@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1344 756" width="1344" height="756">
+<title>An old fisherman mends his net in the harbor at sunrise. Drawn by Claude in SVG code.</title>
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9c6b8"/><stop offset="1" stop-color="#f2d9a8"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9bcb3"/><stop offset="1" stop-color="#6f8288"/></linearGradient>
+<linearGradient id="deck" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a98c68"/><stop offset="1" stop-color="#6d5640"/></linearGradient>
+<linearGradient id="jacket" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c5059"/><stop offset="1" stop-color="#25282f"/></linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d99b76"/><stop offset="1" stop-color="#b87150"/></linearGradient>
+<linearGradient id="cap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34406a"/><stop offset="1" stop-color="#171d38"/></linearGradient>
+<radialGradient id="sun"><stop offset="0" stop-color="#fff3cd"/><stop offset="1" stop-color="#ffd98b" stop-opacity="0"/></radialGradient>
+<pattern id="mesh" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(8)"><path d="M0 13L13 0L26 13L13 26Z" fill="none" stroke="#2f7f5f" stroke-width="3.4"/></pattern>
+<pattern id="knit" width="14" height="12" patternUnits="userSpaceOnUse"><path d="M0 2L7 9L14 2" fill="none" stroke="#6b5a45" stroke-width="2.4"/></pattern>
+<pattern id="rib" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M3 0V12M9 0V12" stroke="#4a5788" stroke-width="2"/></pattern>
+</defs>
+<rect width="1344" height="756" fill="#64777d"/><rect width="1344" height="220" fill="url(#sky)"/><circle cx="1090" cy="120" r="260" fill="url(#sun)"/>
+<!-- far shore and boats -->
+<path d="M420 120Q600 70 820 92Q1060 60 1344 88V190H420Z" fill="#a8a592"/><path d="M940 60L1010 22L1120 40V130H940Z" fill="#8d9498"/><path d="M1160 50H1344V110H1160Z" fill="#8b8271"/>
+<rect x="430" y="150" width="914" height="250" fill="url(#sea)"/><g stroke="#e9e4cf" stroke-width="3" opacity=".6"><path d="M740 210H860M920 236H1040M1120 260H1260M760 290H840M980 300H1100"/></g>
+<g stroke="#5a5347" stroke-width="5"><path d="M424 0V210M474 0V120M526 0V140M1060 0V290"/></g><path d="M884 0L848 250" stroke="#3a5b93" stroke-width="16"/>
+<path d="M430 120H540V200H430Z" fill="#ece5d3"/><path d="M430 112H546V126H430Z" fill="#b9542f"/><path d="M470 136H490V162H470ZM500 136H520V162H500Z" fill="#454f55"/>
+<path d="M730 226L798 240Q796 290 770 302H716Z" fill="#eee5d4"/><path d="M730 226L798 240L796 252L730 238Z" fill="#9a4f2c"/>
+<path d="M860 268L1200 300L1344 350V430L900 340Z" fill="#e9e2d2"/><path d="M1064 300L1180 312V380L1064 370Z" fill="#8a4d2b"/><path d="M1060 150L1344 176V204L1060 190Z" fill="#dcd5c4"/><path d="M1200 190H1344V238Q1240 236 1200 190Z" fill="#f1ece0"/>
+<!-- pier -->
+<path d="M0 420H40L150 200H420L720 290L1344 560V756H0Z" fill="url(#deck)"/>
+<g stroke="#57442f" stroke-width="4" opacity=".75"><path d="M236 236H440M210 262H470M186 292H500M158 326H360M128 364H350M96 408H350M62 456H352M24 510H350M0 572H230M0 640H222M0 706H222M780 350H850M800 392H960M800 440H1070M880 494H1190M930 552H1320M1000 612H1344M1100 676H1344"/></g>
+<path d="M720 290L1344 500V560L720 326Z" fill="#8b7151"/><path d="M0 560L160 250L176 268L20 640H0Z" fill="#8b7151"/>
+<g fill="#7a664d" stroke="#54432f" stroke-width="4"><rect x="-6" y="-10" width="76" height="440"/><rect x="72" y="-10" width="54" height="300"/><rect x="122" y="30" width="30" height="210"/><rect x="348" y="30" width="24" height="160"/></g><path d="M348 30L360 18L372 30ZM238 30L248 18L258 30Z" fill="#f6f1e4"/>
+<path d="M198 60L300 190V216H216Z" fill="#937b5d"/><rect x="172" y="206" width="58" height="62" rx="5" fill="#c9c6ba"/>
+<g fill="none" stroke="#d9cba8" stroke-width="11" stroke-linecap="round"><path d="M10 470Q80 460 70 540Q50 600 110 560Q200 530 310 546Q250 590 90 600Q60 620 150 612"/><path d="M984 490Q1100 470 1200 420Q1260 400 1230 440Q1180 470 1100 500Q1010 510 984 490"/></g>
+<!-- crate -->
+<path d="M222 628L340 606L520 660V756H222Z" fill="#8c6f4e" stroke="#54402b" stroke-width="5"/><path d="M222 628L340 606L520 660L330 690Z" fill="#a98963"/><path d="M222 690L330 720L520 716M330 690V756" stroke="#54402b" stroke-width="4" fill="none"/>
+<!-- legs -->
+<path d="M470 560Q600 500 740 520Q880 480 890 600V756H460Z" fill="#3b352f"/>
+<!-- jacket and sweater -->
+<path d="M540 170Q440 200 394 280Q340 420 350 600Q400 680 462 690Q500 560 600 540L760 500Q800 470 790 440Q760 330 716 270Q690 220 640 200Z" fill="url(#jacket)" stroke="#16181d" stroke-width="4"/>
+<path d="M548 222Q560 380 520 530Q600 520 672 470Q690 360 664 250Z" fill="#a08a6b"/><path d="M548 222Q560 380 520 530Q600 520 672 470Q690 360 664 250Z" fill="url(#knit)"/>
+<path d="M470 320L556 350L548 400L470 372ZM664 330L716 346L712 388L668 380Z" fill="#33363e" stroke="#16181d" stroke-width="3"/>
+<path d="M394 300Q380 420 420 440L586 482L580 412Q500 410 470 380" fill="url(#jacket)" stroke="#16181d" stroke-width="4"/>
+<path d="M716 290Q790 380 796 470L740 470Q730 420 690 380Z" fill="#33363e" stroke="#16181d" stroke-width="4"/>
+<!-- head -->
+<path d="M560 140H690Q706 190 684 250Q640 290 590 262Q556 220 560 140Z" fill="url(#skin)"/>
+<path d="M556 150Q546 230 572 262Q610 300 650 276Q684 246 690 210Q664 232 640 216Q612 200 604 220Q588 190 584 148Z" fill="#f2ede2"/><path d="M604 226Q632 214 664 228" fill="none" stroke="#a7553b" stroke-width="5" stroke-linecap="round"/>
+<path d="M660 176Q680 200 666 212Q652 214 646 206" fill="none" stroke="#8f5136" stroke-width="5" stroke-linecap="round"/><path d="M616 178Q630 170 646 180M668 180Q680 174 688 180" stroke="#f2ede2" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M618 192Q632 198 644 192M670 192Q678 196 686 192" stroke="#3a2419" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M546 124Q540 36 628 32Q712 36 710 132L710 156Q630 122 548 148Z" fill="url(#cap)"/><path d="M546 124Q540 36 628 32Q712 36 710 132L710 156Q630 122 548 148Z" fill="url(#rib)" opacity=".5"/><path d="M544 106Q630 78 712 116V158Q630 122 546 148Z" fill="#232b4f"/>
+<!-- net -->
+<path d="M730 470Q600 500 520 560Q440 640 430 756H1344V650Q1240 600 1120 620Q980 620 920 560Q880 480 730 470Z" fill="#1f5a45" opacity=".72"/><path d="M730 470Q600 500 520 560Q440 640 430 756H1344V650Q1240 600 1120 620Q980 620 920 560Q880 480 730 470Z" fill="url(#mesh)"/>
+<path d="M960 600Q1060 660 1200 640M900 660Q1040 740 1240 700" stroke="#164636" stroke-width="9" fill="none" opacity=".6"/>
+<!-- hands and needle -->
+<path d="M580 412Q640 396 690 428Q704 444 680 458Q640 480 584 470Z" fill="url(#skin)" stroke="#8f5136" stroke-width="3"/><path d="M724 440Q760 420 790 452Q796 490 760 510Q728 500 720 472Z" fill="url(#skin)" stroke="#8f5136" stroke-width="3"/><path d="M640 432L690 446M644 450L684 460M736 456L770 470M734 474L764 486" stroke="#8f5136" stroke-width="3" stroke-linecap="round"/>
+<path d="M588 500L724 392L734 400L606 508Z" fill="#c58b4d" stroke="#7a4f22" stroke-width="3"/><path d="M684 456L730 470" stroke="#2f9a73" stroke-width="5"/>
+</svg>

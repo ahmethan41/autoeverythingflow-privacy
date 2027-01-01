@@ -105,7 +105,8 @@
   // Phones cannot run Chrome extensions: "Send this to my computer" shares or copies the link.
   document.querySelectorAll('[data-share]').forEach(function (button) {
     button.addEventListener('click', function () {
-      var url = 'https://www.autoeverythingflow.com/';
+      // data-share="/news/some-page.html" sends that page, an empty one the homepage.
+      var url = 'https://www.autoeverythingflow.com' + (button.getAttribute('data-share') || '/');
       var done = function (text) {
         var label = button.querySelector('[data-share-label]') || button;
         var old = label.textContent;

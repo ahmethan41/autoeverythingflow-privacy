@@ -15,7 +15,12 @@
 //   content/news/<slug>.md     one news post    (front matter: title, description, published,
 //                                                updated, tested, tag, image, image_alt,
 //                                                related, and optional time HH:MM)
+//                                                "layout: feature" gives a post a large hero of its own:
+//                                                hero: a file in content/blocks, accent: words of the title
+//                                                in color, tone: clay | sky, more: "label#id" for the second
+//                                                button, ticks: a | b | c, jump: label#id | label#id)
 //   content/pages/<slug>.md    one page each    (front matter: title, description, updated)
+//   content/blocks/<name>.html hand-written HTML, put in by a line ":::include name" or by "hero:"
 // A guide or news post with "draft: true" is not built, listed or linked until the line is removed.
 //
 // Markdown supported: ## / ### headings, paragraphs, - and 1. lists, **bold**, *italic*,
@@ -34,8 +39,8 @@ const CHECK = process.argv.includes('--check');
 
 // Pages that exist outside this generator, kept in the sitemap as they are.
 const STATIC_URLS = [
-  { loc: '/', lastmod: '2026-12-31', changefreq: 'weekly', priority: '1.0' },
-  { loc: '/ai-connection.html', lastmod: '2026-12-31', changefreq: 'monthly', priority: '0.9' },
+  { loc: '/', lastmod: '2027-01-01', changefreq: 'weekly', priority: '1.0' },
+  { loc: '/ai-connection.html', lastmod: '2027-01-01', changefreq: 'monthly', priority: '0.9' },
   { loc: '/whats-new.html', lastmod: '2026-12-31', changefreq: 'weekly', priority: '0.6' },
   { loc: '/help.html', lastmod: '2026-12-31', changefreq: 'monthly', priority: '0.7' },
   { loc: '/privacy-policy.html', lastmod: '2026-12-31', changefreq: 'yearly', priority: '0.5' },
@@ -99,6 +104,9 @@ function inline(text) {
   return s;
 }
 
+// Hand-written HTML from content/blocks, for the parts Markdown has no words for.
+const htmlBlock = name => readFileSync(join(ROOT, 'content/blocks', `${name}.html`), 'utf8').replace(/\r\n/g, '\n').trim();
+
 // Returns { html, toc } — toc lists the ## headings.
 function markdown(src) {
   const lines = src.replace(/\r\n/g, '\n').split('\n');
@@ -122,6 +130,8 @@ function markdown(src) {
       out.push(inlineBox(paras.map(p => `<p>${inline(p.replace(/\n/g, ' '))}</p>`).join('')));
       continue;
     }
+    const include = line.trim().match(/^:::include ([a-z0-9-]+)$/);
+    if (include) { flush(); out.push(htmlBlock(include[1])); i++; continue; }
     if (/^```/.test(line)) {
       flush();
       const kind = line.slice(3).trim();
@@ -216,7 +226,7 @@ const HEAD_TRACKING = `  <script defer src="/_vercel/insights/script.js"></scrip
   <!-- Google AdSense: only on content pages, never on checkout, sign-in, welcome or goodbye pages. -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7955377099995676" crossorigin="anonymous"></script>`;
 
-function shell({ page, path, title, description, jsonld, body, showGuides, ogType = 'article', image = '/og-image.jpg', ticker = false, largePreview = false }) {
+function shell({ page, path, title, description, jsonld, body, showGuides, ogType = 'article', image = '/og-image.jpg', ticker = false, largePreview = false, feature = false }) {
   const url = SITE + path;
   return `<!DOCTYPE html>
 <html lang="en" class="no-js" data-page="${page}">
@@ -237,7 +247,7 @@ ${largePreview ? '  <meta name="robots" content="max-image-preview:large">\n' : 
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
-${jsonld.map(j => `  <script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}
+${feature ? '  <link rel="stylesheet" href="/assets/feature.css">\n  <script>document.documentElement.classList.remove(\'no-js\')</script>\n' : ''}${jsonld.map(j => `  <script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}
 ${HEAD_TRACKING}
 </head>
 <body>
@@ -285,7 +295,7 @@ ${showGuides ? '          <a href="/guides/">Guides</a>\n' : ''}${showNews ? '  
   </footer>
 
   <script src="/assets/site.js" defer></script>
-</body>
+${feature ? '  <script src="/assets/feature.js" defer></script>\n' : ''}</body>
 </html>
 `;
 }
@@ -486,6 +496,35 @@ ${guides.filter(g => g.meta.category === c).sort(byNewest).map(g => newsCard(g, 
   outputs.set('guides/index.html', shell({ page: 'guides', path: '/guides/', title: 'Google Flow Guides: Veo, Nano Banana, Prompts and Workflows | Auto Everything Flow', description: 'Practical, tested Google Flow guides: Veo and Nano Banana prompts, consistent characters, credits, batch prompts and downloads.', jsonld, body, showGuides, ogType: 'website', ticker: true }));
 }
 
+// ---------- feature stories: a news post with a large hero the reader can play with ----------
+const pairs = list => (list || '').split(' | ').map(s => s.trim()).filter(Boolean).map(s => { const at = s.lastIndexOf('#'); return { text: s.slice(0, at), id: s.slice(at + 1) }; });
+const tick = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function featureHero(n, dates, path) {
+  const { meta } = n;
+  const title = esc(meta.title).replace(/(\d) (?=[A-Za-z])/g, '$1&nbsp;'), accent = esc(meta.accent || '');
+  if (accent && !title.includes(accent)) throw Error(`${n.slug}: accent "${meta.accent}" is not in the title`);
+  const [more] = pairs(meta.more);
+  const ticks = (meta.ticks || '').split(' | ').map(s => s.trim()).filter(Boolean);
+  return `      <header class="ft-hero">
+        <div class="wrap ft-grid">
+          <div class="ft-head">
+            <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/news/">News</a></nav>
+            ${kicker(n)}
+            <h1>${accent ? title.replace(accent, `<span class="accent">${accent}</span>`) : title}</h1>
+          </div>
+          <div class="ft-stage">
+${htmlBlock(meta.hero)}
+          </div>
+          <div class="ft-text">
+            <p class="lead">${esc(meta.lead || meta.description)}</p>
+            <div class="hero-cta"><a class="btn btn-lg btn-primary desktop-only" data-store="hero" href="${STORE}">Add to Chrome — it's free</a><button class="btn btn-lg btn-primary touch-only" type="button" data-share="${path}"><span data-share-label>Send to my computer</span></button>${more ? `<a class="btn btn-lg" href="#${more.id}">${esc(more.text)}</a>` : ''}</div>
+            <p class="hero-micro">${ticks.map(t => `<span>${tick}${esc(t)}</span>`).join('')}</p>
+            <p class="guide-meta">By the Auto Everything Flow team · ${dates}</p>
+          </div>
+        </div>
+      </header>`;
+}
+
 // ---------- news: what changed in Google Flow, tested in a real account ----------
 for (const n of news) {
   const { meta } = n;
@@ -493,13 +532,19 @@ for (const n of news) {
   for (const key of ['published', 'updated']) if (!meta[key]) throw Error(`${n.slug}: missing ${key}`);
   if (!meta.tested === !meta.checked) throw Error(`${n.slug}: needs either tested: or checked:`);
   [meta.published, meta.updated, meta.tested || meta.checked].forEach(isoDate);
-  const { html } = markdown(n.body);
+  const { html, toc } = markdown(n.body);
   const path = docPath(n);
   n.path = path;
+  const feature = meta.layout === 'feature';
+  const jumps = pairs(meta.jump);
+  for (const j of [...jumps, ...pairs(meta.more)]) if (!html.includes(`id="${j.id}"`)) throw Error(`${n.slug}: nothing on the page has the id "${j.id}" (${toc.map(t => t.id).join(', ')})`);
   const dates = `Published ${niceDate(meta.published)}${meta.updated !== meta.published ? ` · Updated ${niceDate(meta.updated)}` : ''} · ${meta.tested ? `Tested in Google Flow on ${niceDate(meta.tested)}` : `Facts checked on ${niceDate(meta.checked)}`}`;
   const cover = imageSize(meta.image);
   const keep = [...new Set([...relatedDocs(meta.related), ...feed])].filter(d => d !== n).slice(0, 3);
-  const body = `    <article class="section guide news-post">
+  const body = `${feature ? `    <article class="guide news-post ft-story"${meta.tone ? ` data-tone="${esc(meta.tone)}"` : ''}>
+${featureHero(n, dates, path)}
+      <div class="wrap-narrow ft-body">
+${jumps.length ? `        <nav class="toc" aria-label="On this page">${jumps.map(j => `<a href="#${j.id}">${esc(j.text)}</a>`).join('')}</nav>\n` : ''}` : `    <article class="section guide news-post">
       <div class="wrap-narrow">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/news/">News</a></nav>
         ${kicker(n)}
@@ -507,11 +552,11 @@ for (const n of news) {
         <p class="lead muted">${esc(meta.description)}</p>
         <p class="guide-meta">By the Auto Everything Flow team · ${dates}</p>
         <figure class="news-cover"><img src="${esc(meta.image)}" alt="${esc(meta.image_alt || '')}" width="${cover.w}" height="${cover.h}" decoding="async" fetchpriority="high">${meta.checked ? '<figcaption>Illustration made with Gemini. It does not show real people or events.</figcaption>' : meta.cover_note ? `<figcaption>${esc(meta.cover_note)}</figcaption>` : ''}</figure>
-        <div class="prose guide-body">
+`}        <div class="prose guide-body">
 ${html}
         </div>
 ${EXTENSION_BOX}
-        <p class="fine guide-disclaimer">This is independent news coverage. It is not made or endorsed by ${meta.tested ? `Google. Features, limits and prices in Google Flow change often; this post describes what we saw in our own Flow account on ${niceDate(meta.tested)}.` : `any company named here. It was researched and drafted with AI tools from public announcements and reports, and describes what they said on ${niceDate(meta.checked)}. See <a href="/editorial-policy.html">how we write news</a>.`} Spotted something out of date? <a href="/contact.html">Tell us</a>.</p>
+        <p class="fine guide-disclaimer">${feature ? 'This story is about our own extension and our own tests. It' : 'This is independent news coverage. It'} is not made or endorsed by ${meta.tested ? `Google. Features, limits and prices in Google Flow change often; this post describes what we saw in our own Flow account on ${niceDate(meta.tested)}.` : `any company named here. It was researched and drafted with AI tools from public announcements and reports, and describes what they said on ${niceDate(meta.checked)}. See <a href="/editorial-policy.html">how we write news</a>.`} Spotted something out of date? <a href="/contact.html">Tell us</a>.</p>
       </div>
     </article>
 ${keep.length ? `    <section class="news-keep" aria-labelledby="keep-reading">
@@ -530,7 +575,7 @@ ${keep.map(d => newsCard(d, 'keep-reading')).join('\n')}
       image: SITE + meta.image },
     breadcrumb([['Home', '/'], ['News', '/news/'], [meta.title, path]]),
   ];
-  outputs.set(`news/${n.slug}.html`, shell({ page: `news-${n.slug}`, path, title: `${meta.title} | Auto Everything Flow`, description: meta.description, jsonld, body, showGuides, image: ogOf(meta.image), ticker: true, largePreview: true }));
+  outputs.set(`news/${n.slug}.html`, shell({ page: `news-${n.slug}`, path, title: `${meta.title} | Auto Everything Flow`, description: meta.description, jsonld, body, showGuides, image: ogOf(meta.image), ticker: !feature, largePreview: true, feature }));
 }
 
 if (showNews) {

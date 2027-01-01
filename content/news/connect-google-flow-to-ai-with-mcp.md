@@ -2,7 +2,7 @@
 title: We Connected Google Flow to AI With MCP. Here's How You Can Do It Too
 description: Tell Claude, ChatGPT or Gemini what you want, and Google Flow makes it. What MCP is in plain words, who can connect, and the setup in 4 steps without code.
 published: 2026-12-25
-updated: 2026-12-31
+updated: 2027-01-01
 checked: 2026-12-25
 tag: How-to
 image: /assets/img/news/google-flow-mcp-cover.webp
@@ -73,9 +73,9 @@ You need Chrome on a computer and a Google Flow account.
 
 **3. Choose your AI app there and press its button.**
 
-- **Claude:** **Add to Claude** opens the form in your browser, already filled in. Click Continue, Add and Connect.
+- **Claude:** **Add to Claude** opens the form in your browser, already filled in. Click Continue, Add and Connect. [See it with pictures](/news/connect-google-flow-to-claude.html).
 - **Codex:** **Open in Codex** opens the ChatGPT app with the setup text already written. Press send, and start a new chat afterwards.
-- **Antigravity:** copy the setup text, paste it into a new conversation, then follow the three short steps in the panel.
+- **Antigravity:** copy the setup text, paste it into a new conversation, then follow the three short steps in the panel. [See it with pictures](/news/connect-google-flow-to-antigravity.html).
 - **ChatGPT or Gemini in the browser:** you add our link by hand. It is the same for everybody:
 
 ```prompt

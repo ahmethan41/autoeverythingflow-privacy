@@ -2,7 +2,7 @@
 title: Claude Wrote a Children's Picture Book and Drew Every Page in Google Flow
 description: One owl, eight pages, the same face and scarf on every page, 0 credits. How Claude made a picture book in Google Flow, with every prompt to copy.
 published: 2026-12-25
-updated: 2026-12-25
+updated: 2027-01-01
 tested: 2026-12-25
 tag: Hands-on
 image: /assets/img/news/claude-picture-book-cover.webp
@@ -113,5 +113,5 @@ Children's picture book illustration, soft watercolor and pencil on textured pap
 
 ## Try it with your own story
 
-You need Chrome on a computer, a Google Flow account, the free extension and Claude (any plan, even the free one). The [setup page](/ai-connection.html) shows each step. Free accounts get **3 AI jobs**, and a book like this one takes two: page 1, then the rest.
+You need Chrome on a computer, a Google Flow account, the free extension and Claude (any plan, even the free one). [These 3 steps](/news/connect-google-flow-to-claude.html) connect them. Free accounts get **3 AI jobs**, and a book like this one takes two: page 1, then the rest.
 
